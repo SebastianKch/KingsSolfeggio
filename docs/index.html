@@ -137,6 +137,8 @@ input[type=text].bad{border-color:#ff9500}
 @media (max-width:390px){.pc.pm b{font-size:10px;letter-spacing:-.2px}}
 @media (min-width:700px){.pc.pm b{font-size:16px;margin-top:15px}.pc.pm span{font-size:12px}}
 .bgraph{order:3;width:100%;height:50px;display:block;margin-top:2px}
+.info.nofreq .if{display:none}
+.info.nofreq .bgraph{height:68px}
 </style>
 </head>
 <body>
@@ -277,7 +279,7 @@ const MICRO_TABLE=[
 ];
 const MICRO_HEAD=["Sekunden","Frequenz","Zugeordneter Effekt (Mikro-Reaktion)"];
 const SHARE_URL="https://sebastiankch.github.io/KingsSolfeggio/";
-const APP_VERSION="1.6.0", APP_DATE="20261129"; // einzige Quelle der Versionsangabe
+const APP_VERSION="1.6.1", APP_DATE="20261129"; // einzige Quelle der Versionsangabe
 const NOTE_END='';
 const READ={
  profile:()=>'<h3>Was passt zu mir?</h3><ul><li>Gedanken kreisen → <b>Overthinker</b></li><li>Körperlich angespannt → <b>Nervenreset</b></li><li>Akut gestresst, wenig Zeit → <b>Calm down</b></li><li>Schlecht einschlafen → <b>Einschlafen</b></li><li>Konzentriert arbeiten → <b>Fokus</b></li><li>Still werden → <b>Meditation</b></li><li>Kurzer Impuls, 15 Sekunden → <b>God Frequency</b></li></ul>'+
@@ -667,7 +669,7 @@ function renderInfo(){
   } else if(tab==="atem"){
     ort="Atemarbeit"; th=breathOn?BREATH_IN+" s ein · "+BREATH_OUT+" s aus":"Ruhige Frequenzen"; w="Zum Runterkommen und vor dem Schlafen.";
   } else if(tab==="yoga"){
-    if(seq){ const i=Math.max(seqIdx,0); ort="Yoga · "+seq.name; th="Schritt "+(i+1)+" von "+seq.steps.length+" · "+seq.steps[i].f+" Hz"; w="Atem "+seq.breath[0]+"/"+seq.breath[1]+" · Überblendung "+XF+" s"; }
+    if(seq){ const i=Math.max(seqIdx,0); ort="Yoga · "+seq.name; th="Schritt "+(i+1)+" von "+seq.steps.length; w="Atem "+seq.breath[0]+"/"+seq.breath[1]+" · Überblendung "+XF+" s"; }
     else { ort="Yoga"; th="Sanfte Abfolge mit Überblendung"; w="Wähle Morgen, Abend, Flow, Tief oder Kurz."; }
   } else { ort="Mehr"; th="Eigene Frequenz, Naturklänge"; w="Stelle eine eigene Frequenz ein und mische Naturklänge dazu."; }
   $("iort").textContent=ort; $("iort").style.color=col; $("ith").textContent=th;
@@ -805,6 +807,7 @@ function fit(){const r=cv.getBoundingClientRect(),d=Math.min(window.devicePixelR
   W=r.width;H=r.height;cv.width=Math.round(W*d);cv.height=Math.round(H*d);g2.setTransform(d,0,0,d,0,0)}
 function drawBreathGraph(cv,c,bi,bo,p){ // Atemkurve: steigt beim Einatmen, fällt beim Ausatmen, der Punkt zeigt die Stelle
   if(cv.hidden) cv.hidden=false;
+  cv.parentNode.classList.add("nofreq"); // die Frequenz steht oben und an der Figur schon, hier entfällt sie
   const d=Math.min(window.devicePixelRatio||1,2), w=cv.clientWidth, h=cv.clientHeight;
   if(!w||!h) return;
   if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){ cv.width=Math.round(w*d); cv.height=Math.round(h*d); }
@@ -889,7 +892,7 @@ function frame(t){
   } else {
     if(au) au.style.transform="";
     if(bc) bc.setAttribute("opacity","0");
-    if(bgr&&!bgr.hidden) bgr.hidden=true;
+    if(bgr){ if(!bgr.hidden) bgr.hidden=true; bgr.parentNode.classList.remove("nofreq"); }
     lastBreath="";
   }
   requestAnimationFrame(frame);
