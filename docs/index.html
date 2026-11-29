@@ -98,8 +98,6 @@ input[type=text].bad{border-color:#ff9500}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .pc.pf b{font-size:11px;font-weight:500;margin-top:12px;letter-spacing:-.25px;white-space:nowrap}
 .pc.pf span{font-size:11px;margin-top:5px}
-.rdbtn{height:30px;border-radius:12px;font-size:12px;color:var(--text2);border:1px dashed var(--line)}
-.rdbtn.on{color:#fff;border-color:var(--accent)}
 .read{grid-column:1/-1;height:100%;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:6px 8px;font-size:13px;line-height:1.5;color:var(--text2);-webkit-user-select:text;user-select:text}
 .read h3{font-size:14px;color:#fff;margin:10px 0 4px;font-weight:600}.read h3:first-child{margin-top:2px}
 .read p{margin:0 0 6px}.read b{color:#fff;font-weight:600}.read ul{margin:0 0 6px;padding-left:18px}.read li{margin:2px 0}
@@ -145,8 +143,11 @@ input[type=text].bad{border-color:#ff9500}
 /* Menü ein- und ausklappen */
 .dkhead{display:flex;align-items:center;justify-content:space-between;height:26px;padding:0 2px 0 6px;margin:-4px 0 -2px}
 .dkt{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text2)}
-#dkBtn{width:38px;height:26px;border-radius:10px;border:1px solid var(--line);background:var(--glass);font-size:19px;line-height:1;color:#fff}
-main.min .panel,main.min .tabs,main.min .rdbtn{display:none}
+.dkbtns{display:flex;gap:6px}
+#dkBtn,#rd{width:38px;height:26px;border-radius:10px;border:1px solid var(--line);background:var(--glass);font-size:19px;line-height:1;color:#fff}
+#rd{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:700;font-size:17px}
+#rd.on{background:color-mix(in srgb,var(--accent) 28%,transparent);border-color:var(--accent)}
+main.min .panel,main.min .tabs{display:none}
 @media (max-width:879px),(orientation:portrait){
   main.min .stage{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:6px;align-items:stretch}
   main.min .fig{height:100%}
@@ -181,7 +182,7 @@ main.min .panel,main.min .tabs,main.min .rdbtn{display:none}
   </section>
 
   <section class="card dock">
-    <div class="dkhead"><span class="dkt">Menü</span><button id="dkBtn" aria-expanded="true" aria-label="Menü einklappen">−</button></div>
+    <div class="dkhead"><span class="dkt">Menü</span><span class="dkbtns"><button id="rd" aria-expanded="false" aria-label="Erklärung lesen" title="Erklärung lesen">i</button><button id="dkBtn" aria-expanded="true" aria-label="Menü einklappen">−</button></span></div>
     <div class="panel">
       <div id="presets" style="display:flex;flex-direction:column;gap:8px">
         <div id="sub" class="sub"></div>
@@ -199,7 +200,6 @@ main.min .panel,main.min .tabs,main.min .rdbtn{display:none}
       <select id="tsel" class="chip" aria-label="Timer"></select>
     </div>
     <nav id="tabs" class="tabs" aria-label="Bereiche"></nav>
-    <button id="rd" class="rdbtn" aria-expanded="false">ℹ︎ Erklärung lesen ▾</button>
   </section>
 
   <footer class="foot"><div class="fl1"><span id="cr">Copyright by S.K.</span><button id="shareBtn" aria-label="QR-Code anzeigen und teilen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg></button></div><div class="fl2">energetische Grüsse</div></footer>
@@ -302,7 +302,7 @@ const MICRO_TABLE=[ // [Mehrwert, Sekunden, Frequenz]
 ];
 const MICRO_HEAD=["Mehrwert (Mikro-Reaktion)","Sekunden","Frequenz"];
 const SHARE_URL="https://sebastiankch.github.io/KingsSolfeggio/";
-const APP_VERSION="1.9.0", APP_DATE="20261129"; // einzige Quelle der Versionsangabe
+const APP_VERSION="1.9.1", APP_DATE="20261129"; // einzige Quelle der Versionsangabe
 const NOTE_END='';
 const VALUE={ // kurzer Mehrwert je Bereich (Nutzen der App, keine Wirkversprechen)
  profile:"Ein Tipp statt Einstellen: Ton, Dauer und Atemrhythmus sind passend gesetzt, du musst nichts abwägen. Dazu kurze Sekunden-Sessions für zwischendurch.",
@@ -819,7 +819,7 @@ function setRead(open){
   readOpen=open;
   document.querySelector(".fig").hidden=open; document.querySelector(".info").hidden=open; $("read").hidden=!open;
   $("rd").classList.toggle("on",open); $("rd").setAttribute("aria-expanded",String(open));
-  $("rd").textContent=open?"▴ Zurück zur Figur":"ℹ︎ Erklärung lesen ▾";
+  $("rd").setAttribute("aria-label",open?"Zurück zur Figur":"Erklärung lesen"); $("rd").title=open?"Zurück zur Figur":"Erklärung lesen";
   if(open){ $("read").innerHTML=READ[tab](); $("read").scrollTop=0; const cb=$("copyTbl"); if(cb) cb.onclick=copyTable; }
 }
 function setTab(t){
@@ -1040,7 +1040,6 @@ function setDock(min){
   dockMin=min; store.set("dock",min);
   document.querySelector("main").classList.toggle("min",min);
   const b=$("dkBtn"); b.textContent=min?"+":"−"; b.setAttribute("aria-expanded",String(!min)); b.setAttribute("aria-label",min?"Menü ausklappen":"Menü einklappen");
-  if(min&&readOpen) setRead(false);
 }
 
 /* ---------- Start ---------- */
