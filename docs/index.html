@@ -263,7 +263,7 @@ const MICRO_TABLE=[
 ];
 const MICRO_HEAD=["Sekunden","Frequenz","Zugeordneter Effekt (Mikro-Reaktion)"];
 const SHARE_URL="https://sebastiankch.github.io/KingsSolfeggio/";
-const APP_VERSION="1.3.0", APP_DATE="20261129"; // einzige Quelle der Versionsangabe
+const APP_VERSION="1.3.1", APP_DATE="20261129"; // einzige Quelle der Versionsangabe
 const NOTE_END='';
 const READ={
  profile:()=>'<h3>Was passt zu mir?</h3><ul><li>Gedanken kreisen → <b>Overthinker</b></li><li>Körperlich angespannt → <b>Nervenreset</b></li><li>Akut gestresst, wenig Zeit → <b>Calm down</b></li><li>Schlecht einschlafen → <b>Einschlafen</b></li><li>Konzentriert arbeiten → <b>Fokus</b></li><li>Still werden → <b>Meditation</b></li><li>Kurzer Impuls, 15 Sekunden → <b>God Frequency</b></li></ul>'+
@@ -378,7 +378,7 @@ async function play(){
     swapG.gain.cancelScheduledValues(t); swapG.gain.setValueAtTime(0,t); swapG.gain.linearRampToValueAtTime(1,t+2.5);
     ramp(master.gain,1,0.15); strikeBowl();
   } else { const sh=curTimer()&&curTimer()<1; ramp(swapG.gain,1,0.2); ramp(master.gain,1,sh?0.2:1.0); }
-  playing=true; shineT=0; armTimer(); birdLoop(); render(); mediaSession();
+  playing=true; startShine(); armTimer(); birdLoop(); render(); mediaSession();
 }
 function pause(){
   if(!playing)return;
@@ -390,7 +390,7 @@ function pause(){
 }
 function changeTone(after){
   if(playing){ clearTimeout(swapId); ramp(swapG.gain,0,0.12);
-    swapId=setTimeout(()=>{ applyTone(); ramp(swapG.gain,1,0.2); shineT=0; if(after)after(); },160); }
+    swapId=setTimeout(()=>{ applyTone(); ramp(swapG.gain,1,0.2); startShine(); if(after)after(); },160); }
   render(); mediaSession();
 }
 function pickPure(f){ if(playing&&kind==="pure"&&freq===f){ pause(); return; } if(seq){ stopSeq(0.15); seq=null; } profId=null; microId=null; sessMin=null; kind="pure"; freq=f; store.set("kind",kind); store.set("freq",f);
@@ -453,7 +453,7 @@ function seqUpdate(){
   if(!seq||!playing)return;
   const el=(Date.now()-seqWall)/1000; let T=0, idx=seq.steps.length-1;
   for(let i=0;i<seq.steps.length;i++){ T+=seq.steps[i].min*60; if(el<T){ idx=i; break; } }
-  if(idx!==seqIdx){ seqIdx=idx; freq=seq.steps[idx].f; store.set("freq",freq); mediaSession(); }
+  if(idx!==seqIdx){ seqIdx=idx; freq=seq.steps[idx].f; store.set("freq",freq); mediaSession(); if(freq===963) startShine(); }
 }
 function applyYoga(y){
   if(playing&&seq&&seq.id===y.id){ pause(); return; }
@@ -645,6 +645,10 @@ const FIG_LEFT=[
  "M130 322 C108 328 86 338 70 357 C64 365 70 372 80 371","M80 371 C108 382 142 380 170 363 C176 359 183 359 187 362"];
 const FIG_CENTER='<ellipse cx="155" cy="74" rx="13" ry="17"/><path d="M149.5 57 C149 49.5 161 49.5 160.5 57"/><path d="M140 119 C149 123 161 123 170 119"/><path d="M130 322 C143 331 167 331 180 322"/>';
 const FIG_PATHS=FIG_CENTER+FIG_LEFT.map(d=>'<path d="'+d+'"/><path d="'+mirrorD(d)+'"/>').join("");
+function crownD(cx,cy,w,h){ // Krone mit fünf Zacken als Linienzug
+  const x0=cx-w/2,x1=cx-w/4,x3=cx+w/4,x4=cx+w/2,yb=cy+h,y1=cy+h*0.15,y2=cy+h*0.55;
+  return "M"+x0+" "+yb+" L"+x0+" "+y1+" L"+x1+" "+y2+" L"+cx+" "+cy+" L"+x3+" "+y2+" L"+x4+" "+y1+" L"+x4+" "+yb+" Z M"+x0+" "+(yb-h*0.2)+" H"+x4;
+}
 function drawFigure(){
   const T=TH(), soft=tab==="engel";
   let h='<defs>'+
@@ -654,9 +658,12 @@ function drawFigure(){
    '<linearGradient id="sh" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="120"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>';
   h+='<ellipse id="aura" cx="155" cy="215" rx="118" ry="205" fill="none" stroke="'+T.c+'" stroke-opacity=".22" stroke-width=".8"/>';
  h+='<circle id="bc" cx="155" cy="190" r="34" fill="'+T.c+'" fill-opacity=".07" stroke="'+T.c2+'" stroke-opacity=".7" stroke-width=".9" opacity="0" style="transform-box:fill-box;transform-origin:center"/>';
+  h+='<path id="bgcrown" d="'+crownD(155,52,236,150)+'" fill="'+T.c+'" fill-opacity=".035" stroke="'+T.c+'" stroke-opacity=".11" stroke-width="1.2" stroke-linejoin="round"/>';
   h+='<g id="glow" opacity="0" filter="url(#gb)" fill="none" stroke="'+T.c+'" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">'+FIG_PATHS+'</g>';
   h+='<g'+(soft?' filter="url(#soft)"':'')+' fill="none" stroke="url(#ln)" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">'+FIG_PATHS+'</g>';
   h+='<g id="shine" opacity="0" fill="none" stroke="url(#sh)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+FIG_PATHS+'</g>';
+  const cd=crownD(155,26,40,23);
+  h+='<g id="crown" opacity="0"><path d="'+cd+'" fill="none" stroke="'+T.c+'" stroke-width="3" stroke-linejoin="round" filter="url(#gb)" opacity=".8"/><path d="'+cd+'" fill="'+T.c2+'" fill-opacity=".12" stroke="#fff" stroke-opacity=".95" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/></g>';
   if(tab==="sol"||tab==="yoga"){
     SOL.filter(p=>tab==="sol"||YOGA.includes(p.f)).forEach(p=>{
       const L=p.side==="l", lx2=L?100:240, tx=L?4:246;
@@ -751,7 +758,8 @@ function applyCustom(){
 /* ---------- Schwungwelle und Atemanimation ---------- */
 const cv=$("wave"), g2=cv.getContext("2d");
 const reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
-let amp=0.1, ph=0, lastT=0, W=0, H=0, lastBreath="", glow=0, shineT=-1;
+let amp=0.1, ph=0, lastT=0, W=0, H=0, lastBreath="", glow=0, shineT=-1, crownT=-1;
+function startShine(){ shineT=0; crownT=(kind==="pure"&&freq===963)?0:-1; } // Lichtstreifen nach oben; bei 963 Hz erscheint kurz die Krone
 function fit(){const r=cv.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);
   W=r.width;H=r.height;cv.width=Math.round(W*d);cv.height=Math.round(H*d);g2.setTransform(d,0,0,d,0,0)}
 function frame(t){
@@ -788,6 +796,16 @@ function frame(t){
       sh.style.opacity=(p<1?1:0);
       if(p>=1) shineT=-1;
     } else { sh.style.opacity=0; if(reduce) shineT=-1; }
+  }
+  const cr=document.getElementById("crown"), bgc=document.getElementById("bgcrown");
+  if(bgc) bgc.setAttribute("stroke-opacity",(0.11+glow*0.12).toFixed(3));
+  if(cr){
+    if(crownT>=0){
+      crownT+=dt; const t=crownT, cl=(v)=>Math.min(Math.max(v,0),1);
+      let o=0; if(t<0.8) o=0; else if(t<1.3) o=(t-0.8)/0.5; else if(t<2.5) o=1; else if(t<3.5) o=1-(t-2.5)/1.0; else crownT=-1;
+      const rise=reduce?0:(t<1.3?4*(1-cl((t-0.8)/0.5)):-3*cl((t-2.5)/1.0));
+      cr.style.opacity=o.toFixed(3); cr.setAttribute("transform","translate(0,"+rise.toFixed(2)+")");
+    } else cr.style.opacity=0;
   }
   // Markierte Frequenz an der Figur pulsiert leicht, solange der Ton läuft
   const pu=playing&&!reduce?0.5+0.5*Math.sin(performance.now()/1000*Math.PI):0.4;
