@@ -4,6 +4,8 @@
 
 ### Hinzugefügt
 
+- 2026-11-29: Web-App neu gestaltet: animierte Schwungwelle (Wellenzahl folgt der Frequenz, Höhe der Lautstärke, Ausblenden im Fade-out), die vier wichtigsten Frequenzen (174, 396, 432, 528) nebeneinander, Timer in einer Zeile, Figur kleiner mit Erklärung daneben, Glas-Optik. Tonlogik unverändert. Betrifft nur `docs/index.html`. Tests: Headless-Browser (Tippen auf Favorit und Körperpunkt, Kategorie, eigene Frequenz, Timer, keine Skriptfehler), Sichtprüfung; Hörtest auf dem iPhone offen.
+
 - 2026-11-29: Web-App: Frequenzen an einer eigenen, gezeichneten sitzenden Figur (Chakra-Stellen), Kategorien «Einschlafen & Entspannen», «Ausgleich & Wohlbefinden», «Fokus & Meditation» und Karten mit Anwendungsvorschlag je Frequenz; die Preset-Kacheln entfallen. Zuordnungen sind traditionell, nicht wissenschaftlich belegt (Hinweis in der App). Betrifft nur `docs/index.html`, die Xcode-App ist unverändert. Tests: Headless-Browser (Tippen auf Körperpunkt startet Ton, Kategoriefilter, keine Skriptfehler), Sichtprüfung; Hörtest offen.
 
 - 2026-11-29: Web-App `docs/index.html` (eine Datei, Web Audio) als Alternative zur Xcode-App. Risiko: gering (neue Datei). Tests: im Headless-Browser Preset, eigene Frequenz, Fehlereingabe, Timer, Pause ohne Fehler; Hörtest und Sperrbildschirm auf dem iPhone offen.
