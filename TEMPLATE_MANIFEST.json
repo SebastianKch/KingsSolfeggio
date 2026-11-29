@@ -1,0 +1,22 @@
+{
+  ".editorconfig": "c296ca38d52854ecaafbce6124dd7f49d26fb827a3bad253d89463cb10bc57a8",
+  ".gitattributes": "2a877680d451fd498be5248af711c161f12ce691ad6be68bee358c1cfd103c49",
+  ".github/ISSUE_TEMPLATE/bug_report.yml": "56c81b6c94edfc0a0ba06a5e5c8e52a1f6a8e963feade68360a376d73ad55c6b",
+  ".github/ISSUE_TEMPLATE/config.yml": "1f103c6a9dd07cd13a9a6f17ace6b813f47747eb9cb7e00488cb2073caaf91bb",
+  ".github/ISSUE_TEMPLATE/feature_request.yml": "8ee23634f28bf82093229ca01fa91ba01ee4ca1d368fad5adb38f7faac631e3e",
+  ".github/pull_request_template.md": "ee18f5b085db1c9ab998e015e09f148026ad8d2448244af69a821a6e975d5daf",
+  ".github/workflows/template-quality.yml": "4c131c8e7504794e6a0aab990fcac7ae53112da8fe9c366d1b1d1df8eb0e2e09",
+  ".gitignore": "09efca7834c3141df9c67787d8fef57251c8baa4116b3c8dacc98652ccb1e362",
+  "CLAUDE.md": "edfd968b5f946932fe8a2914cff37f01031a9387c925c5099691d03f04906a11",
+  "PROJECT_SETUP.md": "0d5e0c8f03d76e669d770c64ed79050a2fa1cf0f6cefd9c4752cd656b8caab3f",
+  "PROMPTS.md": "0abd7b46edc61051d33ff743d57809c12d5bd39f33c8ad7b859d686160497d9a",
+  "README.md": "fac955b6072149ca24f24cab4ae8d72823be0333bee097f807a32740ddaa48eb",
+  "docs/ACTIVE_VERSION.md": "c4489e1469c560e2055374ab96faf1cfff36240fc0de480ec940210581b0cb7a",
+  "docs/ARCHITECTURE.md": "646de6492d7ec86c021d1dd6ce40fcb8b920bba55a11d9231b530327ce9a826e",
+  "docs/CHANGELOG.md": "2927b293372f22587b92232778eca7ef370e576c629bca33201d10733209cfb3",
+  "docs/DECISIONS.md": "8b22b7e6e8f765e93ad135df7d80790dbc0a614976831077c484110ccf1ce91a",
+  "docs/RESTORE.md": "64e7f0b13c00c0d2cbce5136c280274c1ab2d6933b048cebf9f227e4ca2b0d23",
+  "docs/TESTING.md": "0a74f1815f6ed715630438cdee3dd453e3f1ec7b47a94a76c0db67165bef915a",
+  "scripts/preflight-restore.ps1": "dd40b10a16e2ae85548be9cd27cb7d855be9e671c76a8feb34a3066f902b0d51",
+  "scripts/preflight-restore.sh": "2f52c8ea4e85a7fa038c03a1bd6ee8d4e7c76d244b3ba257fef5fa9295e5c2d8"
+}

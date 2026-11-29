@@ -1,0 +1,74 @@
+# Projektregeln für Claude Code
+
+Diese Datei gilt für dieses Repository. Globale persönliche Regeln in `~/.claude/CLAUDE.md` gelten zusätzlich.
+
+## Arbeitsweise
+
+- Arbeite im bestehenden Sitzungskontext und beachte diese Datei.
+- Arbeite intern gründlich, ursachenorientiert und tokenoptimiert.
+- Gib keine laufenden Detailberichte aus. Melde dich nur bei einem echten Blocker oder mit einem knappen Abschlussbericht.
+- Behandle Folgeaufträge als Delta; wiederhole keine bekannten Anforderungen, Analysen oder Testergebnisse.
+- Ändere nur betroffene Dateien und führe nur notwendige Tests aus. Technische Tiefe, Qualität und Sicherheit dürfen nicht reduziert werden.
+- Setze keine unbeauftragten Funktionen, Bereinigungen oder Architekturumbauten um.
+- Der Arbeitsumfang bleibt proportional zu Risiko und Tragweite. Setze kleine, eindeutige, risikoarme Änderungen direkt um, frage bereits beantwortete Entscheidungen nicht erneut ab, aktualisiere Architektur-, Hilfe-, Handbuch- und Changelog-Dokumentation nur, wenn sie sachlich betroffen ist, und teste gezielt statt pauschal. Sicherheits-, Qualitäts- und Restore-Regeln bleiben davon unberührt.
+
+## Wiederherstellbarkeit
+
+Vor jeder Änderung:
+
+1. Nenne Repository, Branch/Worktree, `HEAD`, Arbeitsstatus und die geprüfte Restore-Basis.
+2. Falls keine sichere Restore-Basis existiert, richte sie vor fachlichen Änderungen ein.
+3. Erhalte den letzten funktionierenden Stand vollständig.
+4. Neue Arbeit erfolgt auf einem separaten Branch oder Worktree.
+
+Verboten ohne ausdrücklichen Einzelauftrag:
+
+- `git reset --hard`
+- `git clean`
+- Force-Push
+- History-Rewrite
+- direktes Überschreiben von `main`
+- Löschen funktionierender Branches, Tags oder Versionen
+- Verwerfen fremder uncommittierter Änderungen
+
+Claude-Checkpoints sind nur Zusatzschutz. Git/GitHub ist die dauerhafte Restore-Basis.
+
+## Umsetzung und Tests
+
+- Vor Änderungen relevante Baseline prüfen.
+- Ursache beheben; Tests nicht abschwächen oder durch pauschale Wartezeiten künstlich grün machen.
+- Vor Commit/Push prüfen: Syntax, betroffene Funktionen, relevante Regressionen, Diff zur Restore-Basis, Dokumentation und Arbeitsstatus.
+- Temporäre Logs, Screenshots, Downloads und Testartefakte nicht ungefragt committen.
+
+## Commit und Push
+
+- Nicht committen oder pushen, sofern dies nicht ausdrücklich beauftragt wurde.
+- Kein direkter Push auf `main`, sofern nicht ausdrücklich beauftragt.
+- Kein Force-Push.
+- Commits klein, eindeutig und gezielt rücksetzbar halten.
+
+## Abschlussbericht
+
+Knapper Bericht mit:
+
+1. Änderungen
+2. Tests
+3. geänderten Dateien
+4. verbleibenden Risiken
+5. Commit-/Push-Status
+6. Restore-Basis und konkretem Wiederherstellungsweg
+
+## Modellwahl
+
+- Standard: **Sonnet** für klar definierte Implementierungen, Korrekturen, Dokumentation und gezielte Tests.
+- **Opus** nur für komplexe Ursachenanalysen, schwierige Architekturentscheidungen, sicherheitskritische Änderungen oder wenn Sonnet nachweislich nicht zuverlässig weiterkommt.
+- Modellwechsel knapp begründen.
+
+## Projektspezifischer Kontext
+
+- Zweck: `[PROJEKTZWECK]`
+- Produktive Hauptdatei/Startpunkt: `[HAUPTDATEI_ODER_STARTPUNKT]`
+- Build: `[BUILD_BEFEHL_ODER_KEIN_BUILD]`
+- Tests: `[TEST_BEFEHL]`
+- Geschützte Bereiche: `[GESCHUETZTE_BEREICHE]`
+- Versionsschema: `[VERSIONSSCHEMA]`
