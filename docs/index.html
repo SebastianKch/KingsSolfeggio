@@ -23,10 +23,10 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
 .sel-bg{background:color-mix(in srgb,var(--accent) 24%,transparent)}
 .card{background:var(--glass);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 
-main{height:100dvh;max-width:600px;margin:0 auto;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:8px;
+main{height:100dvh;max-width:600px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;gap:8px;
   padding:calc(8px + env(safe-area-inset-top)) 14px calc(8px + env(safe-area-inset-bottom))}
 @media (min-width:880px) and (orientation:landscape){
-  main{max-width:1180px;grid-template-columns:1.05fr 1fr;grid-template-rows:auto minmax(0,1fr) auto;
+  main{max-width:1180px;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;
     grid-template-areas:"hero dock" "stage dock" "foot foot";column-gap:14px}
   .hero{grid-area:hero}.stage{grid-area:stage}.dock{grid-area:dock;align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end}.foot{grid-area:foot}
 }
@@ -144,7 +144,7 @@ input[type=text].bad{border-color:#ff9500}
 .dkvol{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:5px}
 .dkic{font-size:14px;color:var(--text2)}
 .dkhead input[type=range]{flex:1;min-width:0}
-.dkhead select.chip{flex:0 0 auto;height:30px;min-width:0;padding:0 8px;font-size:12.5px}
+.dkhead select.chip{flex:0 1 auto;height:30px;min-width:72px;max-width:44%;padding:0 6px;font-size:12.5px;text-overflow:ellipsis}
 .dkbtns{display:flex;gap:6px}
 #dkBtn,#rd{width:38px;height:26px;border-radius:10px;border:1px solid var(--line);background:var(--glass);font-size:19px;line-height:1;color:#fff}
 #rd{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:700;font-size:17px}
@@ -159,8 +159,18 @@ main.min .panel,main.min .tabs{display:none}
   main.min .info .iw{font-size:14px}
 }
 @media (min-width:880px) and (orientation:landscape){main.min .dock{align-self:end}}
-.pc.pw b{font-size:15px;font-weight:500;margin-top:11px}
+.pc.pw b{font-size:14px;font-weight:500;margin-top:11px}
 .pc.pw span{font-size:11px;letter-spacing:0}
+.zw{display:block;font-size:12.5px;font-weight:400;color:var(--text2);margin-top:3px;line-height:1.3}
+.info.nofreq .ith:has(.zw){-webkit-line-clamp:5}
+/* Nichts darf breiter werden als der Bildschirm: Rasterfelder und Zeilen dürfen schrumpfen */
+main>*{min-width:0}
+.seg{min-width:0}
+.seg button{min-width:0;padding:0 4px;overflow:hidden;text-overflow:ellipsis}
+.sub>*{min-width:0}
+.sub .chip,.sub .note{flex:0 1 auto}
+.dkhead>*{min-width:0}
+.dkhead input[type=range]{width:0;flex:1 1 0}
 </style>
 </head>
 <body>
@@ -278,13 +288,19 @@ const PROFILES=[
  {id:"focus",name:"Fokus",kurz:"Konzentriert arbeiten",theme:"engel",tone:{k:"brain",hz:14,mode:"iso"},timer:10,breath:false,
   desc:"Beta-Band (14 Hz, isochron) über einem 200-Hz-Ton. Lautstärke so leise, dass es im Hintergrund bleibt."},
  {id:"med",name:"Meditation",kurz:"Still werden",theme:"yoga",tone:{k:"brain",hz:6,mode:"iso"},timer:5,breath:false,
-  desc:"Theta-Band (6 Hz, isochron) über einem 200-Hz-Ton."},
- {id:"god",name:"God Frequency",kurz:"Pineal Gland Activation",theme:"yoga",tone:{k:"pure",f:963},timer:0.25,breath:false,
-  desc:"963 Hz als reiner Sinus. Bezeichnung: God Frequency (Pineal Gland Activation)."}
+  desc:"Theta-Band (6 Hz, isochron) über einem 200-Hz-Ton."}
+];
+const PSEQ=[ // Reisen mit Phasen (laufen wie die Yoga-Abfolgen mit Überblendung und Atemrhythmus)
+ {id:"rk",kind:"profile",name:"Rucksack ablegen",label:"Rucksack",theme:"atem",breath:[4,8],sigh:"phase",
+  idee:"Ein Ritual zum Loslassen und Runterkommen: erst ankommen, dann loslassen, neu ordnen und zur Ruhe kommen. Nach jeder Phase markiert ein Seufzer den Wechsel.",
+  steps:[{f:174,min:3,name:"Ankommen",zweck:"Sicherer Boden, Körper spüren"},{f:396,min:3,name:"Loslassen",zweck:"Druck, Angst und «Schulden» symbolisch abgeben"},{f:417,min:3,name:"Neu ordnen",zweck:"Alte Muster loslassen, Platz schaffen"},{f:528,min:3,name:"Integrieren",zweck:"Ruhe, Leichtigkeit, «neues Gewicht»"}]},
+ {id:"er",kind:"profile",name:"Emotional Release",label:"Release",theme:"yoga",breath:[4,6],sigh:"start",
+  idee:"Für Tage, an denen viel drinsteckt: mehr Bewegung im Klang, kürzer und intensiver. Zu Beginn laden drei Seufzer zum tiefen Ausatmen ein.",
+  steps:[{f:396,min:2,name:"Loslassen",zweck:"Druck und Anspannung abgeben"},{f:417,min:2,name:"Wandel",zweck:"Veränderung zulassen"},{f:528,min:2,name:"Wohlgefühl",zweck:"Leichtigkeit und gute Stimmung"},{f:639,min:2,name:"Verbundenheit",zweck:"Nähe und Ruhe"}]}
 ];
 const MICRO=[
  {id:"m963a",f:963,sec:5,k:"Zentrierung",e:"Mentale Zentrierung, Klarheitsimpuls, kurzes Gefühl von Weite"},
- {id:"m963b",f:963,sec:10,k:"Umschalten",e:"Mini-Entspannung, Fokuswechsel, inneres «Umschalten»"},
+ {id:"mgod",f:963,sec:15,k:"God Frequency",e:"Kurzer Impuls für Weite und Aufmerksamkeit. Bezeichnung: Pineal Gland Activation"},
  {id:"m417",f:417,sec:5,k:"Reset",e:"Gedankenstopp, Unterbrechung des inneren Dialogs"},
  {id:"m528",f:528,sec:10,k:"Release",e:"Emotionaler Mini-Release, leichte Beruhigung, harmonisierender Impuls"},
  {id:"m639",f:639,sec:6,k:"Harmonie",e:"Kurzzeit-Harmoniegefühl, Verbindung, sanfte Klarheit"},
@@ -292,7 +308,7 @@ const MICRO=[
 ];
 const MICRO_TABLE=[ // [Mehrwert, Sekunden, Frequenz]
  ["Mentale Zentrierung, Klarheitsimpuls, kurzes Gefühl von Weite","3–5 s","963 Hz"],
- ["Mini-Entspannung, Fokuswechsel, inneres «Umschalten»","5–10 s","963 Hz"],
+ ["Kurzer Impuls für Weite und Aufmerksamkeit (Bezeichnung: God Frequency, Pineal Gland Activation)","15 s","963 Hz"],
  ["Gedankenstopp, Unterbrechung des inneren Dialogs","3–6 s","417 Hz (Reset)"],
  ["Emotionaler Mini-Release, leichte Beruhigung, harmonisierender Impuls","5–12 s","528 Hz"],
  ["Kurzzeit-Harmoniegefühl, Verbindung, sanfte Klarheit","4–8 s","639 Hz"],
@@ -300,10 +316,10 @@ const MICRO_TABLE=[ // [Mehrwert, Sekunden, Frequenz]
 ];
 const MICRO_HEAD=["Mehrwert (Mikro-Reaktion)","Sekunden","Frequenz"];
 const SHARE_URL="https://sebastiankch.github.io/KingsSolfeggio/";
-const APP_VERSION="1.9.4", APP_DATE="20261129"; // einzige Quelle der Versionsangabe
+const APP_VERSION="1.10.1", APP_DATE="20261129"; // einzige Quelle der Versionsangabe
 const NOTE_END='';
 const VALUE={ // kurzer Mehrwert je Bereich (Nutzen der App, keine Wirkversprechen)
- profile:"Ein Tipp statt Einstellen: Ton, Dauer und Atemrhythmus sind passend gesetzt, du musst nichts abwägen. Dazu kurze Sekunden-Sessions für zwischendurch.",
+ profile:"Ein Tipp statt Einstellen: Ton, Dauer und Atemrhythmus sind passend gesetzt, du musst nichts abwägen. Dazu zwei Reisen mit Phasen zum Loslassen und kurze Sekunden-Sessions für zwischendurch.",
  sol:"Du musst nicht raten: Jede der neun Frequenzen läuft als reiner Sinus in exakt dieser Frequenz, mit Bedeutung und empfohlener Dauer, und der Timer stellt sich dazu passend ein.",
  brain:"Gehirnwellen-Bänder liegen unter dem hörbaren Bereich. Die App macht sie über einen Trägerton hörbar, mit exakt berechnetem Takt, als binaurale oder isochrone Variante.",
  engel:"Du bekommst die Zahl und ihre überlieferte Bedeutung auf einen Blick und kannst sie als ruhigen Fokus für Meditation und Intention hören, ohne etwas nachzuschlagen.",
@@ -314,9 +330,11 @@ const VALUE={ // kurzer Mehrwert je Bereich (Nutzen der App, keine Wirkversprech
 const valueHtml=t=>'<h3>Was bringt dir das?</h3><p>'+VALUE[t]+'</p>';
 const OFFLINE_HTML='<h3>Ohne Internet</h3><p>Die App funktioniert auch ohne Internet, sobald die Seite einmal geladen ist: Alle Töne entstehen auf deinem Gerät. Bitte die Seite dann nicht neu laden und den Tab nicht schliessen, solange du offline bist, sonst lässt sie sich nicht mehr öffnen.</p>';
 const READ={
- profile:()=>valueHtml('profile')+'<h3>Was passt zu mir?</h3><ul><li>Gedanken kreisen → <b>Overthinker</b></li><li>Körperlich angespannt → <b>Nervenreset</b></li><li>Akut gestresst, wenig Zeit → <b>Calm down</b></li><li>Schlecht einschlafen → <b>Einschlafen</b></li><li>Konzentriert arbeiten → <b>Fokus</b></li><li>Still werden → <b>Meditation</b></li><li>Kurzer Impuls, 15 Sekunden → <b>God Frequency</b></li></ul>'+
+ profile:()=>valueHtml('profile')+'<h3>Was passt zu mir?</h3><ul><li>Gedanken kreisen → <b>Overthinker</b></li><li>Körperlich angespannt → <b>Nervenreset</b></li><li>Akut gestresst, wenig Zeit → <b>Calm down</b></li><li>Schlecht einschlafen → <b>Einschlafen</b></li><li>Konzentriert arbeiten → <b>Fokus</b></li><li>Still werden → <b>Meditation</b></li><li>Zeit für ein Ritual zum Loslassen (12 min) → <b>Rucksack ablegen</b></li><li>Viel drinnen, wenig Zeit (8 min) → <b>Emotional Release</b></li><li>Kurzer Impuls, 15 Sekunden → <b>God Frequency</b> (Sekunden-Sessions)</li></ul>'+
    '<h3>Ein Tipp setzt alles</h3><p>Ein Profil wählt Ton, Timer und Atemrhythmus passend aus und startet sofort. Nochmals tippen stoppt. Die Karten zeigen die Dauer. Danach lässt sich alles in den anderen Bereichen ändern. Die Studienlage zu Klangreizen und Gehirnwellen ist uneinheitlich.</p>'+
    '<h3>Die Profile im Detail</h3>'+PROFILES.map(p=>'<p><b>'+p.name+' ('+tlabel(p.timer)+')</b> · '+p.desc+'</p>').join('')+
+   '<h3>Zwei Reisen mit Phasen</h3><p>Statt eines Tons durchläuft die Sitzung mehrere Phasen. Zwischen den Phasen wird '+XF+' Sekunden lang überblendet, der Atemrhythmus mit Kurve und Sternen dient als Anker, und am Ende blendet alles über 30 Sekunden aus. Ein leiser Seufzer (aus Rauschen nachgebaut, mit «💨 Seufzer» schaltbar) lädt zum langen Ausatmen ein. Ein Ritual zum Loslassen und Runterkommen: Die Wirkung hängt vor allem von Ritual, Atem und Aufmerksamkeit ab, die Frequenzen haben traditionelle Zuordnungen.</p>'+
+   PSEQ.map(p=>'<p><b>'+p.name+' ('+yTotal(p)+' min, Atem '+p.breath[0]+'/'+p.breath[1]+')</b>: '+p.idee+'</p><table class="tbl"><tr><th>Phase</th><th>Zeit</th><th>Hz</th><th>Zweck</th></tr>'+p.steps.map(s=>'<tr><td><b>'+s.name+'</b></td><td>'+s.min+' min</td><td>'+s.f+'</td><td>'+s.zweck+'</td></tr>').join('')+'</table>').join('')+
    '<h3>Sekunden-Sessions</h3><p><b>Mehrwert:</b> ein kurzer Impuls statt einer langen Sitzung, wenn du nur Sekunden Zeit hast: kurz zentrieren, umschalten oder Gedanken unterbrechen. Die Karten zeigen, wofür der Impuls steht, die Frequenz steht klein darunter. Die Effekte sind traditionelle Zuordnungen und Erfahrungsberichte.</p><table class="tbl"><tr>'+MICRO_HEAD.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+MICRO_TABLE.map(r=>'<tr>'+r.map((c,i)=>'<td>'+(i===0?'<b>'+c+'</b>':c)+'</td>').join('')+'</tr>').join('')+'</table><button id="copyTbl" class="cpbtn">Übersicht kopieren</button>'+OFFLINE_HTML+NOTE_END,
  sol:()=>valueHtml('sol')+'<h3>Die neun Solfeggio-Frequenzen</h3><p>Eine überlieferte Tonreihe, der bestimmte Stimmungen zugeordnet werden. Jeder Ton wird live als reiner Sinus erzeugt.</p>'+
    CATS.map((c,i)=>'<h3>'+c+'</h3><ul>'+SOL.filter(p=>p.cat===i).map(p=>'<li><b>'+p.f+' Hz · '+p.kurz+'</b> – '+p.wann+'</li>').join('')+'</ul>').join('')+
@@ -372,7 +390,7 @@ const layers={};
 const targetGain=()=>volume*volume*0.9;
 const natGain=()=>natVol*natVol*0.9;
 const fmt=f=>f.toFixed(3).replace(/0+$/,"").replace(/\.$/,"").replace(".",",");
-const TH=()=>{ if(tab==="profile"&&profId){const p=PROFILES.find(x=>x.id===profId); if(p) return THEME[p.theme]} return THEME[tab]; };
+const TH=()=>{ if(tab==="profile"){ const p=profId?PROFILES.find(x=>x.id===profId):null; if(p) return THEME[p.theme]; if(seq&&seq.theme) return THEME[seq.theme]; } return THEME[tab]; };
 const byF=f=>SOL.find(p=>p.f===f);
 function parse(t){t=t.trim().replace(/hz/i,"").trim().replace(",",".");
   if(!/^\d+(\.\d+)?$|^\.\d+$/.test(t))return null;const v=Number(t);return v>=MIN&&v<=MAX?v:null}
@@ -483,6 +501,7 @@ function ensureVoices(){
   voices=[0,1].map(()=>{ const o=ctx.createOscillator(), g=ctx.createGain(); o.type="sine"; o.frequency.value=freq; g.gain.value=0; o.connect(g); g.connect(toneG); o.start(); return {o,g}; });
 }
 function stopSeq(sec){
+  sighNodes.forEach(n=>{ try{ n.stop(); }catch(e){} }); sighNodes=[];   // noch geplante Seufzer verwerfen
   if(!voices||!ctx)return;
   const now=ctx.currentTime;
   voices.forEach(v=>{ const val=v.g.gain.value; v.g.gain.cancelScheduledValues(now); v.g.gain.setValueAtTime(val,now);
@@ -505,6 +524,12 @@ function startSeq(slowIn,delay){
     voices[n].g.gain.setValueCurveAtTime(EQ_IN,a,XF);
     voices[cur].g.gain.setValueCurveAtTime(EQ_OUT,a,XF);
     cur=n;
+  }
+  if(seq.sigh&&sighOn){   // Seufzer: «phase» = kurz nach jedem Phasenwechsel (Beginn des Ausatmens), «start» = drei Seufzer zu Beginn
+    const times=[];
+    if(seq.sigh==="phase"){ let T2=0; for(let i=0;i<st.length-1;i++){ T2+=st[i].min*60; times.push(T2+4); } }
+    else if(seq.sigh==="start") times.push(4,14,24);
+    times.forEach(x=>scheduleSigh(t0+x));
   }
   seqWall=Date.now()+(delay||0)*1000; seqIdx=0; freq=st[0].f; store.set("freq",freq);
 }
@@ -586,10 +611,23 @@ function strikeGong(){ // derselbe Klang wie zu Beginn, in der aktuellen Lautst�
 }
 
 /* ---------- Naturklänge (synthetisch, keine Aufnahmen) ---------- */
-function noise(){
+function noiseBuffer(){
   if(!noiseBuf){ const n=ctx.sampleRate*4; noiseBuf=ctx.createBuffer(1,n,ctx.sampleRate);
     const d=noiseBuf.getChannelData(0); for(let i=0;i<n;i++) d[i]=Math.random()*2-1; }
-  const s=ctx.createBufferSource(); s.buffer=noiseBuf; s.loop=true; s.start(); return s;
+  return noiseBuf;
+}
+function noise(){
+  const s=ctx.createBufferSource(); s.buffer=noiseBuffer(); s.loop=true; s.start(); return s;
+}
+/* Seufzer: leiser, langer Ausatemton (gefiltertes Rauschen, Filter fährt nach unten), markiert Phasenwechsel oder Beginn */
+let sighNodes=[], sighOn=store.get("sigh",true)!==false;
+function scheduleSigh(t){
+  const n=ctx.createBufferSource(); n.buffer=noiseBuffer(); n.loop=true;
+  const bp=filt("bandpass",1400,0.9), lp=filt("lowpass",2600), g=ctx.createGain();
+  bp.frequency.setValueAtTime(1400,t); bp.frequency.exponentialRampToValueAtTime(480,t+2.8);
+  g.gain.setValueAtTime(0.0001,t); g.gain.linearRampToValueAtTime(0.7,t+0.45); g.gain.exponentialRampToValueAtTime(0.0005,t+2.9);
+  n.connect(bp); bp.connect(lp); lp.connect(g); g.connect(toneG); n.start(t); n.stop(t+3.0);
+  sighNodes.push(n);
 }
 function lfoTo(freqHz,depth,target,type){
   const o=ctx.createOscillator(); o.type=type||"sine"; o.frequency.value=freqHz;
@@ -646,7 +684,7 @@ function toggleNat(id){
 function setStatus(t){$("status").textContent=t}
 function mmss(s){s=Math.max(Math.ceil(s),0);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
 function shortMeaning(){
-  if(seq) return "Yoga "+seq.name;
+  if(seq) return seq.kind==="profile"?seq.steps[Math.max(seqIdx,0)].name:"Yoga "+seq.name;
   if(microId){ const m=MICRO.find(x=>x.id===microId); return m?m.k:""; }
   if(profId){ const p=PROFILES.find(x=>x.id===profId); return p?p.kurz:""; }
   if(kind==="brain"){ const b=BRAIN.find(x=>x.hz===brainHz); return b?b.k:""; }
@@ -655,7 +693,7 @@ function shortMeaning(){
 }
 const breathCurve=(c,bi,bo)=>c<bi?0.5-0.5*Math.cos(Math.PI*c/bi):0.5+0.5*Math.cos(Math.PI*(c-bi)/bo); // 0 = leer, 1 = voll
 let breathT0=null; // Beginn der Atmung in performance.now()-Millisekunden; bei Yoga mit Klangschale erst nach der Einleitung
-const breathWanted=()=>playing&&((!!seq&&seqBreath)||(breathOn&&(tab==="atem"||atemSess||!!profId))); // überall, wo geatmet wird, in jedem Bereich
+const breathWanted=()=>playing&&((!!seq&&(seqBreath||seq.kind==="profile"))||(breathOn&&(tab==="atem"||atemSess||!!profId))); // überall, wo geatmet wird, in jedem Bereich
 const breathActive=()=>breathWanted()&&breathT0!==null&&performance.now()>=breathT0;
 const breathPhase=(cyc)=>((performance.now()-breathT0)/1000)%cyc;
 const breathText=()=>tab==="atem"||tab==="yoga"||tab==="profile"; // nur dort ersetzt «Einatmen · 3» den Infotext
@@ -668,7 +706,7 @@ function render(){
   $("if").textContent=fmt(shown());
   $("play").innerHTML=playing?'<svg viewBox="0 0 24 24"><rect x="5" y="3" width="5" height="18" rx="1.5"/><rect x="14" y="3" width="5" height="18" rx="1.5"/></svg>':'<svg viewBox="0 0 24 24"><path d="M8 3.5v17l13-8.5z"/></svg>';
   $("play").setAttribute("aria-label",playing?"Pause":"Abspielen");
-  const key=tab==="profile"?(microId?"micro:"+microId:profId?"prof:"+profId:""):tab==="yoga"?(seq?"yoga:"+seq.id:""):(kind==="brain"?"brain:"+brainHz:"pure:"+freq);
+  const key=tab==="profile"?(microId?"micro:"+microId:profId?"prof:"+profId:(seq&&seq.kind==="profile"?"pseq:"+seq.id:"")):tab==="yoga"?(seq&&seq.kind!=="profile"?"yoga:"+seq.id:""):(kind==="brain"?"brain:"+brainHz:"pure:"+freq);
   document.querySelectorAll("[data-k]").forEach(b=>b.classList.toggle("sel",b.dataset.k===key));
   document.querySelectorAll("#nat .chip").forEach(b=>b.classList.toggle("sel",natOn.includes(b.dataset.n)));
   const eff=curTimer(), ts=$("tsel"), mode=sessMin!==null?"sess":timerAuto?"auto":"fix";
@@ -685,10 +723,15 @@ function render(){
   renderInfo(); applyDim();
 }
 function renderInfo(){
-  let ort="",th="",w="",col=TH().c;
+  let ort="",th="",thHtml=null,w="",col=TH().c;
   if(tab==="profile"){
     const p=profId?PROFILES.find(x=>x.id===profId):null, mi=microId?MICRO.find(x=>x.id===microId):null;
     if(mi){ ort="Sekunden-Session · "+mi.k; th=mi.e; w=mi.sec+" Sekunden · "+mi.f+" Hz"; }
+    else if(seq&&seq.kind==="profile"){   // Reise mit Phasen: aktuelle Phase gross
+      const i=Math.max(seqIdx,0), st=seq.steps[Math.min(i,seq.steps.length-1)];
+      ort=seq.name+" · Phase "+(i+1)+" von "+seq.steps.length; th=st.name; thHtml=st.name+'<small class="zw">'+st.zweck+'</small>';
+      w="Atem "+seq.breath[0]+"/"+seq.breath[1]+" · "+yTotal(seq)+" min";
+    }
     else if(p){ ort="Profil · "+p.name; th=p.kurz;
       const tone=p.tone.k==="brain"?BRAIN.find(x=>x.hz===p.tone.hz).name+" "+p.tone.hz+" Hz":p.tone.f+" Hz";
       w=tone+" · "+tlabel(p.timer)+(p.breath?" · Atem "+BREATH_IN+"/"+BREATH_OUT:""); }
@@ -714,7 +757,7 @@ function renderInfo(){
       const il=playing&&breathT0!==null?(breathT0-performance.now())/1000:0; if(il>0.3) w="Klangschale · Start in "+Math.ceil(il)+" s"; }
     else { ort="Yoga"; th="Sanfte Abfolge mit Überblendung"; w="Wähle Morgen, Abend, Flow, Tief oder Kurz."; }
   } else { ort="Mehr"; th="Eigene Frequenz, Naturklänge"; w="Stelle eine eigene Frequenz ein und mische Naturklänge dazu."; }
-  $("iort").textContent=ort; $("iort").style.color=col; $("ith").textContent=th;
+  $("iort").textContent=ort; $("iort").style.color=col; if(thHtml) $("ith").innerHTML=thHtml; else $("ith").textContent=th;
   if(!(breathActive()&&breathText())) $("iw").textContent=w;
 }
 
@@ -788,9 +831,11 @@ function buildPanel(){
   if(tab==="more")return;
   let cols=5;
   if(tab==="profile"){
-    segs(["Profile","Sekunden-Sessions"],pfView==="micro"?1:0,i=>{pfView=i?"micro":"profiles";store.set("pfv",pfView);buildPanel();render()});
+    segs(["Profile","Sekunden"],pfView==="micro"?1:0,i=>{pfView=i?"micro":"profiles";store.set("pfv",pfView);buildPanel();render()});
+    if(pfView!=="micro") chip("💨 Seufzer",sighOn,()=>{sighOn=!sighOn;store.set("sigh",sighOn);buildPanel();render()});
     if(pfView==="micro"){ cols=3; MICRO.forEach(m=>card("micro:"+m.id,m.k,m.f+" Hz · "+m.sec+" s",null,()=>applyMicro(m),"pm pw")); }
-    else { cols=4; PROFILES.forEach(p=>{ card("prof:"+p.id,p.name,tlabel(p.timer),null,()=>applyProfile(p)); $("grid").lastChild.classList.add("pf"); }); }
+    else { cols=4; PROFILES.forEach(p=>{ card("prof:"+p.id,p.name,tlabel(p.timer),null,()=>applyProfile(p)); $("grid").lastChild.classList.add("pf"); });
+      PSEQ.forEach(p=>{ card("pseq:"+p.id,p.label,tlabel(yTotal(p)),null,()=>applyYoga(p)); $("grid").lastChild.classList.add("pf"); }); }
   } else if(tab==="sol"){
     segs(["Alle"].concat(CATS),catSel+1,i=>{catSel=i-1;buildPanel();applyDim();render()});
     const items=SOL.filter(p=>catSel<0||p.cat===catSel); cols=Math.min(items.length,5);
