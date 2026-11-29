@@ -327,7 +327,7 @@ const MICRO_TABLE=[ // [Mehrwert, Sekunden, Frequenz]
 ];
 const MICRO_HEAD=["Mehrwert (Mikro-Reaktion)","Sekunden","Frequenz"];
 const SHARE_URL="https://sebastiankch.github.io/KingsSolfeggio/";
-const APP_VERSION="1.17.0", APP_DATE="20261129"; // einzige Quelle der Versionsangabe
+const APP_VERSION="1.18.0", APP_DATE="20261129"; // einzige Quelle der Versionsangabe
 const NOTE_END='';
 const VALUE={ // kurzer Mehrwert je Bereich (Nutzen der App, keine Wirkversprechen)
  profile:"Ein Tipp statt Einstellen: Ton, Dauer und Atemrhythmus sind passend gesetzt, du musst nichts abwägen. Dazu zwei Reisen mit Phasen zum Loslassen und kurze Sekunden-Sessions für zwischendurch.",
@@ -348,7 +348,7 @@ const SW_TAB={ // Schalter des jeweiligen Bereichs
  more:['<b>Eigene Frequenz und «Abspielen»:</b> spielt jede Frequenz von 20 bis 20 000 Hz, Komma oder Punkt.']
 };
 const SW_ALL=['<b>🐦 Vögel · 🌲 Wald · 🌾 Wiese:</b> Naturklänge zum Ton zuschalten, einzeln oder zusammen; nochmals tippen schaltet sie aus. Ihre Lautstärke regelst du mit dem Regler unter «Mehr».','<b>Symbol oben links an der Figur (Ansicht):</b> wechselt zwischen Figur, Kugel und Figur mit Kugel; die Wahl wird gemerkt.','<b>− und + in der Kopfzeile des Menüs:</b> klappt das Menü ein oder aus. Eingeklappt bleiben nur Lautstärke und Timer, Figur oder Kugel und Atemkurve bekommen den Platz; der Zustand wird gemerkt.','<b>i:</b> öffnet diese Erklärung und klappt dabei das Menü ein; nochmals «i» bringt alles zurück.','<b>Regler:</b> Lautstärke des Tons (Naturklänge haben unter «Mehr» einen eigenen).','<b>Timer:</b> «Auto» nimmt die empfohlene Dauer der gewählten Frequenz, du kannst auch eine feste Zeit von 15 Sekunden bis 90 Minuten oder endlos wählen. Profile, Reisen, Yoga-Abfolgen und Sekunden-Sessions bringen ihre eigene Dauer mit. Am Ende blendet der Ton aus.','<b>Teilen-Symbol im Footer:</b> QR-Code, Link oder Bild teilen und «Zum Home-Bildschirm».'];
-const KUGEL_HTML='<h3>Die Kugel: was bedeutet sie?</h3><p>Die Kugel zeigt den Ton als Bild. Auf ihrer Oberfläche liegt ein Wellenmuster, das sich mit der Frequenz ändert: ein tiefer Ton gibt ein grobes, weites Muster, ein hoher ein feines, sternförmiges.</p><ul><li><b>Form und Zahl (heilige Geometrie):</b> Treffen mehrere gleich starke Wellen gleichmässig aus 3, 6 oder 9 Richtungen aufeinander, verstärken und löschen sie sich an festen Stellen aus. Es entstehen Linien, Sterne und Waben, wie bei Sand auf einer schwingenden Platte oder Wasser unter Schall (Kymatik); bei 6 ähnelt das Muster der Blume des Lebens. Die Zahl richtet sich nach der Quersumme der Frequenz (174 gibt 3, 528 gibt 6, 963 gibt 9). Diese Regel ist eine Gestaltungsidee der App, keine Naturregel.</li><li><b>Farbe:</b> Bei den Solfeggio-Frequenzen ist es die Farbe des zugehörigen Punkts an der Figur, sonst die Farbe des Bereichs.</li><li><b>Bewegung:</b> Die Kugel pulsiert mit dem Atem (grösser beim Einatmen, kleiner beim Ausatmen), bei Gehirn-Takten im Takt des Bandes und reagiert auf den Pegel von Naturklängen, Klangschale und Gong. Beim Start einer Frequenz leuchtet sie kurz auf, eine Welle läuft nach aussen, und die Krone erscheint.</li><li><b>Hinweis:</b> Das Muster ist nachempfunden und keine Messung, wie sie etwa ein CymaScope liefert.</li><li><b>Eigene Bilder statt der Kugel:</b> <b>Reset Brain</b> zeigt ein Gehirn, dessen Netz sich mit den Tönen verknüpft (hohe Töne vorne, tiefe hinten). <b>Overthinker</b> zeigt ein Gehirn mit vielen unruhigen Gedanken, die mit der Sitzung zur Ruhe kommen. <b>Rucksack ablegen</b> zeigt einen Rucksack, aus dem sich die Sorgen als Steine lösen und der sich danach ordnet. <b>Einschlafen</b> zeigt Mond und Sterne, die nach und nach verlöschen. <b>Nervenreset</b> zeigt Wellen, die erst hektisch zittern und sich dann zu einer ruhigen Welle glätten. <b>Meditation</b> zeigt eine Lotosblüte, die sich langsam öffnet. Bei den <b>Yoga-Abfolgen</b> strahlt die Figur: Eine bewegte Aura mit mehreren fliessenden Konturen, Lichtstrahlen und Funken umgibt sie, in der Farbe der gerade klingenden Frequenz (auch in der Figur-Ansicht). <b>Calm down</b> zeigt eine Feder, die langsam sinkt und zur Ruhe kommt. <b>Fokus</b> zeigt unscharfe Ringe, die sich zu einem scharfen Punkt zusammenziehen. Die Frequenzen, «Emotional Release» und die übrigen Sekunden-Sessions zeigen die Kugel.</li></ul>';
+const KUGEL_HTML='<h3>Die Kugel: was bedeutet sie?</h3><p>Die Kugel zeigt den Ton als Bild. Auf ihrer Oberfläche liegt ein Wellenmuster, das sich mit der Frequenz ändert: ein tiefer Ton gibt ein grobes, weites Muster, ein hoher ein feines, sternförmiges.</p><ul><li><b>Form und Zahl (heilige Geometrie):</b> Treffen mehrere gleich starke Wellen gleichmässig aus 3, 6 oder 9 Richtungen aufeinander, verstärken und löschen sie sich an festen Stellen aus. Es entstehen Linien, Sterne und Waben, wie bei Sand auf einer schwingenden Platte oder Wasser unter Schall (Kymatik); bei 6 ähnelt das Muster der Blume des Lebens. Die Zahl richtet sich nach der Quersumme der Frequenz (174 gibt 3, 528 gibt 6, 963 gibt 9). Diese Regel ist eine Gestaltungsidee der App, keine Naturregel.</li><li><b>Farbe:</b> Bei den Solfeggio-Frequenzen ist es die Farbe des zugehörigen Punkts an der Figur, sonst die Farbe des Bereichs.</li><li><b>Bewegung:</b> Die Kugel pulsiert mit dem Atem (grösser beim Einatmen, kleiner beim Ausatmen), bei Gehirn-Takten im Takt des Bandes und reagiert auf den Pegel von Naturklängen, Klangschale und Gong. Beim Start einer Frequenz leuchtet sie kurz auf, eine Welle läuft nach aussen, und die Krone erscheint.</li><li><b>Hinweis:</b> Das Muster ist nachempfunden und keine Messung, wie sie etwa ein CymaScope liefert.</li><li><b>Eigene Bilder statt der Kugel:</b> <b>Reset Brain</b> zeigt ein Gehirn, dessen Netz sich mit den Tönen verknüpft (hohe Töne vorne, tiefe hinten). <b>Overthinker</b> zeigt ein Gehirn mit vielen unruhigen Gedanken, die mit der Sitzung zur Ruhe kommen. <b>Rucksack ablegen</b> zeigt einen Rucksack, aus dem sich die Sorgen als Steine lösen und der sich danach ordnet. <b>Einschlafen</b> zeigt Mond und Sterne, die nach und nach verlöschen. <b>Nervenreset</b> zeigt Wellen, die erst hektisch zittern und sich dann zu einer ruhigen Welle glätten. <b>Meditation</b> zeigt eine Lotosblüte, die sich langsam öffnet. Bei den <b>Yoga-Abfolgen</b> strahlt die Figur: Eine bewegte Aura mit mehreren fliessenden Konturen, Lichtstrahlen und Funken umgibt sie, in der Farbe der gerade klingenden Frequenz (auch in der Figur-Ansicht). <b>Calm down</b> zeigt eine Feder, die langsam sinkt und zur Ruhe kommt. <b>Fokus</b> zeigt unscharfe Ringe, die sich zu einem scharfen Punkt zusammenziehen. Bei den Sekunden-Sessions zeigt <b>Harmonie</b> zwei Kreise und Wellen, die sich verbinden, <b>Clear Mind</b> Gedankenstaub, der sich löst und einen klaren Kristall zurücklässt, <b>Reset</b> ein Einschaltsymbol mit Druckwellen und <b>God Frequency</b> ein Auge, das sich öffnet und strahlt. Die Frequenzen, «Emotional Release» und «Release» zeigen die Kugel.</li></ul>';
 const UPD_HTML='<h3>Update-Hinweis</h3><p>Die App aktualisiert sich selbst: Beim Öffnen und nach längerer Pause fragt sie bei derselben Seite nach, ob es eine neue Version gibt, und lädt sich dann neu. Das passiert nie mitten in einer Sitzung, sondern erst, wenn kein Ton läuft. Die aktuelle Version steht unten im Footer (zum Beispiel v1.12.6.20261129); du musst nichts tun.</p>';
 const switchHtml=t=>'<h3>Schalter und Symbole</h3><ul>'+(SW_TAB[t]||[]).concat(SW_ALL).map(x=>'<li>'+x+'</li>').join('')+'</ul>'+KUGEL_HTML+UPD_HTML;
 const valueHtml=t=>'<h3>Was bringt dir das?</h3><p>'+VALUE[t]+'</p>';
@@ -1141,6 +1141,68 @@ function drawLotus(tSec,dt,p,k,R0,C,C2){
   if(view==="orb") drawOrbCrown(g,cx,cyB-1.0*s*0.95-0.08*s+0.5*s*1.04,s*0.5,C,C2);
   g.globalCompositeOperation="source-over";
 }
+/* ---------- Bilder für Sekunden-Sessions: Harmonie, Clear Mind, Reset, God Frequency ---------- */
+let clearDots=null;
+function drawHarmony(tSec,dt,p,k,R0,C,C2){   // Harmonie: zwei Kreise und zwei Wellen nähern sich und verbinden sich
+  const g=og, W=orbW, H=orbH, motion=reduce?0:1, prog=sessProg(), m=playing?smoothstep(0,0.75,prog):0;
+  const s=Math.min(R0*1.15,W/2-6,H/2-6), r=0.5*s, d=r*(1.9-0.9*m), cx=W/2, cy=H/2, ax=cx-d/2, bx=cx+d/2;
+  g.clearRect(0,0,W,H); g.globalCompositeOperation="lighter";
+  const gl=g.createRadialGradient(cx,cy,0,cx,cy,s*1.25); gl.addColorStop(0,rgba(C,(0.1+0.2*m)*k)); gl.addColorStop(1,rgba(C,0)); g.fillStyle=gl; g.fillRect(0,0,W,H);
+  g.save(); g.beginPath(); g.arc(ax,cy,r,0,6.2832); g.clip(); g.fillStyle=rgba(C2,(0.05+0.2*m)*k); g.beginPath(); g.arc(bx,cy,r,0,6.2832); g.fill(); g.restore();   // gemeinsame Mitte
+  g.shadowColor=rgba(C2,0.9); g.shadowBlur=10; g.lineWidth=1.3;
+  g.strokeStyle=rgba(C,0.7*k); g.beginPath(); g.arc(ax,cy,r,0,6.2832); g.stroke(); g.strokeStyle=rgba(C2,0.7*k); g.beginPath(); g.arc(bx,cy,r,0,6.2832); g.stroke(); g.shadowBlur=0;
+  for(let w=0;w<2;w++){ g.beginPath(); for(let x=ax-r*1.1;x<=bx+r*1.1;x+=3){ const u=(x-ax)/(bx-ax), env=Math.sin(Math.PI*Math.min(1,Math.max(0,(x-(ax-r*1.1))/((bx+r*1.1)-(ax-r*1.1))))), y=cy+(w?-1:1)*Math.sin(u*6.2832*1.5+tSec*1.2*motion+w*3.14*(1-m))*r*0.45*env*(1-0.55*m);
+      x>ax-r*1.1?g.lineTo(x,y):g.moveTo(x,y); } g.strokeStyle=rgba(w?C2:C,0.55*k); g.lineWidth=1.1; g.stroke(); }   // zwei Wellen, die sich im Gleichklang überlagern
+  for(let i=0;i<3;i++){ const t=((tSec*0.25*motion+i/3)%1); g.strokeStyle=rgba(C2,(1-t)*0.4*k*(0.3+0.7*m)); g.lineWidth=1; g.beginPath(); g.ellipse(cx,cy,r*(0.3+1.5*t),r*(0.3+1.5*t)*1.0,0,0,6.2832); g.stroke(); }   // Resonanzringe
+  if(view==="orb") drawOrbCrown(g,cx,cy-r*0.55,s*0.62,C,C2);
+  g.globalCompositeOperation="source-over";
+}
+function drawClear(tSec,dt,p,k,R0,C,C2){   // Clear Mind: Gedankenstaub löst sich auf, ein klarer Kristall bleibt
+  const g=og, W=orbW, H=orbH, motion=reduce?0:1, prog=sessProg(), c=playing?smoothstep(0,0.8,prog):0;
+  if(!clearDots){ imgSeed(); clearDots=Array.from({length:70},()=>({a:imgRnd()*6.28,rr:0.1+0.9*imgRnd(),sp:0.6+1.2*imgRnd(),ph:imgRnd()*6.28,r:0.8+1.8*imgRnd()})); }
+  const s=Math.min(R0*1.15,W/2-6,H/2-6), cx=W/2, cy=H/2;
+  g.clearRect(0,0,W,H); g.globalCompositeOperation="lighter";
+  const fog=g.createRadialGradient(cx,cy,0,cx,cy,s*1.2); fog.addColorStop(0,rgba(C2,(0.07+0.2*c)*k)); fog.addColorStop(1,rgba(C,0)); g.fillStyle=fog; g.fillRect(0,0,W,H);
+  clearDots.forEach(d=>{ const out=1+1.5*c*d.sp, jx=Math.sin(tSec*(1+d.sp)*motion+d.ph)*0.04*s*(1-c), jy=Math.cos(tSec*(0.8+d.sp)*motion+d.ph)*0.04*s*(1-c);
+    const x=cx+Math.cos(d.a)*d.rr*s*out+jx, y=cy+Math.sin(d.a)*d.rr*s*out+jy, al=(0.65*(1-c)+0.05)*k*(d.rr*out<1.3?1:0); if(al<=0.01) return;
+    g.fillStyle="rgba(255,255,255,"+al.toFixed(3)+")"; g.beginPath(); g.arc(x,y,d.r,0,6.2832); g.fill(); });
+  const R=0.5*s, rot=tSec*0.15*motion, al=(0.15+0.85*c)*k;
+  g.shadowColor=rgba(C2,0.9); g.shadowBlur=10; g.strokeStyle=rgba(C,0.85*al); g.lineWidth=1.4; g.beginPath(); for(let i=0;i<=6;i++){ const a=rot+i*1.0472; i?g.lineTo(cx+Math.cos(a)*R,cy+Math.sin(a)*R):g.moveTo(cx+Math.cos(a)*R,cy+Math.sin(a)*R); } g.stroke();
+  g.strokeStyle=rgba(C2,0.6*al); g.lineWidth=1; g.beginPath(); for(let i=0;i<6;i++){ const a=rot+i*1.0472; g.moveTo(cx+Math.cos(a)*R,cy+Math.sin(a)*R); g.lineTo(cx+Math.cos(a+3.1416)*R,cy+Math.sin(a+3.1416)*R); } g.stroke();
+  g.beginPath(); g.arc(cx,cy,R*0.5,0,6.2832); g.stroke(); g.shadowBlur=0;
+  const cg=g.createRadialGradient(cx,cy,0,cx,cy,R*0.45); cg.addColorStop(0,"rgba(255,255,255,"+(0.8*c).toFixed(2)+")"); cg.addColorStop(1,rgba(C2,0)); g.fillStyle=cg; g.beginPath(); g.arc(cx,cy,R*0.45,0,6.2832); g.fill();
+  if(view==="orb") drawOrbCrown(g,cx,cy-R*0.65,s*0.7,C,C2);
+  g.globalCompositeOperation="source-over";
+}
+function drawResetSym(tSec,dt,p,k,R0,C,C2){   // Reset: Einschaltsymbol mit Druckwellen, die den Gedankenfluss unterbrechen
+  const g=og, W=orbW, H=orbH, motion=reduce?0:1, prog=playing?sessProg():0;
+  const s=Math.min(R0*1.15,W/2-6,H/2-6), cx=W/2, cy=H/2, R=0.42*s, flash=Math.exp(-Math.pow((prog-0.12)*9,2)), on=0.35+0.65*smoothstep(0.05,0.3,prog);
+  g.clearRect(0,0,W,H); g.globalCompositeOperation="lighter";
+  const gl=g.createRadialGradient(cx,cy,0,cx,cy,s*1.2); gl.addColorStop(0,rgba(C,(0.08+0.2*on+0.3*flash)*k)); gl.addColorStop(1,rgba(C,0)); g.fillStyle=gl; g.fillRect(0,0,W,H);
+  for(let i=0;i<3;i++){ const e=(prog-0.08-i*0.1)/0.45; if(e<=0||e>=1) continue; g.strokeStyle=rgba(C2,(1-e)*0.7*k); g.lineWidth=1.4; g.beginPath(); g.arc(cx,cy,R*(1+1.3*e),0,6.2832); g.stroke(); }
+  const fl=playing&&prog<0.1?(0.5+0.5*Math.sin(tSec*40*motion)):1;
+  g.shadowColor=rgba(C2,0.95); g.shadowBlur=12+14*flash; g.lineCap="round"; g.lineWidth=2.2; g.strokeStyle="rgba(255,255,255,"+Math.min(1,(0.45+0.5*on)*fl+0.4*flash).toFixed(2)+")";
+  g.beginPath(); g.arc(cx,cy,R,-1.5708+0.65,-1.5708-0.65+6.2832); g.stroke(); g.beginPath(); g.moveTo(cx,cy-R*1.12); g.lineTo(cx,cy-R*0.1); g.stroke(); g.shadowBlur=0;
+  g.strokeStyle=rgba(C,0.4*k*on); g.lineWidth=1; g.beginPath(); g.arc(cx,cy,R*1.18,0,6.2832); g.stroke();
+  if(view==="orb") drawOrbCrown(g,cx,cy-R*0.4,s*0.8,C,C2);
+  g.globalCompositeOperation="source-over";
+}
+function drawEye(tSec,dt,p,k,R0,C,C2){   // God Frequency: das dritte Auge öffnet sich, Strahlen weiten sich
+  const g=og, W=orbW, H=orbH, motion=reduce?0:1, prog=sessProg(), open=playing?smoothstep(0,0.4,prog):0.08, wide=playing?smoothstep(0,0.9,prog):0.1;
+  const s=Math.min(R0*1.15,W/2-6,H/2-6), cx=W/2, cy=H/2, w=0.78*s, h=0.4*s*open;
+  g.clearRect(0,0,W,H); g.globalCompositeOperation="lighter";
+  const gl=g.createRadialGradient(cx,cy,0,cx,cy,s*1.35); gl.addColorStop(0,rgba(C,(0.12+0.22*open)*k)); gl.addColorStop(1,rgba(C,0)); g.fillStyle=gl; g.fillRect(0,0,W,H);
+  for(let j=0;j<32;j++){ const a=6.2832*j/32+tSec*0.03*motion, long=j%2?0.6:1, r0=0.62*s, r1=r0+(0.1+0.55*wide)*s*long*(0.8+0.2*Math.sin(tSec*1.3*motion+j));
+    g.strokeStyle=rgba(j%4===0?C2:C,(0.1+0.3*wide)*k*open); g.lineWidth=j%4===0?1.3:0.8; g.beginPath(); g.moveTo(cx+Math.cos(a)*r0,cy+Math.sin(a)*r0*0.85); g.lineTo(cx+Math.cos(a)*r1,cy+Math.sin(a)*r1*0.85); g.stroke(); }
+  g.shadowColor=rgba(C2,0.9); g.shadowBlur=11; g.lineWidth=1.5; g.strokeStyle=rgba(C,0.85*k);
+  g.beginPath(); g.moveTo(cx-w,cy); g.quadraticCurveTo(cx,cy-2*h,cx+w,cy); g.quadraticCurveTo(cx,cy+2*h,cx-w,cy); g.closePath(); g.fillStyle=rgba(C2,0.05*k*open); g.fill(); g.stroke(); g.shadowBlur=0;
+  if(open>0.15){ const ir=Math.min(0.3*s*open,h*1.4)*(1+0.04*p); g.save(); g.beginPath(); g.moveTo(cx-w,cy); g.quadraticCurveTo(cx,cy-2*h,cx+w,cy); g.quadraticCurveTo(cx,cy+2*h,cx-w,cy); g.closePath(); g.clip();
+    for(let j=0;j<28;j++){ const a=6.2832*j/28; g.strokeStyle=rgba(C2,0.35*k); g.lineWidth=0.7; g.beginPath(); g.moveTo(cx+Math.cos(a)*ir*0.4,cy+Math.sin(a)*ir*0.4); g.lineTo(cx+Math.cos(a)*ir,cy+Math.sin(a)*ir); g.stroke(); }
+    g.strokeStyle=rgba(C,0.8*k); g.lineWidth=1.3; g.beginPath(); g.arc(cx,cy,ir,0,6.2832); g.stroke();
+    const pg=g.createRadialGradient(cx,cy,0,cx,cy,ir*0.5); pg.addColorStop(0,"rgba(255,255,255,0.95)"); pg.addColorStop(1,rgba(C2,0)); g.fillStyle=pg; g.beginPath(); g.arc(cx,cy,ir*0.5,0,6.2832); g.fill(); g.restore(); }
+  if(view==="orb") drawOrbCrown(g,cx,cy-0.5*s,s*0.72,C,C2);
+  g.globalCompositeOperation="source-over";
+}
 function drawFeather(tSec,dt,p,k,R0,C,C2){   // Calm down: eine Feder sinkt langsam und kommt zur Ruhe
   const g=og, W=orbW, H=orbH, motion=reduce?0:1, prog=sessProg(), fall=playing?smoothstep(0,0.9,prog):0.1;
   const s=Math.min(R0*1.15,W/2-8,H/2-6), cx=W/2, y0=H*0.3, y1=H*0.7, y=y0+(y1-y0)*fall+(1-fall)*0.012*H*Math.sin(tSec*1.2*motion);
@@ -1330,7 +1392,7 @@ function drawBrain(tSec,dt,p,k,R0,C,C2,think){
   if(view==="orb") drawOrbCrown(g,cx,oy,s*0.85,C,C2);
   g.globalCompositeOperation="source-over";
 }
-function orbMotif(){ if(seq) return seq.id==="rk"?"pack":(seq.kind!=="profile"?"yoga":null); if(microId==="mreset") return "brain"; if(profId==="over") return "think"; if(profId==="sleep") return "sleep"; if(profId==="nerv") return "wave"; if(profId==="calm") return "feather"; if(profId==="focus") return "focus"; if(profId==="med") return "lotus"; return null; }
+function orbMotif(){ if(seq) return seq.id==="rk"?"pack":(seq.kind!=="profile"?"yoga":null); if(microId==="mreset") return "brain"; if(profId==="over") return "think"; if(profId==="sleep") return "sleep"; if(profId==="nerv") return "wave"; if(profId==="calm") return "feather"; if(microId==="m639") return "harmony"; if(microId==="m741") return "clear"; if(microId==="m417") return "resetsym"; if(microId==="mgod") return "eye"; if(profId==="focus") return "focus"; if(profId==="med") return "lotus"; return null; }
 function drawOrb(tSec,dt,level){
   if(orbCv.clientWidth!==orbW||orbCv.clientHeight!==orbH) fitOrb();
   const W=orbW, H=orbH; if(!W||!H) return;
@@ -1356,7 +1418,7 @@ function drawOrb(tSec,dt,level){
   orbFlash=Math.max(0,orbFlash-dt*1.1);
   const k=(playing?0.62+0.38*Math.min(1,0.4+orbLvl):0.42)*(view==="both"?0.62:1);
   const R0=Math.min(W,H)*(view==="orb"?0.40:0.29), R=R0*(0.86+0.20*p*(playing?1:0.35)+0.05*orbLvl+0.12*orbFlash), cx=W/2, cy=H/2, TAU=6.2832;
-  if(motif){ (motif==="pack"?drawPack:motif==="sleep"?drawSleep:motif==="wave"?drawWave:motif==="lotus"?drawLotus:motif==="yoga"?drawYoga:motif==="feather"?drawFeather:motif==="focus"?drawFocus:(a,b,c,d,e,f,h)=>drawBrain(a,b,c,d,e,f,h,motif==="think"))(tSec,dt,p,k,R0,C,C2); return; }
+  if(motif){ (motif==="pack"?drawPack:motif==="sleep"?drawSleep:motif==="wave"?drawWave:motif==="lotus"?drawLotus:motif==="yoga"?drawYoga:motif==="feather"?drawFeather:motif==="harmony"?drawHarmony:motif==="clear"?drawClear:motif==="resetsym"?drawResetSym:motif==="eye"?drawEye:motif==="focus"?drawFocus:(a,b,c,d,e,f,h)=>drawBrain(a,b,c,d,e,f,h,motif==="think"))(tSec,dt,p,k,R0,C,C2); return; }
   // Muster berechnen: N ebene Wellen im Winkel 2π/N, Knotenlinien leuchten
   const N=cp.n, kk=TAU*cp.c*(0.95+0.10*p), rot=tSec*0.05*motion, cs=[], sn=[], ph=[];
   for(let j=0;j<N;j++){ const a=rot+TAU*j/N; cs.push(Math.cos(a)); sn.push(Math.sin(a)); ph.push(0.45*Math.sin(tSec*0.7*motion+j*1.7)); }
