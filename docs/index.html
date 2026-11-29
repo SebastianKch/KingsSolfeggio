@@ -136,6 +136,7 @@ input[type=text].bad{border-color:#ff9500}
 .pc.pm span{font-size:9.5px;letter-spacing:-.5px;margin-top:5px;padding:0}
 @media (max-width:390px){.pc.pm b{font-size:10px;letter-spacing:-.2px}}
 @media (min-width:700px){.pc.pm b{font-size:16px;margin-top:15px}.pc.pm span{font-size:12px}}
+.bgraph{order:3;width:100%;height:50px;display:block;margin-top:2px}
 </style>
 </head>
 <body>
@@ -153,6 +154,7 @@ input[type=text].bad{border-color:#ff9500}
       <div id="iort" class="iort"></div>
       <div id="ith" class="ith"></div>
       <div id="iw" class="iw"></div>
+      <canvas id="bgraph" class="bgraph" hidden aria-hidden="true"></canvas>
     </div>
     <div id="read" class="read" hidden></div>
   </section>
@@ -275,7 +277,7 @@ const MICRO_TABLE=[
 ];
 const MICRO_HEAD=["Sekunden","Frequenz","Zugeordneter Effekt (Mikro-Reaktion)"];
 const SHARE_URL="https://sebastiankch.github.io/KingsSolfeggio/";
-const APP_VERSION="1.5.3", APP_DATE="20261129"; // einzige Quelle der Versionsangabe
+const APP_VERSION="1.6.0", APP_DATE="20261129"; // einzige Quelle der Versionsangabe
 const NOTE_END='';
 const READ={
  profile:()=>'<h3>Was passt zu mir?</h3><ul><li>Gedanken kreisen → <b>Overthinker</b></li><li>Körperlich angespannt → <b>Nervenreset</b></li><li>Akut gestresst, wenig Zeit → <b>Calm down</b></li><li>Schlecht einschlafen → <b>Einschlafen</b></li><li>Konzentriert arbeiten → <b>Fokus</b></li><li>Still werden → <b>Meditation</b></li><li>Kurzer Impuls, 15 Sekunden → <b>God Frequency</b></li></ul>'+
@@ -295,7 +297,7 @@ const READ={
  atem:()=>'<h3>Atemarbeit</h3><p>Ruhige Frequenzen (174, 285, 396, 432 Hz) zum Runterkommen und vor dem Schlafen. Der Rhythmus <b>4 s ein, 6 s aus</b> hat eine längere Ausatmung. Die Aura der Figur folgt dem Rhythmus.</p><ul><li>Bequem sitzen oder liegen</li><li>Ruhig durch die Nase ein, langsam aus</li><li>5 bis 10 Minuten reichen</li><li>Bei Schwindel oder Unwohlsein aufhören</li></ul>'+NOTE_END,
  yoga:()=>'<h3>Yoga-Abfolgen</h3><p>Statt einer einzigen Frequenz läuft eine sanfte Abfolge aus zwei bis drei Tönen. Zwischen den Tönen wird '+XF+' Sekunden lang überblendet, ohne abrupten Wechsel. Jeder Ton ist ein reiner Sinus in genau der angegebenen Frequenz.</p><ul>'+
    YOGAS.map(y=>'<li><b>Yoga – '+y.name+' ('+yTotal(y)+' min)</b>: '+y.steps.map(s=>s.f+' Hz ('+s.min+' min)').join(' → ')+', Atem '+y.breath[0]+'/'+y.breath[1]+'</li>').join('')+'</ul>'+
-   '<p><b>Atemkreis:</b> Optional bewegt sich ein Kreis an der Figur mit dem Atem (erste Zahl: Sekunden ein, zweite: Sekunden aus). <b>Klangschale:</b> Eine tiefe Klangschale im Tibet-Stil leitet die Sitzung ein. Sie erklingt immer gleich, etwa 6 Sekunden bevor die Yoga-Töne einsetzen, und ist aus Sinustönen nachgebaut. Den Timer stellen die Abfolgen selbst ein; die Einleitung kommt dazu.</p>'+NOTE_END,
+   '<p><b>Atemkreis und Atemkurve:</b> Optional bewegt sich ein Kreis an der Figur mit dem Atem, und eine Kurve neben der Figur steigt beim Einatmen und fällt beim Ausatmen; der Punkt darauf zeigt die aktuelle Stelle (erste Zahl: Sekunden ein, zweite: Sekunden aus). <b>Klangschale:</b> Eine tiefe Klangschale im Tibet-Stil leitet die Sitzung ein und beschliesst sie mit einem Gong. Sie erklingt immer gleich, etwa 6 Sekunden bevor die Yoga-Töne einsetzen, und ist aus Sinustönen nachgebaut. Den Timer stellen die Abfolgen selbst ein; die Einleitung kommt dazu.</p>'+NOTE_END,
  more:()=>'<h3>Mehr</h3><p><b>Eigene Frequenz:</b> 20 bis 20 000 Hz, Komma oder Punkt. Der Ton wird in genau dieser Frequenz als Sinus erzeugt.</p><p><b>Naturklänge:</b> Vögel, Wald und Wiese sind Nachbildungen aus Rauschen und Tönen, keine Aufnahmen. Sie laufen zusammen mit dem Ton und blenden mit dem Timer aus.</p><p><b>Hinweis:</b> Frequenzen sind kein medizinisches Heilmittel, sondern ein Entspannungsinstrument. Zuordnungen sind traditionell oder symbolisch und nicht wissenschaftlich belegt; Gehirnwellen sind EEG-Bänder, keine direkten Heilfrequenzen. Naturklänge sind Nachbildungen.</p><p><b>Datenschutz:</b> Alles läuft auf deinem Gerät. Es werden keine Daten gesendet; gespeichert werden nur deine Einstellungen im Browser.</p>'+RICHT_HTML+NOTE_END
 };
 const TIMERS=[0.25,1,3,5,10,15,20,30,45,60,90,0];
@@ -327,7 +329,7 @@ let seq=null, seqWall=0, seqIdx=-1, voices=null, seqBreath=store.get("ybreath",t
 let pfView=store.get("pfv","profiles"); if(pfView!=="profiles"&&pfView!=="micro") pfView="profiles";
 let fadeLen=FADE_OUT, tickId=null, swapId=null, pauseId=null, birdId=null;
 let ctx=null, osc=null, oscR=null, lfo=null, lfoD=null, panL=null, panR=null, gR=null, isoG=null;
-let swapG=null, toneG=null, master=null, natG=null, audioEl=null, noiseBuf=null;
+let bowlBus=null, swapG=null, toneG=null, master=null, natG=null, audioEl=null, noiseBuf=null;
 const layers={};
 
 const targetGain=()=>volume*volume*0.9;
@@ -372,10 +374,13 @@ function ensureAudio(){
   lfo.connect(lfoD); lfoD.connect(isoG.gain); isoG.connect(swapG);
   swapG.connect(toneG); toneG.connect(master); natG.connect(master);
   osc.start(); oscR.start(); lfo.start(); applyTone();
+  let outNode;
   if(ctx.createMediaStreamDestination){
-    const dest=ctx.createMediaStreamDestination(); master.connect(dest);
+    const dest=ctx.createMediaStreamDestination(); outNode=dest;
     audioEl=new Audio(); audioEl.srcObject=dest.stream; audioEl.setAttribute("playsinline","");
-  } else master.connect(ctx.destination);
+  } else outNode=ctx.destination;
+  master.connect(outNode);
+  bowlBus=ctx.createGain(); bowlBus.connect(outNode);   // Schluss-Gong läuft am Ausblenden vorbei
   natOn.forEach(id=>layerSet(id,true));
 }
 async function play(){
@@ -394,12 +399,13 @@ async function play(){
   playing=true; if(intro) setTimeout(()=>{ if(playing) startShine(); },intro*1000); else startShine();
   armTimer(); introSec=0; birdLoop(); render(); mediaSession();
 }
-function pause(){
+function pause(keepMs){
   if(!playing)return;
+  const ms=typeof keepMs==="number"?keepMs:450;
   playing=false; fadingOut=false; clearInterval(tickId); clearTimeout(swapId); clearTimeout(birdId);
   ramp(master.gain,0,0.4);
   seqIdx=-1;
-  pauseId=setTimeout(()=>{ if(!playing){ stopSeq(0); if(audioEl)audioEl.pause(); ctx&&ctx.suspend(); } },450);
+  pauseId=setTimeout(()=>{ if(!playing){ stopSeq(0); if(audioEl)audioEl.pause(); ctx&&ctx.suspend(); } },ms);
   render(); mediaSession();
 }
 function changeTone(after){
@@ -490,11 +496,16 @@ function armTimer(){
   endAt=Date.now()+T*60000+introSec*1000; fadeLen=Math.min(FADE_OUT,T*60*0.2);
   tickId=setInterval(tick,500); tick();
 }
+function endSession(){ // Ende durch Timer: bei Yoga mit Klangschale beschliesst ein Gong die Sitzung
+  const gong=!!seq&&bowlOn;
+  pause(gong?GONG_RING*1000:undefined);
+  if(gong) strikeGong();
+}
 function tick(){
   seqUpdate();
   if(!playing||!endAt)return;
   const left=(endAt-Date.now())/1000;
-  if(left<=0){ pause(); return; }
+  if(left<=0){ endSession(); return; }
   if(left<=fadeLen&&!fadingOut){ fadingOut=true; ramp(master.gain,0,left); }
   render();
 }
@@ -512,21 +523,27 @@ function mediaSession(){
 /* ---------- Klangschale (Sinus-Teiltöne mit exponentiellem Abklingen) ---------- */
 /* Tiefe Klangschale (Tibet-Stil, nachgebaut aus Sinustönen): immer derselbe Klang, unabhängig von der gewählten Frequenz.
    Grundton um 131 Hz mit leichter Schwebung durch einen zweiten, minimal verstimmten Ton, dazu unharmonische Obertöne und ein leiser Anschlag. */
+const GONG_RING=14; // Sekunden Nachklang des Schluss-Gongs
 const BOWL_INTRO=6; // Sekunden von Anschlag bis Beginn der Yoga-Töne
 const BOWL_PARTIALS=[ // [Frequenz Hz, Pegel, Abklingzeit s]
  [130.8,0.42,17],[132.4,0.30,16],[354,0.16,10],[676,0.07,6],[1105,0.035,3.5]
 ];
-function strikeBowl(){
+function strikeBowl(out){
   if(!ctx)return;
+  out=out||toneG;
   const t=ctx.currentTime+0.03;
   BOWL_PARTIALS.forEach(([f,a,d])=>{
     const o=ctx.createOscillator(), g=ctx.createGain(); o.type="sine"; o.frequency.value=f;
     g.gain.setValueAtTime(0.0001,t); g.gain.linearRampToValueAtTime(a,t+0.04); g.gain.exponentialRampToValueAtTime(0.0005,t+d);
-    o.connect(g); g.connect(toneG); o.start(t); o.stop(t+d+0.1);
+    o.connect(g); g.connect(out); o.start(t); o.stop(t+d+0.1);
   });
   const n=noise(), bp=filt("bandpass",900,1.2), ng=ctx.createGain();   // weicher Anschlag
   ng.gain.setValueAtTime(0.0001,t); ng.gain.linearRampToValueAtTime(0.09,t+0.008); ng.gain.exponentialRampToValueAtTime(0.0005,t+0.08);
-  n.connect(bp); bp.connect(ng); ng.connect(toneG); n.stop(t+0.1);
+  n.connect(bp); bp.connect(ng); ng.connect(out); n.stop(t+0.1);
+}
+function strikeGong(){ // derselbe Klang wie zu Beginn, in der aktuellen Lautstärke
+  if(!ctx||!bowlBus)return;
+  const g=ctx.createGain(); g.gain.value=Math.max(targetGain(),0.12); g.connect(bowlBus); strikeBowl(g);
 }
 
 /* ---------- Naturklänge (synthetisch, keine Aufnahmen) ---------- */
@@ -597,6 +614,7 @@ function shortMeaning(){
   const e=ENGEL_INFO.find(x=>x.f===freq); if(e) return e.k;
   const p=byF(freq); return p?p.kurz:"";
 }
+const breathCurve=(c,bi,bo)=>c<bi?0.5-0.5*Math.cos(Math.PI*c/bi):0.5+0.5*Math.cos(Math.PI*(c-bi)/bo); // 0 = leer, 1 = voll
 const breathActive=()=>playing&&((breathOn&&(tab==="atem"||(tab==="profile"&&!!profId)))||(tab==="yoga"&&!!seq&&seqBreath));
 const curBreath=()=>tab==="yoga"&&seq?seq.breath:[BREATH_IN,BREATH_OUT];
 
@@ -785,6 +803,22 @@ function startShine(){ // Lichtstreifen nach oben; wenn er oben ankommt, erschei
 
 function fit(){const r=cv.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);
   W=r.width;H=r.height;cv.width=Math.round(W*d);cv.height=Math.round(H*d);g2.setTransform(d,0,0,d,0,0)}
+function drawBreathGraph(cv,c,bi,bo,p){ // Atemkurve: steigt beim Einatmen, fällt beim Ausatmen, der Punkt zeigt die Stelle
+  if(cv.hidden) cv.hidden=false;
+  const d=Math.min(window.devicePixelRatio||1,2), w=cv.clientWidth, h=cv.clientHeight;
+  if(!w||!h) return;
+  if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){ cv.width=Math.round(w*d); cv.height=Math.round(h*d); }
+  const g=cv.getContext("2d"), T=TH(), pad=7, W=w-2*pad, Hh=h-2*pad-8, cyc=bi+bo;
+  const X=t=>pad+W*(t/cyc), Y=v=>pad+8+Hh*(1-v);
+  g.setTransform(d,0,0,d,0,0); g.clearRect(0,0,w,h); g.lineCap="round"; g.lineJoin="round";
+  g.strokeStyle="rgba(255,255,255,.12)"; g.lineWidth=1; g.beginPath(); g.moveTo(pad,Y(0)); g.lineTo(pad+W,Y(0)); g.moveTo(pad,Y(1)); g.lineTo(pad+W,Y(1)); g.stroke();
+  g.font="10px -apple-system,system-ui,sans-serif"; g.fillStyle="rgba(255,255,255,.5)"; g.textBaseline="top";
+  g.textAlign="left"; g.fillText("ein",X(0)+1,0); g.textAlign="right"; g.fillText("aus",X(cyc)-1,0);
+  const path=(t1)=>{ g.beginPath(); for(let i=0;i<=90;i++){ const t=t1*i/90; const x=X(t), y=Y(breathCurve(t,bi,bo)); if(i) g.lineTo(x,y); else g.moveTo(x,y); } };
+  path(cyc); g.strokeStyle=T.c2; g.globalAlpha=.4; g.lineWidth=1.6; g.stroke(); g.globalAlpha=1;
+  path(c); g.strokeStyle=T.c; g.lineWidth=2.6; g.shadowColor=T.c; g.shadowBlur=8; g.stroke(); g.shadowBlur=0;
+  g.beginPath(); g.arc(X(c),Y(p),4.2,0,Math.PI*2); g.fillStyle="#fff"; g.shadowColor=T.c2; g.shadowBlur=10; g.fill(); g.shadowBlur=0;
+}
 function frame(t){
   const dt=Math.min((t-lastT)/1000,0.05); lastT=t;
   let level=0;
@@ -843,16 +877,19 @@ function frame(t){
   });
   // Atemrhythmus: Aura folgt 4 s ein / 6 s aus
   const au=document.getElementById("aura"), bc=document.getElementById("bc");
+  const bgr=$("bgraph");
   if(breathActive()){
     const [bi,bo]=curBreath(), c=(performance.now()/1000)%(bi+bo);
-    const p=c<bi?c/bi:1-(c-bi)/bo;
+    const p=breathCurve(c,bi,bo);
     if(au) au.style.transform="scale("+(0.9+0.2*p)+")";
     if(bc){ bc.style.transform="scale("+(0.55+0.8*p)+")"; bc.setAttribute("opacity","1"); }
     const txt=c<bi?"Einatmen · "+(bi-Math.floor(c)):"Ausatmen · "+(bi+bo-Math.floor(c));
     if(txt!==lastBreath){ lastBreath=txt; $("iw").textContent=txt; }
+    drawBreathGraph(bgr,c,bi,bo,p);
   } else {
     if(au) au.style.transform="";
     if(bc) bc.setAttribute("opacity","0");
+    if(bgr&&!bgr.hidden) bgr.hidden=true;
     lastBreath="";
   }
   requestAnimationFrame(frame);
