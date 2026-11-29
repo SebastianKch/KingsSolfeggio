@@ -326,7 +326,7 @@ const MICRO_TABLE=[ // [Mehrwert, Sekunden, Frequenz]
 ];
 const MICRO_HEAD=["Mehrwert (Mikro-Reaktion)","Sekunden","Frequenz"];
 const SHARE_URL="https://sebastiankch.github.io/KingsSolfeggio/";
-const APP_VERSION="1.12.5", APP_DATE="20261129"; // einzige Quelle der Versionsangabe
+const APP_VERSION="1.12.6", APP_DATE="20261129"; // einzige Quelle der Versionsangabe
 const NOTE_END='';
 const VALUE={ // kurzer Mehrwert je Bereich (Nutzen der App, keine Wirkversprechen)
  profile:"Ein Tipp statt Einstellen: Ton, Dauer und Atemrhythmus sind passend gesetzt, du musst nichts abwägen. Dazu zwei Reisen mit Phasen zum Loslassen und kurze Sekunden-Sessions für zwischendurch.",
@@ -347,7 +347,8 @@ const SW_TAB={ // Schalter des jeweiligen Bereichs
  more:['<b>Eigene Frequenz und «Abspielen»:</b> spielt jede Frequenz von 20 bis 20 000 Hz, Komma oder Punkt.']
 };
 const SW_ALL=['<b>🐦 Vögel · 🌲 Wald · 🌾 Wiese:</b> Naturklänge zum Ton zuschalten, einzeln oder zusammen; nochmals tippen schaltet sie aus. Ihre Lautstärke regelst du mit dem Regler unter «Mehr».','<b>Symbol oben links an der Figur (Ansicht):</b> wechselt zwischen Figur, Kugel und Figur mit Kugel; die Wahl wird gemerkt.','<b>− und + in der Kopfzeile des Menüs:</b> klappt das Menü ein oder aus. Eingeklappt bleiben nur Lautstärke und Timer, Figur oder Kugel und Atemkurve bekommen den Platz; der Zustand wird gemerkt.','<b>i:</b> öffnet diese Erklärung und klappt dabei das Menü ein; nochmals «i» bringt alles zurück.','<b>Regler:</b> Lautstärke des Tons (Naturklänge haben unter «Mehr» einen eigenen).','<b>Timer:</b> «Auto» nimmt die empfohlene Dauer der gewählten Frequenz, du kannst auch eine feste Zeit von 15 Sekunden bis 90 Minuten oder endlos wählen. Profile, Reisen, Yoga-Abfolgen und Sekunden-Sessions bringen ihre eigene Dauer mit. Am Ende blendet der Ton aus.','<b>Teilen-Symbol im Footer:</b> QR-Code, Link oder Bild teilen und «Zum Home-Bildschirm».'];
-const switchHtml=t=>'<h3>Schalter und Symbole</h3><ul>'+(SW_TAB[t]||[]).concat(SW_ALL).map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+const UPD_HTML='<h3>Update-Hinweis</h3><p>Die App aktualisiert sich selbst: Beim Öffnen und nach längerer Pause fragt sie bei derselben Seite nach, ob es eine neue Version gibt, und lädt sich dann neu. Das passiert nie mitten in einer Sitzung, sondern erst, wenn kein Ton läuft. Die aktuelle Version steht unten im Footer (zum Beispiel v1.12.6.20261129); du musst nichts tun.</p>';
+const switchHtml=t=>'<h3>Schalter und Symbole</h3><ul>'+(SW_TAB[t]||[]).concat(SW_ALL).map(x=>'<li>'+x+'</li>').join('')+'</ul>'+UPD_HTML;
 const valueHtml=t=>'<h3>Was bringt dir das?</h3><p>'+VALUE[t]+'</p>';
 const OFFLINE_HTML='<h3>Ohne Internet</h3><p>Die App funktioniert auch ohne Internet, sobald die Seite einmal geladen ist: Alle Töne entstehen auf deinem Gerät. Bitte die Seite dann nicht neu laden und den Tab nicht schliessen, solange du offline bist, sonst lässt sie sich nicht mehr öffnen.</p>';
 const READ={

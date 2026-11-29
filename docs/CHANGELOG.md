@@ -4,6 +4,8 @@
 
 ### Hinzugefügt
 
+- 2026-11-29 (Version 1.12.6.20261129): Web-App: Unter «i» steht in allen sieben Bereichen der neue Abschnitt «Update-Hinweis»: Die App prüft beim Öffnen und nach längerer Pause, ob es eine neue Version gibt, lädt sich dann selbst neu, aber nie mitten in einer Sitzung; die Version steht im Footer. Bisher stand das nur im Datenschutz-Absatz unter «Mehr». Betrifft nur `docs/index.html`. Tests: Skriptprüfung, Headless-Browser (Abschnitt in allen sieben Bereichen, kein Überlauf, keine Skriptfehler).
+
 - 2026-11-29 (Version 1.12.5.20261129): Web-App: Der Abschnitt «Was hat es mit Solfeggio auf sich?» unter «i» (Solfeggio) übernimmt auf ausdrücklichen Wunsch des Auftraggebers dessen gelieferten Text ohne Einschränkungen und ohne Änderung. Der allgemeine Hinweis unter «Mehr» (kein Heilmittel, nicht wissenschaftlich belegt) bleibt unverändert bestehen. Betrifft nur `docs/index.html`. Tests: Skriptprüfung, Sichtprüfung im Headless-Browser.
 
 - 2026-11-29 (Version 1.12.4.20261129): Web-App: Der Abschnitt «Was hat es mit Solfeggio auf sich?» unter «i» (Solfeggio) folgt nun der vom Auftraggeber gelieferten Beschreibung (Skala, gezielt gewählte Töne, energetische und emotionale Wirkung, meditative Nutzung), in fünf Sätzen. Heil- und Wirkaussagen sind als Überlieferung formuliert und mit dem Hinweis versehen, dass sie nicht wissenschaftlich belegt sind und die Töne kein Heilmittel sind; die Aussage «seit Jahrhunderten in verschiedenen Kulturen» wurde nicht übernommen, da nicht belegt. Betrifft nur `docs/index.html`. Tests: Skriptprüfung, Sichtprüfung im Headless-Browser.
