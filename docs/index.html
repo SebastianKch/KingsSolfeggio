@@ -156,6 +156,8 @@ main.min .panel,main.min .tabs,main.min .rdbtn{display:none}
   main.min .info .iw{font-size:14px}
 }
 @media (min-width:880px) and (orientation:landscape){main.min .dock{align-self:end}}
+.pc.pw b{font-size:15px;font-weight:500;margin-top:11px}
+.pc.pw span{font-size:11px;letter-spacing:0}
 </style>
 </head>
 <body>
@@ -290,17 +292,17 @@ const MICRO=[
  {id:"m639",f:639,sec:6,k:"Harmonie",e:"Kurzzeit-Harmoniegefühl, Verbindung, sanfte Klarheit"},
  {id:"m741",f:741,sec:10,k:"Clear Mind",e:"Reinigungs- oder «Clear-Mind»-Impuls, kurze mentale Ordnung"}
 ];
-const MICRO_TABLE=[
- ["3–5 s","963 Hz","Mentale Zentrierung, Klarheitsimpuls, kurzes Gefühl von Weite"],
- ["5–10 s","963 Hz","Mini-Entspannung, Fokuswechsel, inneres «Umschalten»"],
- ["3–6 s","417 Hz (Reset)","Gedankenstopp, Unterbrechung des inneren Dialogs"],
- ["5–12 s","528 Hz","Emotionaler Mini-Release, leichte Beruhigung, harmonisierender Impuls"],
- ["4–8 s","639 Hz","Kurzzeit-Harmoniegefühl, Verbindung, sanfte Klarheit"],
- ["6–12 s","741 Hz","Reinigungs- oder «Clear-Mind»-Impuls, kurze mentale Ordnung"]
+const MICRO_TABLE=[ // [Mehrwert, Sekunden, Frequenz]
+ ["Mentale Zentrierung, Klarheitsimpuls, kurzes Gefühl von Weite","3–5 s","963 Hz"],
+ ["Mini-Entspannung, Fokuswechsel, inneres «Umschalten»","5–10 s","963 Hz"],
+ ["Gedankenstopp, Unterbrechung des inneren Dialogs","3–6 s","417 Hz (Reset)"],
+ ["Emotionaler Mini-Release, leichte Beruhigung, harmonisierender Impuls","5–12 s","528 Hz"],
+ ["Kurzzeit-Harmoniegefühl, Verbindung, sanfte Klarheit","4–8 s","639 Hz"],
+ ["Reinigungs- oder «Clear-Mind»-Impuls, kurze mentale Ordnung","6–12 s","741 Hz"]
 ];
-const MICRO_HEAD=["Sekunden","Frequenz","Zugeordneter Effekt (Mikro-Reaktion)"];
+const MICRO_HEAD=["Mehrwert (Mikro-Reaktion)","Sekunden","Frequenz"];
 const SHARE_URL="https://sebastiankch.github.io/KingsSolfeggio/";
-const APP_VERSION="1.8.0", APP_DATE="20261129"; // einzige Quelle der Versionsangabe
+const APP_VERSION="1.8.1", APP_DATE="20261129"; // einzige Quelle der Versionsangabe
 const NOTE_END='';
 const VALUE={ // kurzer Mehrwert je Bereich (Nutzen der App, keine Wirkversprechen)
  profile:"Ein Tipp statt Einstellen: Ton, Dauer und Atemrhythmus sind passend gesetzt, du musst nichts abwägen. Dazu kurze Sekunden-Sessions für zwischendurch.",
@@ -317,7 +319,7 @@ const READ={
  profile:()=>valueHtml('profile')+'<h3>Was passt zu mir?</h3><ul><li>Gedanken kreisen → <b>Overthinker</b></li><li>Körperlich angespannt → <b>Nervenreset</b></li><li>Akut gestresst, wenig Zeit → <b>Calm down</b></li><li>Schlecht einschlafen → <b>Einschlafen</b></li><li>Konzentriert arbeiten → <b>Fokus</b></li><li>Still werden → <b>Meditation</b></li><li>Kurzer Impuls, 15 Sekunden → <b>God Frequency</b></li></ul>'+
    '<h3>Ein Tipp setzt alles</h3><p>Ein Profil wählt Ton, Timer und Atemrhythmus passend aus und startet sofort. Nochmals tippen stoppt. Die Karten zeigen die Dauer. Danach lässt sich alles in den anderen Bereichen ändern. Die Studienlage zu Klangreizen und Gehirnwellen ist uneinheitlich.</p>'+
    '<h3>Die Profile im Detail</h3>'+PROFILES.map(p=>'<p><b>'+p.name+' ('+tlabel(p.timer)+')</b> · '+p.desc+'</p>').join('')+
-   '<h3>Sekunden-Sessions</h3><p>Sehr kurze Klangimpulse. Die Effekte sind traditionelle Zuordnungen und Erfahrungsberichte.</p><table class="tbl"><tr>'+MICRO_HEAD.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+MICRO_TABLE.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table><button id="copyTbl" class="cpbtn">Übersicht kopieren</button>'+OFFLINE_HTML+NOTE_END,
+   '<h3>Sekunden-Sessions</h3><p><b>Mehrwert:</b> ein kurzer Impuls statt einer langen Sitzung, wenn du nur Sekunden Zeit hast: kurz zentrieren, umschalten oder Gedanken unterbrechen. Die Karten zeigen, wofür der Impuls steht, die Frequenz steht klein darunter. Die Effekte sind traditionelle Zuordnungen und Erfahrungsberichte.</p><table class="tbl"><tr>'+MICRO_HEAD.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+MICRO_TABLE.map(r=>'<tr>'+r.map((c,i)=>'<td>'+(i===0?'<b>'+c+'</b>':c)+'</td>').join('')+'</tr>').join('')+'</table><button id="copyTbl" class="cpbtn">Übersicht kopieren</button>'+OFFLINE_HTML+NOTE_END,
  sol:()=>valueHtml('sol')+'<h3>Die neun Solfeggio-Frequenzen</h3><p>Eine überlieferte Tonreihe, der bestimmte Stimmungen zugeordnet werden. Jeder Ton wird live als reiner Sinus erzeugt.</p>'+
    CATS.map((c,i)=>'<h3>'+c+'</h3><ul>'+SOL.filter(p=>p.cat===i).map(p=>'<li><b>'+p.f+' Hz · '+p.kurz+'</b> – '+p.wann+'</li>').join('')+'</ul>').join('')+
    '<p>Tippe eine Frequenz zum Starten, nochmals tippen zum Stoppen. Tiefe Töne geben kleine Lautsprecher leise wieder, mit Kopfhörern klingen sie besser.</p>'+RICHT_HTML+NOTE_END,
@@ -687,11 +689,11 @@ function renderInfo(){
   let ort="",th="",w="",col=TH().c;
   if(tab==="profile"){
     const p=profId?PROFILES.find(x=>x.id===profId):null, mi=microId?MICRO.find(x=>x.id===microId):null;
-    if(mi){ ort="Sekunden-Session · "+mi.f+" Hz"; th=mi.k; w=mi.e+" ("+mi.sec+" s)"; }
+    if(mi){ ort="Sekunden-Session · "+mi.k; th=mi.e; w=mi.sec+" Sekunden · "+mi.f+" Hz"; }
     else if(p){ ort="Profil · "+p.name; th=p.kurz;
       const tone=p.tone.k==="brain"?BRAIN.find(x=>x.hz===p.tone.hz).name+" "+p.tone.hz+" Hz":p.tone.f+" Hz";
       w=tone+" · "+tlabel(p.timer)+(p.breath?" · Atem "+BREATH_IN+"/"+BREATH_OUT:""); }
-    else if(pfView==="micro"){ ort="Sekunden-Sessions"; th="Kurze Klangimpulse"; w="Tippe eine Karte, der Ton endet nach wenigen Sekunden."; }
+    else if(pfView==="micro"){ ort="Sekunden-Sessions"; th="Kurzer Impuls für zwischendurch"; w="Tippe eine Karte: Der Klang endet nach wenigen Sekunden."; }
     else { ort="Profile"; th="Wähle, was du brauchst"; w="Ton, Timer und Atem werden passend gesetzt."; }
   } else if(tab==="sol"){
     const p=kind==="pure"?byF(freq):null;
@@ -788,7 +790,7 @@ function buildPanel(){
   let cols=5;
   if(tab==="profile"){
     segs(["Profile","Sekunden-Sessions"],pfView==="micro"?1:0,i=>{pfView=i?"micro":"profiles";store.set("pfv",pfView);buildPanel();render()});
-    if(pfView==="micro"){ cols=3; MICRO.forEach(m=>card("micro:"+m.id,m.f,m.sec+" s · "+m.k,null,()=>applyMicro(m))); }
+    if(pfView==="micro"){ cols=3; MICRO.forEach(m=>card("micro:"+m.id,m.k,m.f+" Hz · "+m.sec+" s",null,()=>applyMicro(m),"pm pw")); }
     else { cols=4; PROFILES.forEach(p=>{ card("prof:"+p.id,p.name,tlabel(p.timer),null,()=>applyProfile(p)); $("grid").lastChild.classList.add("pf"); }); }
   } else if(tab==="sol"){
     segs(["Alle"].concat(CATS),catSel+1,i=>{catSel=i-1;buildPanel();applyDim();render()});
