@@ -20,7 +20,7 @@ Eine einzelne Seite (`docs/index.html`) mit eingebettetem Stil und Programm, ohn
 - **Naturklänge:** Vögel, Wald, Wiese aus Rauschen und Tönen
 - **Oberfläche:** Reiter, Karten (Bedeutung vor Frequenz), Info-Feld, Erklärung («i»), Menü zum Einklappen, Timer mit «Auto»
 - **Figur und Animation:** feine Linienfigur (SVG), Schwungwelle (Canvas), Leuchten, Lichtstreifen mit Krone, Atemkreis, Atemkurve mit Schweif und Sternen
-- **Kugel:** Energiekugel im Canvas hinter oder statt der Figur (`drawOrb`): Atem- oder Eigenpuls, Taktwellen der Gehirn-Modi, Pegel aus einem Analysator an `master` und `bowlBus`; Ansicht Figur, Kugel oder beides, gespeichert unter `view`
+- **Kugel:** Kymatik-Kugel im Canvas hinter oder statt der Figur (`drawOrb`, `cymaParams`): Überlagerung ebener Wellen (Zähligkeit nach Quersumme der Frequenz, Feinheit nach Frequenz), auf eine Kugel projiziert und schattiert, Atem- oder Eigenpuls, Taktwellen der Gehirn-Modi, Pegel aus einem Analysator an `master` und `bowlBus`; Ansicht Figur, Kugel oder beides, gespeichert unter `view`
 - **Teilen und Kopieren:** Fenster mit QR-Code, Web Share, «Zum Home-Bildschirm»
 - **Aktualisierung:** bedingte Anfrage an die eigene Seite beim Öffnen und nach längerer Pause; Vergleich von `APP_VERSION` und `APP_DATE`; Neuladen nie während eines Tons; Schleifenschutz
 
