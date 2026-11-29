@@ -1,11 +1,11 @@
 # Aktive Version
 
-- Projekt: `[PROJEKTNAME]`
-- Version: `[VERSION]`
-- Produktive Datei/Startpunkt: `[DATEI_ODER_STARTPUNKT]`
-- Commit: `[COMMIT_HASH]`
-- Restore-Tag: `[RESTORE_TAG]`
-- SHA-256: `[SHA256_ODER_NICHT_ANWENDBAR]`
-- Teststatus: `[GEPRUEFT_AM_YYYY-MM-DD]`
-- Vorheriger geprüfter Stand: `[VORHERIGER_COMMIT_ODER_TAG]`
-- Restore-Anweisung: `git switch -c restore/[BEZEICHNUNG] [RESTORE_TAG_ODER_COMMIT]`
+- Projekt: `Solfeggio`
+- Version: `1.0` (Entwurf, noch kein geprüfter Stand)
+- Produktive Datei/Startpunkt: `Solfeggio.xcodeproj`
+- Commit: `noch keiner (Branch feature/solfeggio-app, ungeprüft)`
+- Restore-Tag: `keiner`; Restore-Basis ist `main` (Commit «Initial commit», enthält nur die Vorlage)
+- SHA-256: `nicht anwendbar`
+- Teststatus: `ungeprüft: nicht in Xcode gebaut, nicht auf dem iPhone getestet`
+- Vorheriger geprüfter Stand: `main` (Vorlage ohne App)
+- Restore-Anweisung: `git switch -c restore/vorlage main`

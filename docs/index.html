@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Solfeggio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Solfeggio">
+<meta name="theme-color" content="#000000">
+<style>
+:root{--accent:#8fa3f5;--soft:rgba(143,163,245,.18);--surface:rgba(255,255,255,.07);--text2:rgba(255,255,255,.6)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#000;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Rounded",system-ui,sans-serif}
+main{max-width:480px;margin:0 auto;padding:calc(24px + env(safe-area-inset-top)) 20px calc(32px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:32px}
+.display{text-align:center}
+#freq{font-size:96px;font-weight:100;line-height:1.05;font-variant-numeric:tabular-nums}
+.hz{font-size:28px;font-weight:300;color:var(--accent)}
+#status{margin-top:10px;min-height:24px;color:var(--text2);font-size:16px}
+#play{align-self:center;width:120px;height:120px;border-radius:50%;border:2px solid rgba(143,163,245,.8);background:rgba(143,163,245,.35);color:#fff;display:flex;align-items:center;justify-content:center}
+#play svg{width:44px;height:44px;fill:#fff}
+.vol{display:flex;align-items:center;gap:14px;color:var(--text2)}
+input[type=range]{flex:1;accent-color:var(--accent);height:32px}
+h2{font-size:17px;font-weight:600;color:var(--text2);margin:0 0 12px}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr);gap:10px}
+button{font:inherit;color:inherit;border:1.5px solid transparent;background:var(--surface);cursor:pointer}
+.chip{border-radius:14px;min-height:48px;font-size:20px;color:var(--text2)}
+.chip.sel{background:var(--soft);border-color:var(--accent);color:#fff}
+.preset{border-radius:18px;min-height:88px;font-size:38px;font-weight:300;font-variant-numeric:tabular-nums;line-height:1}
+.preset small{display:block;font-size:16px;color:var(--accent);margin-top:2px}
+.preset.sel{background:var(--soft);border-color:var(--accent)}
+.row{display:flex;gap:12px}
+input[type=text]{flex:1;min-width:0;height:56px;border-radius:14px;border:1.5px solid transparent;background:var(--surface);color:#fff;font-size:22px;padding:0 16px}
+input[type=text].bad{border-color:#ff9500}
+.go{height:56px;padding:0 18px;border-radius:14px;background:rgba(143,163,245,.35);font-size:20px}
+.note{font-size:13px;color:var(--text2);margin-top:8px}.note.bad{color:#ff9500}
+.info{font-size:13px;color:var(--text2);text-align:center}
+
+.body-wrap{background:radial-gradient(ellipse at 50% 30%,rgba(143,163,245,.14),transparent 70%);border-radius:22px;padding:6px 0}
+#body{width:100%;height:auto;display:block}
+.pt{cursor:pointer}.pt text{font-size:17px;fill:#fff;font-weight:300;font-variant-numeric:tabular-nums}
+.pt .sub{font-size:11px;fill:rgba(255,255,255,.55)}
+.pt.dim{opacity:.28}.pt.sel text.f{font-weight:600}
+.cats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
+.cats .chip{font-size:15px;min-height:44px;padding:6px 8px}
+.cards{display:flex;flex-direction:column;gap:12px}
+.card{text-align:left;border-radius:18px;padding:14px 16px;display:flex;gap:14px;align-items:center;width:100%}
+.card.sel{background:var(--soft);border-color:var(--accent)}
+.card .dot{width:14px;height:14px;border-radius:50%;flex:none}
+.card .n{font-size:30px;font-weight:300;font-variant-numeric:tabular-nums;min-width:74px}
+.card .t{font-size:16px;font-weight:600}.card .w{font-size:14px;color:var(--text2);margin-top:2px}
+.card.hide{display:none}
+.hint{font-size:13px;color:var(--text2);margin-top:12px}
+</style>
+</head>
+<body>
+<main>
+  <section class="display">
+    <div id="freq">432</div><div class="hz">Hz</div>
+    <div id="status">Pausiert</div>
+  </section>
+  <button id="play" aria-label="Abspielen"></button>
+  <section class="vol"><span>🔈</span><input id="vol" type="range" min="0" max="1" step="0.01" aria-label="Lautstärke"><span>🔊</span></section>
+  <section><h2>Frequenzen am Körper</h2>
+    <div class="body-wrap"><svg id="body" viewBox="0 0 360 470" role="img" aria-label="Meditierende Figur mit Frequenzen an den Körperstellen"></svg></div>
+    <div id="cats" class="cats"></div>
+    <div id="cards" class="cards"></div>
+    <div class="hint">Traditionelle Zuordnungen aus der Solfeggio- und Chakra-Lehre. Sie sind nicht wissenschaftlich belegt; die Zeitvorschläge sind Anregungen, keine Regeln. Tippe eine Frequenz an, um sie abzuspielen.</div></section>
+  <section><h2>Timer</h2><div id="timers" class="grid g3"></div>
+    <div class="note">Der Ton blendet in den letzten 30 Sekunden sanft aus.</div></section>
+  
+  <section><h2>Eigene Frequenz</h2>
+    <div class="row"><input id="custom" type="text" inputmode="decimal" placeholder="z. B. 432,0" aria-label="Eigene Frequenz in Hertz"><button class="go" id="go">Abspielen</button></div>
+    <div id="cnote" class="note">20 bis 20 000 Hz, Komma oder Punkt.</div></section>
+  <p class="info">Frequenzen sind kein medizinisches Heilmittel, sondern ein Entspannungsinstrument.</p>
+</main>
+<script>
+"use strict";
+const SOL=[
+ {f:174,name:"Erdung",wann:"Abends zum Herunterfahren, bei Unruhe",cat:0,col:"#c9a24a",x:150,y:432,side:"r"},
+ {f:285,name:"Regeneration",wann:"Nach Anstrengung, in Pausen",cat:0,col:"#a58bd6",x:40,y:240,side:"l"},
+ {f:396,name:"Wurzel: Sicherheit, Loslassen",wann:"Bei Sorgen und Anspannung, vor dem Einschlafen",cat:0,col:"#d9534f",x:150,y:332,side:"r"},
+ {f:417,name:"Sakral: Veränderung, Neubeginn",wann:"In Übergangsphasen, bei kreativen Aufgaben",cat:1,col:"#f0883e",x:150,y:285,side:"r"},
+ {f:432,name:"Grundstimmung",wann:"Allgemein zum Entspannen und Einschlafen",cat:0,col:"#7fd1c7",x:null,y:null},
+ {f:528,name:"Solarplexus: Wohlbefinden",wann:"Tagsüber bei Antriebslosigkeit, für gute Stimmung",cat:1,col:"#f2d04b",x:150,y:238,side:"r"},
+ {f:639,name:"Herz: Verbundenheit",wann:"Abends, für ein Gefühl von Nähe und Ruhe",cat:1,col:"#4cc38a",x:150,y:190,side:"r"},
+ {f:741,name:"Hals: Ausdruck, Klarheit",wann:"Zum Konzentrieren, vor Gesprächen",cat:2,col:"#4aa8e0",x:150,y:128,side:"r"},
+ {f:852,name:"Stirn: Intuition, Einsicht",wann:"Zur Meditation, in ruhigen Momenten",cat:2,col:"#6f6bd8",x:150,y:84,side:"r"},
+ {f:963,name:"Krone: Bewusstsein",wann:"Zur Meditation, für stille Momente",cat:2,col:"#c58ae6",x:150,y:36,side:"r"}
+];
+const CATS=["Einschlafen & Entspannen","Ausgleich & Wohlbefinden","Fokus & Meditation"];
+let catSel=-1;
+const TIMERS=[15,30,45,60,90,0]; // 0 = Endlos
+const FADE_OUT=30, MIN=20, MAX=20000;
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+let freq=store.get("freq",432); if(!(freq>=MIN&&freq<=MAX)) freq=432;
+let volume=store.get("vol",0.5);
+let timerMin=store.get("timer",30);
+let playing=false, fadingOut=false, endAt=0, tickId=null, swapId=null, pauseId=null;
+let ctx=null, osc=null, gain=null, audioEl=null;
+
+const targetGain=()=>volume*volume*0.9;
+const fmt=f=>{let s=f.toFixed(3).replace(/0+$/,"").replace(/\.$/,"");return s.replace(".",",")};
+function parse(t){t=t.trim().replace(/hz/i,"").trim().replace(",",".");
+  if(!/^\d+(\.\d+)?$|^\.\d+$/.test(t))return null;const v=Number(t);return v>=MIN&&v<=MAX?v:null}
+
+function ramp(to,sec){ if(!gain)return; const t=ctx.currentTime,g=gain.gain;
+  g.cancelScheduledValues(t); g.setValueAtTime(g.value,t); g.linearRampToValueAtTime(to,t+Math.max(sec,0.01)); }
+
+function ensureAudio(){
+  if(ctx)return;
+  const AC=window.AudioContext||window.webkitAudioContext;
+  ctx=new AC();
+  gain=ctx.createGain(); gain.gain.value=0;
+  osc=ctx.createOscillator(); osc.type="sine"; osc.frequency.value=freq; osc.connect(gain); osc.start();
+  // Ausgabe über ein <audio>-Element, damit iOS den Ton bei gesperrtem Bildschirm eher weiterspielt.
+  if(ctx.createMediaStreamDestination){
+    const dest=ctx.createMediaStreamDestination(); gain.connect(dest);
+    audioEl=new Audio(); audioEl.srcObject=dest.stream; audioEl.setAttribute("playsinline","");
+  } else gain.connect(ctx.destination);
+}
+
+async function play(){
+  if(playing)return;
+  clearTimeout(pauseId); clearTimeout(swapId);
+  ensureAudio();
+  try{ if(ctx.state!=="running") await ctx.resume(); if(audioEl) await audioEl.play(); }catch(e){ setStatus("Ton konnte nicht gestartet werden."); return; }
+  osc.frequency.setValueAtTime(freq,ctx.currentTime);
+  playing=true; ramp(targetGain(),1.0); armTimer(); render(); mediaSession();
+}
+function pause(){
+  if(!playing)return;
+  playing=false; fadingOut=false; clearInterval(tickId); clearTimeout(swapId);
+  ramp(0,0.4);
+  pauseId=setTimeout(()=>{ if(!playing){ if(audioEl)audioEl.pause(); ctx&&ctx.suspend(); } },450);
+  render(); mediaSession();
+}
+function setFreq(f){
+  freq=f; store.set("freq",f);
+  if(playing){ clearTimeout(swapId); ramp(0,0.12);
+    swapId=setTimeout(()=>{ osc.frequency.setValueAtTime(freq,ctx.currentTime);
+      if(fadingOut) ramp(0,Math.max((endAt-Date.now())/1000,0.1)); else ramp(targetGain(),0.2); },160);
+  }
+  render(); mediaSession();
+}
+function setVolume(v){ volume=v; store.set("vol",v); if(playing&&!fadingOut) ramp(targetGain(),0.05); }
+function setTimer(m){ timerMin=m; store.set("timer",m); if(playing) armTimer(); render(); }
+function armTimer(){
+  const was=fadingOut; fadingOut=false; clearInterval(tickId);
+  if(!timerMin){ endAt=0; if(was)ramp(targetGain(),0.5); render(); return; }
+  endAt=Date.now()+timerMin*60000; if(was)ramp(targetGain(),0.5);
+  tickId=setInterval(tick,500); tick();
+}
+function tick(){
+  if(!playing||!endAt)return;
+  const left=(endAt-Date.now())/1000;
+  if(left<=0){ pause(); return; }
+  if(left<=FADE_OUT&&!fadingOut){ fadingOut=true; ramp(0,left); }
+  render();
+}
+function setStatus(t){$("status").textContent=t}
+function mmss(s){s=Math.max(Math.ceil(s),0);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+
+function render(){
+  $("freq").textContent=fmt(freq);
+  $("play").innerHTML=playing?'<svg viewBox="0 0 24 24"><rect x="5" y="3" width="5" height="18" rx="1"/><rect x="14" y="3" width="5" height="18" rx="1"/></svg>':'<svg viewBox="0 0 24 24"><path d="M7 3.5v17l14-8.5z"/></svg>';
+  $("play").setAttribute("aria-label",playing?"Pause":"Abspielen");
+  document.querySelectorAll("[data-f]").forEach(b=>b.classList.toggle("sel",Number(b.dataset.f)===freq));
+  document.querySelectorAll("#timers .chip").forEach(b=>b.classList.toggle("sel",Number(b.dataset.m)===timerMin));
+  if(!playing) setStatus("Pausiert");
+  else if(fadingOut) setStatus("Ton blendet aus …");
+  else if(endAt) setStatus("Noch "+mmss((endAt-Date.now())/1000));
+  else setStatus("Läuft");
+}
+
+function mediaSession(){
+  if(!("mediaSession" in navigator))return;
+  try{
+    navigator.mediaSession.metadata=new MediaMetadata({title:fmt(freq)+" Hz",artist:"Solfeggio"});
+    navigator.mediaSession.playbackState=playing?"playing":"paused";
+    navigator.mediaSession.setActionHandler("play",play);
+    navigator.mediaSession.setActionHandler("pause",pause);
+  }catch(e){}
+}
+
+// UI aufbauen
+function buildBody(){
+  const NS="http://www.w3.org/2000/svg";
+  let h='<defs><radialGradient id="bg" cx="50%" cy="30%" r="80%"><stop offset="0" stop-color="#2a3158"/><stop offset="1" stop-color="#10142b"/></radialGradient><filter id="gl" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="5"/></filter></defs>';
+  h+='<g fill="url(#bg)" stroke="rgba(143,163,245,.45)" stroke-width="1.5">'+
+     '<circle cx="150" cy="84" r="30"/><rect x="138" y="108" width="24" height="22" rx="8"/>'+
+     '<path d="M104 142 Q150 126 196 142 Q190 232 180 346 L120 346 Q110 232 104 142 Z"/>'+
+     '<path d="M100 148 Q80 250 94 342 L112 348 Q106 250 118 170 Z"/><path d="M200 148 Q220 250 206 342 L188 348 Q194 250 182 170 Z"/>'+
+     '<path d="M36 404 Q50 340 150 346 Q250 340 264 404 Q210 440 150 424 Q90 440 36 404 Z"/>'+
+     '<path d="M70 410 Q150 380 230 410" fill="none"/></g>';
+  SOL.filter(p=>p.x!==null).forEach(p=>{
+    const lx=p.side==="l"?26:262, anchor=p.side==="l"?"start":"start", tx=p.side==="l"?10:268;
+    h+='<g class="pt" data-f="'+p.f+'" data-c="'+p.cat+'">'+
+       '<line x1="'+p.x+'" y1="'+p.y+'" x2="'+(p.side==="l"?60:258)+'" y2="'+p.y+'" stroke="'+p.col+'" stroke-opacity=".5"/>'+
+       '<circle cx="'+p.x+'" cy="'+p.y+'" r="13" fill="'+p.col+'" filter="url(#gl)" opacity=".85"/>'+
+       '<circle cx="'+p.x+'" cy="'+p.y+'" r="6" fill="'+p.col+'"/>'+
+       '<circle cx="'+p.x+'" cy="'+p.y+'" r="20" fill="transparent"/>'+
+       '<text class="f" x="'+tx+'" y="'+(p.y+6)+'">'+p.f+' <tspan class="sub">Hz</tspan></text></g>';
+  });
+  $("body").innerHTML=h;
+  $("body").querySelectorAll(".pt").forEach(g=>g.onclick=()=>{const f=Number(g.dataset.f);setFreq(f);play()});
+}
+function buildCards(){
+  $("cards").innerHTML="";
+  SOL.forEach(p=>{const b=document.createElement("button");b.className="card";b.dataset.f=p.f;b.dataset.c=p.cat;
+    b.innerHTML='<span class="dot" style="background:'+p.col+'"></span><span class="n">'+p.f+'</span><span><div class="t">'+p.name+'</div><div class="w">'+p.wann+'</div></span>';
+    b.onclick=()=>{setFreq(p.f);play()};$("cards").append(b)});
+}
+function buildCats(){
+  const all=document.createElement("button");all.className="chip";all.textContent="Alle";all.dataset.k="-1";
+  $("cats").append(all);
+  CATS.forEach((c,i)=>{const b=document.createElement("button");b.className="chip";b.textContent=c;b.dataset.k=i;$("cats").append(b)});
+  $("cats").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{catSel=Number(b.dataset.k);applyCat()});
+  applyCat();
+}
+function applyCat(){
+  $("cats").querySelectorAll(".chip").forEach(b=>b.classList.toggle("sel",Number(b.dataset.k)===catSel));
+  document.querySelectorAll(".card").forEach(c=>c.classList.toggle("hide",catSel>=0&&Number(c.dataset.c)!==catSel));
+  document.querySelectorAll(".pt").forEach(c=>c.classList.toggle("dim",catSel>=0&&Number(c.dataset.c)!==catSel));
+}
+buildBody();buildCards();buildCats();
+TIMERS.forEach(m=>{const b=document.createElement("button");b.className="chip";b.dataset.m=m;b.textContent=m?m+" Min":"Endlos";
+  b.onclick=()=>setTimer(m);$("timers").append(b)});
+$("play").onclick=()=>playing?pause():play();
+$("vol").value=volume; $("vol").oninput=e=>setVolume(Number(e.target.value));
+function applyCustom(){
+  const v=parse($("custom").value), bad=v===null;
+  $("custom").classList.toggle("bad",bad); $("cnote").classList.toggle("bad",bad);
+  $("cnote").textContent=bad?"Bitte einen Wert zwischen 20 und 20 000 Hz eingeben.":"20 bis 20 000 Hz, Komma oder Punkt.";
+  if(bad)return; $("custom").blur(); setFreq(v); play();
+}
+$("go").onclick=applyCustom;
+$("custom").addEventListener("keydown",e=>{if(e.key==="Enter")applyCustom()});
+$("custom").addEventListener("input",()=>{$("custom").classList.remove("bad");$("cnote").classList.remove("bad")});
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden&&playing) tick(); });
+render();
+</script>
+</body>
+</html>

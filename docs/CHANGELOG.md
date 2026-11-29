@@ -4,8 +4,17 @@
 
 ### Hinzugefügt
 
+- 2026-11-29: Web-App: Frequenzen an einer eigenen, gezeichneten sitzenden Figur (Chakra-Stellen), Kategorien «Einschlafen & Entspannen», «Ausgleich & Wohlbefinden», «Fokus & Meditation» und Karten mit Anwendungsvorschlag je Frequenz; die Preset-Kacheln entfallen. Zuordnungen sind traditionell, nicht wissenschaftlich belegt (Hinweis in der App). Betrifft nur `docs/index.html`, die Xcode-App ist unverändert. Tests: Headless-Browser (Tippen auf Körperpunkt startet Ton, Kategoriefilter, keine Skriptfehler), Sichtprüfung; Hörtest offen.
+
+- 2026-11-29: Web-App `docs/index.html` (eine Datei, Web Audio) als Alternative zur Xcode-App. Risiko: gering (neue Datei). Tests: im Headless-Browser Preset, eigene Frequenz, Fehlereingabe, Timer, Pause ohne Fehler; Hörtest und Sperrbildschirm auf dem iPhone offen.
+
+- 2026-11-29: Erste Fassung der iPhone-App «Solfeggio» (SwiftUI, iOS 17+): Sinuston per `AVAudioSourceNode`, 10 Presets, eigene Frequenz, Lautstärke, Timer mit 30 s Fade-out, knackserfreier Frequenzwechsel, Hintergrundwiedergabe, Sperrbildschirm-Steuerung, Wiederanlauf nach Unterbrechungen, lokale Speicherung. Umfang: neue Dateien in `Solfeggio/`, `Solfeggio.xcodeproj`, Dokumentation. Risiko: gering für Bestand (nur neue Dateien); Projektdatei und Code wurden auf Linux ohne Xcode erstellt und nicht kompiliert. Tests: nur statische Prüfung, Praxistest auf dem iPhone steht aus.
+
 ### Geändert
 
 ### Behoben
 
 ### Bekannte Einschränkungen
+
+- Noch nicht in Xcode gebaut und nicht auf einem Gerät getestet.
+- `main` enthält vor dem Merge keinen geprüften App-Stand.
