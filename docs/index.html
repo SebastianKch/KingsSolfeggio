@@ -309,7 +309,7 @@ const PSEQ=[ // Reisen mit Phasen (laufen wie die Yoga-Abfolgen mit Überblendun
   steps:[{f:396,min:2,name:"Loslassen",zweck:"Druck und Anspannung abgeben"},{f:417,min:2,name:"Wandel",zweck:"Veränderung zulassen"},{f:528,min:2,name:"Wohlgefühl",zweck:"Leichtigkeit und gute Stimmung"},{f:639,min:2,name:"Verbundenheit",zweck:"Nähe und Ruhe"}]}
 ];
 const MICRO=[
- {id:"m963a",f:963,sec:5,k:"Zentrierung",e:"Mentale Zentrierung, Klarheitsimpuls, kurzes Gefühl von Weite"},
+ {id:"mreset",f:528,sec:22,k:"Reset Brain",hz:"mehrstimmig",pad:true,e:"Mehrstimmiger Klangteppich zum mentalen Neustart: tiefer Grundton, Töne im Goldenen Schnitt über 528, 432 und 369 Hz. Mit Kopfhörern oder guten Lautsprechern, die tiefen Töne geben kleine Lautsprecher kaum wieder"},
  {id:"mgod",f:963,sec:15,k:"God Frequency",e:"Kurzer Impuls für Weite und Aufmerksamkeit. Bezeichnung: Pineal Gland Activation"},
  {id:"m417",f:417,sec:5,k:"Reset",e:"Gedankenstopp, Unterbrechung des inneren Dialogs"},
  {id:"m528",f:528,sec:10,k:"Release",e:"Emotionaler Mini-Release, leichte Beruhigung, harmonisierender Impuls"},
@@ -317,7 +317,7 @@ const MICRO=[
  {id:"m741",f:741,sec:10,k:"Clear Mind",e:"Reinigungs- oder «Clear-Mind»-Impuls, kurze mentale Ordnung"}
 ];
 const MICRO_TABLE=[ // [Mehrwert, Sekunden, Frequenz]
- ["Mentale Zentrierung, Klarheitsimpuls, kurzes Gefühl von Weite","3–5 s","963 Hz"],
+ ["Mentaler Neustart (Reset Brain): mehrstimmiger Klangteppich mit tiefem Grundton und Tönen im Goldenen Schnitt","22 s","528 · 432 · 369 Hz und mehr"],
  ["Kurzer Impuls für Weite und Aufmerksamkeit (Bezeichnung: God Frequency, Pineal Gland Activation)","15 s","963 Hz"],
  ["Gedankenstopp, Unterbrechung des inneren Dialogs","3–6 s","417 Hz (Reset)"],
  ["Emotionaler Mini-Release, leichte Beruhigung, harmonisierender Impuls","5–12 s","528 Hz"],
@@ -326,7 +326,7 @@ const MICRO_TABLE=[ // [Mehrwert, Sekunden, Frequenz]
 ];
 const MICRO_HEAD=["Mehrwert (Mikro-Reaktion)","Sekunden","Frequenz"];
 const SHARE_URL="https://sebastiankch.github.io/KingsSolfeggio/";
-const APP_VERSION="1.12.6", APP_DATE="20261129"; // einzige Quelle der Versionsangabe
+const APP_VERSION="1.13.0", APP_DATE="20261129"; // einzige Quelle der Versionsangabe
 const NOTE_END='';
 const VALUE={ // kurzer Mehrwert je Bereich (Nutzen der App, keine Wirkversprechen)
  profile:"Ein Tipp statt Einstellen: Ton, Dauer und Atemrhythmus sind passend gesetzt, du musst nichts abwägen. Dazu zwei Reisen mit Phasen zum Loslassen und kurze Sekunden-Sessions für zwischendurch.",
@@ -347,8 +347,9 @@ const SW_TAB={ // Schalter des jeweiligen Bereichs
  more:['<b>Eigene Frequenz und «Abspielen»:</b> spielt jede Frequenz von 20 bis 20 000 Hz, Komma oder Punkt.']
 };
 const SW_ALL=['<b>🐦 Vögel · 🌲 Wald · 🌾 Wiese:</b> Naturklänge zum Ton zuschalten, einzeln oder zusammen; nochmals tippen schaltet sie aus. Ihre Lautstärke regelst du mit dem Regler unter «Mehr».','<b>Symbol oben links an der Figur (Ansicht):</b> wechselt zwischen Figur, Kugel und Figur mit Kugel; die Wahl wird gemerkt.','<b>− und + in der Kopfzeile des Menüs:</b> klappt das Menü ein oder aus. Eingeklappt bleiben nur Lautstärke und Timer, Figur oder Kugel und Atemkurve bekommen den Platz; der Zustand wird gemerkt.','<b>i:</b> öffnet diese Erklärung und klappt dabei das Menü ein; nochmals «i» bringt alles zurück.','<b>Regler:</b> Lautstärke des Tons (Naturklänge haben unter «Mehr» einen eigenen).','<b>Timer:</b> «Auto» nimmt die empfohlene Dauer der gewählten Frequenz, du kannst auch eine feste Zeit von 15 Sekunden bis 90 Minuten oder endlos wählen. Profile, Reisen, Yoga-Abfolgen und Sekunden-Sessions bringen ihre eigene Dauer mit. Am Ende blendet der Ton aus.','<b>Teilen-Symbol im Footer:</b> QR-Code, Link oder Bild teilen und «Zum Home-Bildschirm».'];
+const KUGEL_HTML='<h3>Die Kugel: was bedeutet sie?</h3><p>Die Kugel zeigt den Ton als Bild. Auf ihrer Oberfläche liegt ein Wellenmuster, das sich mit der Frequenz ändert: ein tiefer Ton gibt ein grobes, weites Muster, ein hoher ein feines, sternförmiges.</p><ul><li><b>Form und Zahl (heilige Geometrie):</b> Treffen mehrere gleich starke Wellen gleichmässig aus 3, 6 oder 9 Richtungen aufeinander, verstärken und löschen sie sich an festen Stellen aus. Es entstehen Linien, Sterne und Waben, wie bei Sand auf einer schwingenden Platte oder Wasser unter Schall (Kymatik); bei 6 ähnelt das Muster der Blume des Lebens. Die Zahl richtet sich nach der Quersumme der Frequenz (174 gibt 3, 528 gibt 6, 963 gibt 9). Diese Regel ist eine Gestaltungsidee der App, keine Naturregel.</li><li><b>Farbe:</b> Bei den Solfeggio-Frequenzen ist es die Farbe des zugehörigen Punkts an der Figur, sonst die Farbe des Bereichs.</li><li><b>Bewegung:</b> Die Kugel pulsiert mit dem Atem (grösser beim Einatmen, kleiner beim Ausatmen), bei Gehirn-Takten im Takt des Bandes und reagiert auf den Pegel von Naturklängen, Klangschale und Gong. Beim Start einer Frequenz leuchtet sie kurz auf, eine Welle läuft nach aussen, und die Krone erscheint.</li><li><b>Hinweis:</b> Das Muster ist nachempfunden und keine Messung, wie sie etwa ein CymaScope liefert.</li></ul>';
 const UPD_HTML='<h3>Update-Hinweis</h3><p>Die App aktualisiert sich selbst: Beim Öffnen und nach längerer Pause fragt sie bei derselben Seite nach, ob es eine neue Version gibt, und lädt sich dann neu. Das passiert nie mitten in einer Sitzung, sondern erst, wenn kein Ton läuft. Die aktuelle Version steht unten im Footer (zum Beispiel v1.12.6.20261129); du musst nichts tun.</p>';
-const switchHtml=t=>'<h3>Schalter und Symbole</h3><ul>'+(SW_TAB[t]||[]).concat(SW_ALL).map(x=>'<li>'+x+'</li>').join('')+'</ul>'+UPD_HTML;
+const switchHtml=t=>'<h3>Schalter und Symbole</h3><ul>'+(SW_TAB[t]||[]).concat(SW_ALL).map(x=>'<li>'+x+'</li>').join('')+'</ul>'+KUGEL_HTML+UPD_HTML;
 const valueHtml=t=>'<h3>Was bringt dir das?</h3><p>'+VALUE[t]+'</p>';
 const OFFLINE_HTML='<h3>Ohne Internet</h3><p>Die App funktioniert auch ohne Internet, sobald die Seite einmal geladen ist: Alle Töne entstehen auf deinem Gerät. Bitte die Seite dann nicht neu laden und den Tab nicht schliessen, solange du offline bist, sonst lässt sie sich nicht mehr öffnen.</p>';
 const READ={
@@ -357,7 +358,7 @@ const READ={
    '<h3>Die Profile im Detail</h3>'+PROFILES.map(p=>'<p><b>'+p.name+' ('+tlabel(p.timer)+')</b> · '+p.desc+'</p>').join('')+
    '<h3>Zwei Reisen mit Phasen</h3><p>Statt eines Tons durchläuft die Sitzung mehrere Phasen. Zwischen den Phasen wird '+XF+' Sekunden lang überblendet, der Atemrhythmus mit Kurve und Sternen dient als Anker, und am Ende blendet alles über 30 Sekunden aus. Ein leiser Seufzer (aus Rauschen nachgebaut, mit «💨 Seufzer» schaltbar) lädt zum langen Ausatmen ein. Ein Ritual zum Loslassen und Runterkommen: Die Wirkung hängt vor allem von Ritual, Atem und Aufmerksamkeit ab, die Frequenzen haben traditionelle Zuordnungen.</p>'+
    PSEQ.map(p=>'<p><b>'+p.name+' ('+yTotal(p)+' min, Atem '+p.breath[0]+'/'+p.breath[1]+')</b>: '+p.idee+'</p><table class="tbl"><tr><th>Phase</th><th>Zeit</th><th>Hz</th><th>Zweck</th></tr>'+p.steps.map(s=>'<tr><td><b>'+s.name+'</b></td><td>'+s.min+' min</td><td>'+s.f+'</td><td>'+s.zweck+'</td></tr>').join('')+'</table>').join('')+
-   '<h3>Sekunden-Sessions</h3><p><b>Mehrwert:</b> ein kurzer Impuls statt einer langen Sitzung, wenn du nur Sekunden Zeit hast: kurz zentrieren, umschalten oder Gedanken unterbrechen. Die Karten zeigen, wofür der Impuls steht, die Frequenz steht klein darunter. Die Effekte sind traditionelle Zuordnungen und Erfahrungsberichte.</p><table class="tbl"><tr>'+MICRO_HEAD.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+MICRO_TABLE.map(r=>'<tr>'+r.map((c,i)=>'<td>'+(i===0?'<b>'+c+'</b>':c)+'</td>').join('')+'</tr>').join('')+'</table><button id="copyTbl" class="cpbtn">Übersicht kopieren</button>'+OFFLINE_HTML+NOTE_END,
+   '<h3>Sekunden-Sessions</h3><p><b>Mehrwert:</b> ein kurzer Impuls statt einer langen Sitzung, wenn du nur Sekunden Zeit hast: kurz neu starten (Reset Brain), umschalten oder Gedanken unterbrechen. Die Karten zeigen, wofür der Impuls steht, die Frequenz steht klein darunter. Die Effekte sind traditionelle Zuordnungen und Erfahrungsberichte.</p><table class="tbl"><tr>'+MICRO_HEAD.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+MICRO_TABLE.map(r=>'<tr>'+r.map((c,i)=>'<td>'+(i===0?'<b>'+c+'</b>':c)+'</td>').join('')+'</tr>').join('')+'</table><button id="copyTbl" class="cpbtn">Übersicht kopieren</button>'+OFFLINE_HTML+NOTE_END,
  sol:()=>valueHtml('sol')+switchHtml('sol')+'<h3>Was hat es mit Solfeggio auf sich?</h3><p>Solfeggio-Frequenzen sind spezielle Schallfrequenzen, die auf einer alten musikalischen Skala basieren und seit Jahrhunderten in verschiedenen Kulturen für spirituelle, heilende und meditative Zwecke genutzt werden. Sie unterscheiden sich von herkömmlicher Musik durch ihre gezielt ausgewählten Schwingungen, die auf bestimmte energetische und emotionale Prozesse wirken sollen. Diese Frequenzen sind in der Lage, unser Energiefeld zu harmonisieren, Blockaden zu lösen und das innere Gleichgewicht wiederherzustellen. Sie werden oft in Klangtherapien, Meditationen oder bei der Heilung eingesetzt, um Körper, Geist und Seele in Einklang zu bringen.</p><h3>Die neun Solfeggio-Frequenzen</h3><p>Eine überlieferte Tonreihe, der bestimmte Stimmungen zugeordnet werden. Jeder Ton wird live als reiner Sinus erzeugt.</p>'+
    CATS.map((c,i)=>'<h3>'+c+'</h3><ul>'+SOL.filter(p=>p.cat===i).map(p=>'<li><b>'+p.f+' Hz · '+p.kurz+'</b> – '+p.wann+'</li>').join('')+'</ul>').join('')+
    '<p>Tippe eine Frequenz zum Starten, nochmals tippen zum Stoppen. Tiefe Töne geben kleine Lautsprecher leise wieder, mit Kopfhörern klingen sie besser.</p>'+RICHT_HTML+NOTE_END,
@@ -375,7 +376,7 @@ const READ={
    [...new Set(YOGAS.flatMap(y=>y.steps.map(s=>s.f)))].sort((a,b)=>a-b).map(f=>'<tr><td><b>'+f+' Hz</b></td><td>'+meanLong(f)+'</td><td>'+whenOf(f)+'</td></tr>').join('')+'</table>'+
    '<h3>Die Idee hinter jeder Abfolge</h3><ul>'+YOGAS.map(y=>'<li><b>'+y.name+':</b> '+y.steps.map(s=>meanOf(s.f)).join(' → ')+'. '+y.idee+'</li>').join('')+'</ul>'+
    '<p><b>Seufzer:</b> Nach jedem Phasenwechsel erklingt ein leiser, langer Ausatemton (aus Rauschen nachgebaut), der zum langen Ausatmen einlädt; mit «💨 Seufzer» schaltbar. <b>Atemkreis und Atemkurve:</b> Optional bewegt sich ein Kreis an der Figur mit dem Atem, und eine Kurve neben der Figur steigt beim Einatmen und fällt beim Ausatmen; der Punkt darauf zeigt die aktuelle Stelle (erste Zahl: Sekunden ein, zweite: Sekunden aus). <b>Klangschale:</b> Eine tiefe Klangschale im Tibet-Stil leitet die Sitzung ein und beschliesst sie mit einem Gong. Sie erklingt immer gleich, etwa 6 Sekunden bevor die Yoga-Töne einsetzen, und ist aus Sinustönen nachgebaut. Den Timer stellen die Abfolgen selbst ein; die Einleitung kommt dazu.</p>'+NOTE_END,
- more:()=>valueHtml('more')+switchHtml('more')+'<h3>Mehr</h3><p><b>Eigene Frequenz:</b> 20 bis 20 000 Hz, Komma oder Punkt. Der Ton wird in genau dieser Frequenz als Sinus erzeugt.</p><p><b>Ansicht:</b> Das Symbol oben links an der Figur wechselt zwischen Figur, Kugel und Figur mit Kugel. Beim Start einer Frequenz leuchtet an der Figur und über der Kugel kurz die Krone auf und blendet wieder aus. Die Kugel ist eine Kymatik-Kugel: ein berechnetes Wellenmuster, das sich je Frequenz unterscheidet (tiefe Töne grob, hohe fein), mit Zähligkeit nach der Quersumme der Frequenz (174 hat 3, 528 hat 6, 963 hat 9); bei 6 entsteht ein Muster ähnlich der Blume des Lebens. <b>Heilige Geometrie, einfach erklärt:</b> Wenn mehrere gleich starke Wellen von allen Seiten gleichmässig aufeinandertreffen (3, 6 oder 9 Richtungen, im Kreis verteilt), verstärken und löschen sie sich an festen Stellen aus. Es entstehen Linien, Sterne und Waben, wie man sie aus Sand auf einer schwingenden Platte oder aus Wasser unter Schall kennt (Kymatik). Das ist dieselbe Ordnung, die in der «heiligen Geometrie» (Blume des Lebens, Mandala) als Symbol steht: Dreier- und Sechser-Symmetrie. Die Zahlen 3, 6 und 9 sind hier eine Gestaltungsregel der App, keine Naturregel; ein tiefer Ton gibt ein grobes Muster, ein hoher ein feines. Es ist nachempfunden und keine Messung. Die Kugel pulsiert mit dem Atem, bei Gehirn-Takten mit dem Takt, und reagiert auf den Pegel von Naturklängen, Klangschale und Gong. <b>Naturklänge:</b> Vögel, Wald und Wiese sind Nachbildungen aus Rauschen und Tönen, keine Aufnahmen. Sie laufen zusammen mit dem Ton und blenden mit dem Timer aus.</p><p><b>Hinweis:</b> Frequenzen sind kein medizinisches Heilmittel, sondern ein Entspannungsinstrument. Zuordnungen sind traditionell oder symbolisch und nicht wissenschaftlich belegt; Gehirnwellen sind EEG-Bänder, keine direkten Heilfrequenzen. Naturklänge sind Nachbildungen.</p><p><b>Datenschutz:</b> Alles läuft auf deinem Gerät. Es werden keine Daten gesendet; gespeichert werden nur deine Einstellungen im Browser. Einzige Netzwerkanfrage: Die App fragt beim Öffnen und nach längerer Pause bei derselben Seite nach, ob es eine neue Version gibt (meist lautet die Antwort nur «unverändert»), und lädt sich dann selbst neu, nie mitten in einer Sitzung.</p>'+OFFLINE_HTML+RICHT_HTML+NOTE_END
+ more:()=>valueHtml('more')+switchHtml('more')+'<h3>Mehr</h3><p><b>Eigene Frequenz:</b> 20 bis 20 000 Hz, Komma oder Punkt. Der Ton wird in genau dieser Frequenz als Sinus erzeugt.</p><p><b>Ansicht:</b> Das Symbol oben links an der Figur wechselt zwischen Figur, Kugel und Figur mit Kugel. Beim Start einer Frequenz leuchtet an der Figur und über der Kugel kurz die Krone auf und blendet wieder aus. Was die Kugel bedeutet, steht oben unter «Die Kugel: was bedeutet sie?». <b>Naturklänge:</b> Vögel, Wald und Wiese sind Nachbildungen aus Rauschen und Tönen, keine Aufnahmen. Sie laufen zusammen mit dem Ton und blenden mit dem Timer aus.</p><p><b>Hinweis:</b> Frequenzen sind kein medizinisches Heilmittel, sondern ein Entspannungsinstrument. Zuordnungen sind traditionell oder symbolisch und nicht wissenschaftlich belegt; Gehirnwellen sind EEG-Bänder, keine direkten Heilfrequenzen. Naturklänge sind Nachbildungen.</p><p><b>Datenschutz:</b> Alles läuft auf deinem Gerät. Es werden keine Daten gesendet; gespeichert werden nur deine Einstellungen im Browser. Einzige Netzwerkanfrage: Die App fragt beim Öffnen und nach längerer Pause bei derselben Seite nach, ob es eine neue Version gibt (meist lautet die Antwort nur «unverändert»), und lädt sich dann selbst neu, nie mitten in einer Sitzung.</p>'+OFFLINE_HTML+RICHT_HTML+NOTE_END
 };
 const TIMERS=[0.25,1,3,5,10,15,20,30,45,60,90,0];
 const tlabel=m=>m<1?Math.round(m*60)+" s":m+" min";
@@ -470,6 +471,7 @@ async function play(){
   const t=ctx.currentTime, bowl=wantBowl||(tab==="yoga"&&bowlOn); wantBowl=false;
   const intro=bowl?BOWL_INTRO:0; introSec=intro;
   if(seq){ startSeq(bowl,intro); ramp(master.gain,1,bowl?0.15:1.0); if(bowl) strikeBowl(); }
+  else if(padOn){ startPad(); ramp(master.gain,1,0.3); }
   else if(bowl){ // Yoga: Klangschale leitet ein, die Töne setzen danach ein
     swapG.gain.cancelScheduledValues(t); swapG.gain.setValueAtTime(0,t); swapG.gain.setValueAtTime(0,t+intro); swapG.gain.linearRampToValueAtTime(1,t+intro+2.5);
     ramp(master.gain,1,0.15); strikeBowl();
@@ -493,11 +495,12 @@ function changeTone(after){
     swapId=setTimeout(()=>{ applyTone(); ramp(swapG.gain,1,0.2); startShine(); if(after)after(); },160); }
   render(); mediaSession();
 }
-function pickPure(f){ if(playing&&kind==="pure"&&freq===f){ pause(); return; } if(seq){ stopSeq(0.15); seq=null; } profId=null; microId=null; sessMin=null; atemSess=(tab==="atem"); kind="pure"; freq=f; store.set("kind",kind); store.set("freq",f);
+function pickPure(f){ if(playing&&kind==="pure"&&freq===f&&!padOn){ pause(); return; } leavePad(); if(seq){ stopSeq(0.15); seq=null; } profId=null; microId=null; sessMin=null; atemSess=(tab==="atem"); kind="pure"; freq=f; store.set("kind",kind); store.set("freq",f);
   changeTone(); play(); }
-function pickBrain(h){ if(playing&&kind==="brain"&&brainHz===h){ pause(); return; } if(seq){ stopSeq(0.15); seq=null; } profId=null; microId=null; sessMin=null; atemSess=false; kind="brain"; brainHz=h; store.set("kind",kind); store.set("brainHz",h); changeTone(); play(); }
+function pickBrain(h){ if(playing&&kind==="brain"&&brainHz===h){ pause(); return; } leavePad(); if(seq){ stopSeq(0.15); seq=null; } profId=null; microId=null; sessMin=null; atemSess=false; kind="brain"; brainHz=h; store.set("kind",kind); store.set("brainHz",h); changeTone(); play(); }
 function applyProfile(p){
   if(playing&&profId===p.id){ pause(); return; }
+  leavePad();
   if(seq){ stopSeq(0.15); seq=null; }
   profId=p.id; atemSess=false;
   if(p.tone.k==="brain"){ kind="brain"; brainHz=p.tone.hz; brainMode=p.tone.mode; } else { kind="pure"; freq=p.tone.f; }
@@ -511,11 +514,43 @@ function applyProfile(p){
 function applyMicro(m){
   if(playing&&microId===m.id){ pause(); return; }
   if(seq){ stopSeq(0.15); seq=null; }
+  const wasPad=padOn; padOn=!!m.pad; if(wasPad&&!padOn) stopPad(0.15);
   microId=m.id; profId=null; atemSess=false; kind="pure"; freq=m.f; sessMin=m.sec/60;
   store.set("kind",kind); store.set("freq",freq);
-  if(playing){ changeTone(); armTimer(); }
+  if(playing&&padOn){ ramp(swapG.gain,0,0.12); clearTimeout(swapId); swapId=setTimeout(()=>{ if(padOn&&playing) startPad(); },170); armTimer(); }
+  else if(playing){ changeTone(); armTimer(); }
   render(); play();
 }
+/* ---------- Klangteppich «Reset Brain» (mehrere Sinustöne gleichzeitig mit Verlauf) ----------
+   Frequenzen und Verläufe stammen aus der Analyse der Referenzaufnahme des Auftraggebers (22 s): ein Teppich aus
+   369, 432 und 528 Hz, ein tiefer Grundton (29,42 Hz) und Töne im Goldenen Schnitt (47,59 · 77,03 · 124,61 Hz sowie
+   2236,65 · 3618,96 Hz), die nacheinander einsetzen und gemeinsam ausklingen. Amplituden relativ (Spitze 0,85), Weg: Oszillator -> Gain -> toneG. */
+const PAD={len:22,k:1.4,tones:[
+ [369,[[0,0],[0.3,.0136],[22,.0136]]], [432,[[0,0],[0.3,.0136],[22,.0136]]], [528,[[0,0],[0.3,.026],[22,.026]]],
+ [29.42,[[0,0],[2.6,.043],[22,.043]]],
+ [3618.96,[[0,0],[3.1,0],[3.5,.069],[8.7,.069],[10,.037],[11,.024],[12,.014],[13,.0098],[14,.007],[15.5,.0034],[15.7,0],[19.1,0],[19.5,.069],[22,.069]]],
+ [2236.65,[[0,0],[4.1,0],[4.5,.061],[9.8,.061],[10.5,.0435],[11,.0354],[11.5,.026],[12,.0208],[13,.0152],[14,.0107],[15,.0047],[15.7,0],[20.1,0],[20.5,.061],[22,.061]]],
+ [124.61,[[0,0],[9.1,0],[9.45,.087],[10.5,.083],[11,.082],[11.5,.0655],[12,.0475],[12.5,.0354],[13,.0266],[13.5,.0204],[14,.0142],[15,.0074],[15.7,0]]],
+ [77.03,[[0,0],[10.15,0],[10.45,.225],[11.2,.21],[12,.199],[12.5,.143],[13,.1],[13.5,.072],[14,.05],[15,.0236],[15.7,0]]],
+ [47.59,[[0,0],[11.15,0],[11.45,.206],[12.8,.229],[13,.223],[13.5,.154],[14,.086],[14.5,.048],[15,.0265],[15.7,0]]]
+]};
+let padNodes=[], padOn=false;
+function stopPad(sec){
+  if(!padNodes.length||!ctx)return;
+  const now=ctx.currentTime, d=Math.max(sec,0.01), nodes=padNodes; padNodes=[];
+  nodes.forEach(n=>{ const v=n.g.gain.value; n.g.gain.cancelScheduledValues(now); n.g.gain.setValueAtTime(v,now); n.g.gain.linearRampToValueAtTime(0,now+d); try{ n.o.stop(now+d+0.05); }catch(e){} });
+}
+function startPad(){
+  stopPad(0);
+  const now=ctx.currentTime, t0=now+0.04;
+  swapG.gain.cancelScheduledValues(now); swapG.gain.setValueAtTime(0,now);
+  PAD.tones.forEach(([f,pts])=>{
+    const o=ctx.createOscillator(), g=ctx.createGain(); o.type="sine"; o.frequency.value=f; g.gain.value=0; o.connect(g); g.connect(toneG);
+    pts.forEach(([t,a],i)=>{ if(i===0) g.gain.setValueAtTime(a*PAD.k,t0+t); else g.gain.linearRampToValueAtTime(a*PAD.k,t0+t); });
+    o.start(t0); o.stop(t0+PAD.len+0.1); padNodes.push({o,g});
+  });
+}
+function leavePad(){ if(padOn){ padOn=false; stopPad(0.15); } }
 /* ---------- Yoga-Abfolgen mit Überblendung (Web Audio, gleichmässige Lautstärke) ---------- */
 const EQ_IN=Float32Array.from({length:64},(_,i)=>Math.sin(i/63*Math.PI/2));
 const EQ_OUT=Float32Array.from({length:64},(_,i)=>Math.cos(i/63*Math.PI/2));
@@ -524,6 +559,7 @@ function ensureVoices(){
   voices=[0,1].map(()=>{ const o=ctx.createOscillator(), g=ctx.createGain(); o.type="sine"; o.frequency.value=freq; g.gain.value=0; o.connect(g); g.connect(toneG); o.start(); return {o,g}; });
 }
 function stopSeq(sec){
+  stopPad(sec);
   sighNodes.forEach(n=>{ try{ n.stop(); }catch(e){} }); sighNodes=[];   // noch geplante Seufzer verwerfen
   if(!voices||!ctx)return;
   const now=ctx.currentTime;
@@ -565,6 +601,7 @@ function seqUpdate(){
 }
 function applyYoga(y){
   if(playing&&seq&&seq.id===y.id){ pause(); return; }
+  leavePad();
   const was=playing, hadSeq=!!seq;
   if(was){ if(hadSeq) stopSeq(0.15); else ramp(swapG.gain,0,0.12); }
   seq=y; profId=null; microId=null; atemSess=false; kind="pure"; freq=y.steps[0].f; sessMin=yTotal(y);
@@ -750,7 +787,7 @@ function renderInfo(){
   let ort="",th="",thHtml=null,w="",col=TH().c;
   if(tab==="profile"){
     const p=profId?PROFILES.find(x=>x.id===profId):null, mi=microId?MICRO.find(x=>x.id===microId):null;
-    if(mi){ ort="Sekunden-Session · "+mi.k; th=mi.e; w=mi.sec+" Sekunden · "+mi.f+" Hz"; }
+    if(mi){ ort="Sekunden-Session · "+mi.k; th=mi.e; w=mi.sec+" Sekunden · "+(mi.hz||mi.f+" Hz"); }
     else if(seq&&seq.kind==="profile"){   // Reise mit Phasen: aktuelle Phase gross
       const i=Math.max(seqIdx,0), st=seq.steps[Math.min(i,seq.steps.length-1)];
       ort=seq.name+" · Phase "+(i+1)+" von "+seq.steps.length; th=st.name; thHtml=st.name+'<small class="zw">'+st.zweck+'</small>';
@@ -857,7 +894,7 @@ function buildPanel(){
   if(tab==="profile"){
     segs(["Profile","Sekunden"],pfView==="micro"?1:0,i=>{pfView=i?"micro":"profiles";store.set("pfv",pfView);buildPanel();render()});
     if(pfView!=="micro") chip("💨 Seufzer",sighOn,()=>{sighOn=!sighOn;store.set("sigh",sighOn);buildPanel();render()});
-    if(pfView==="micro"){ cols=3; MICRO.forEach(m=>card("micro:"+m.id,m.k,m.f+" Hz · "+m.sec+" s",null,()=>applyMicro(m),"pm pw")); }
+    if(pfView==="micro"){ cols=3; MICRO.forEach(m=>card("micro:"+m.id,m.k,(m.hz||m.f+" Hz")+" · "+m.sec+" s",null,()=>applyMicro(m),"pm pw")); }
     else { cols=4; PROFILES.forEach(p=>{ card("prof:"+p.id,p.name,tlabel(p.timer),null,()=>applyProfile(p)); $("grid").lastChild.classList.add("pf"); });
       PSEQ.forEach(p=>{ card("pseq:"+p.id,p.label,tlabel(yTotal(p)),null,()=>applyYoga(p)); $("grid").lastChild.classList.add("pf"); }); }
   } else if(tab==="sol"){
