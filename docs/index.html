@@ -309,7 +309,7 @@ const PSEQ=[ // Reisen mit Phasen (laufen wie die Yoga-Abfolgen mit Überblendun
   steps:[{f:396,min:2,name:"Loslassen",zweck:"Druck und Anspannung abgeben"},{f:417,min:2,name:"Wandel",zweck:"Veränderung zulassen"},{f:528,min:2,name:"Wohlgefühl",zweck:"Leichtigkeit und gute Stimmung"},{f:639,min:2,name:"Verbundenheit",zweck:"Nähe und Ruhe"}]}
 ];
 const MICRO=[
- {id:"mreset",f:528,sec:22,k:"Reset Brain",hz:"mehrstimmig",pad:true,e:"Mehrstimmiger Klangteppich zum mentalen Neustart: 16 Töne im Goldenen Schnitt von 18 bis 5856 Hz. Läuft 22 Sekunden, mit Timer-Zeit oder «🔁 Schleife» länger"},
+ {id:"mreset",f:528,sec:22,k:"Reset Brain",hz:"mehrstimmig",pad:true,e:"Kurzer Neustart für den Kopf: 16 Töne von hoch nach tief, die sich wie ein Netz verbinden und gemeinsam ausklingen"},
  {id:"mgod",f:963,sec:15,k:"God Frequency",e:"Kurzer Impuls für Weite und Aufmerksamkeit. Bezeichnung: Pineal Gland Activation"},
  {id:"m417",f:417,sec:5,k:"Reset",e:"Gedankenstopp, Unterbrechung des inneren Dialogs"},
  {id:"m528",f:528,sec:10,k:"Release",e:"Emotionaler Mini-Release, leichte Beruhigung, harmonisierender Impuls"},
@@ -317,7 +317,7 @@ const MICRO=[
  {id:"m741",f:741,sec:10,k:"Clear Mind",e:"Reinigungs- oder «Clear-Mind»-Impuls, kurze mentale Ordnung"}
 ];
 const MICRO_TABLE=[ // [Mehrwert, Sekunden, Frequenz]
- ["Mentaler Neustart (Reset Brain): mehrstimmiger Klangteppich mit tiefem Grundton und Tönen im Goldenen Schnitt","22 s oder Timer-Zeit","16 Töne: 18 bis 5856 Hz"],
+ ["Kurzer Neustart für den Kopf (Reset Brain): Töne von hoch nach tief, die sich wie ein Netz verbinden","22 s","16 Töne: 18 bis 5856 Hz"],
  ["Kurzer Impuls für Weite und Aufmerksamkeit (Bezeichnung: God Frequency, Pineal Gland Activation)","15 s","963 Hz"],
  ["Gedankenstopp, Unterbrechung des inneren Dialogs","3–6 s","417 Hz (Reset)"],
  ["Emotionaler Mini-Release, leichte Beruhigung, harmonisierender Impuls","5–12 s","528 Hz"],
@@ -326,7 +326,7 @@ const MICRO_TABLE=[ // [Mehrwert, Sekunden, Frequenz]
 ];
 const MICRO_HEAD=["Mehrwert (Mikro-Reaktion)","Sekunden","Frequenz"];
 const SHARE_URL="https://sebastiankch.github.io/KingsSolfeggio/";
-const APP_VERSION="1.13.5", APP_DATE="20261129"; // einzige Quelle der Versionsangabe
+const APP_VERSION="1.14.0", APP_DATE="20261129"; // einzige Quelle der Versionsangabe
 const NOTE_END='';
 const VALUE={ // kurzer Mehrwert je Bereich (Nutzen der App, keine Wirkversprechen)
  profile:"Ein Tipp statt Einstellen: Ton, Dauer und Atemrhythmus sind passend gesetzt, du musst nichts abwägen. Dazu zwei Reisen mit Phasen zum Loslassen und kurze Sekunden-Sessions für zwischendurch.",
@@ -347,7 +347,7 @@ const SW_TAB={ // Schalter des jeweiligen Bereichs
  more:['<b>Eigene Frequenz und «Abspielen»:</b> spielt jede Frequenz von 20 bis 20 000 Hz, Komma oder Punkt.']
 };
 const SW_ALL=['<b>🐦 Vögel · 🌲 Wald · 🌾 Wiese:</b> Naturklänge zum Ton zuschalten, einzeln oder zusammen; nochmals tippen schaltet sie aus. Ihre Lautstärke regelst du mit dem Regler unter «Mehr».','<b>Symbol oben links an der Figur (Ansicht):</b> wechselt zwischen Figur, Kugel und Figur mit Kugel; die Wahl wird gemerkt.','<b>− und + in der Kopfzeile des Menüs:</b> klappt das Menü ein oder aus. Eingeklappt bleiben nur Lautstärke und Timer, Figur oder Kugel und Atemkurve bekommen den Platz; der Zustand wird gemerkt.','<b>i:</b> öffnet diese Erklärung und klappt dabei das Menü ein; nochmals «i» bringt alles zurück.','<b>Regler:</b> Lautstärke des Tons (Naturklänge haben unter «Mehr» einen eigenen).','<b>Timer:</b> «Auto» nimmt die empfohlene Dauer der gewählten Frequenz, du kannst auch eine feste Zeit von 15 Sekunden bis 90 Minuten oder endlos wählen. Profile, Reisen, Yoga-Abfolgen und Sekunden-Sessions bringen ihre eigene Dauer mit. Am Ende blendet der Ton aus.','<b>Teilen-Symbol im Footer:</b> QR-Code, Link oder Bild teilen und «Zum Home-Bildschirm».'];
-const KUGEL_HTML='<h3>Die Kugel: was bedeutet sie?</h3><p>Die Kugel zeigt den Ton als Bild. Auf ihrer Oberfläche liegt ein Wellenmuster, das sich mit der Frequenz ändert: ein tiefer Ton gibt ein grobes, weites Muster, ein hoher ein feines, sternförmiges.</p><ul><li><b>Form und Zahl (heilige Geometrie):</b> Treffen mehrere gleich starke Wellen gleichmässig aus 3, 6 oder 9 Richtungen aufeinander, verstärken und löschen sie sich an festen Stellen aus. Es entstehen Linien, Sterne und Waben, wie bei Sand auf einer schwingenden Platte oder Wasser unter Schall (Kymatik); bei 6 ähnelt das Muster der Blume des Lebens. Die Zahl richtet sich nach der Quersumme der Frequenz (174 gibt 3, 528 gibt 6, 963 gibt 9). Diese Regel ist eine Gestaltungsidee der App, keine Naturregel.</li><li><b>Farbe:</b> Bei den Solfeggio-Frequenzen ist es die Farbe des zugehörigen Punkts an der Figur, sonst die Farbe des Bereichs.</li><li><b>Bewegung:</b> Die Kugel pulsiert mit dem Atem (grösser beim Einatmen, kleiner beim Ausatmen), bei Gehirn-Takten im Takt des Bandes und reagiert auf den Pegel von Naturklängen, Klangschale und Gong. Beim Start einer Frequenz leuchtet sie kurz auf, eine Welle läuft nach aussen, und die Krone erscheint.</li><li><b>Hinweis:</b> Das Muster ist nachempfunden und keine Messung, wie sie etwa ein CymaScope liefert.</li></ul>';
+const KUGEL_HTML='<h3>Die Kugel: was bedeutet sie?</h3><p>Die Kugel zeigt den Ton als Bild. Auf ihrer Oberfläche liegt ein Wellenmuster, das sich mit der Frequenz ändert: ein tiefer Ton gibt ein grobes, weites Muster, ein hoher ein feines, sternförmiges.</p><ul><li><b>Form und Zahl (heilige Geometrie):</b> Treffen mehrere gleich starke Wellen gleichmässig aus 3, 6 oder 9 Richtungen aufeinander, verstärken und löschen sie sich an festen Stellen aus. Es entstehen Linien, Sterne und Waben, wie bei Sand auf einer schwingenden Platte oder Wasser unter Schall (Kymatik); bei 6 ähnelt das Muster der Blume des Lebens. Die Zahl richtet sich nach der Quersumme der Frequenz (174 gibt 3, 528 gibt 6, 963 gibt 9). Diese Regel ist eine Gestaltungsidee der App, keine Naturregel.</li><li><b>Farbe:</b> Bei den Solfeggio-Frequenzen ist es die Farbe des zugehörigen Punkts an der Figur, sonst die Farbe des Bereichs.</li><li><b>Bewegung:</b> Die Kugel pulsiert mit dem Atem (grösser beim Einatmen, kleiner beim Ausatmen), bei Gehirn-Takten im Takt des Bandes und reagiert auf den Pegel von Naturklängen, Klangschale und Gong. Beim Start einer Frequenz leuchtet sie kurz auf, eine Welle läuft nach aussen, und die Krone erscheint.</li><li><b>Hinweis:</b> Das Muster ist nachempfunden und keine Messung, wie sie etwa ein CymaScope liefert.</li><li><b>Reset Brain:</b> Hier zeigt die Ansicht statt der Kugel ein Gehirn aus feinen Linien. Jeder neu einsetzende Ton lässt eine Welle über das Netz laufen, hohe Töne vorne, tiefe hinten; je mehr Töne klingen, desto dichter leuchtet das Netz.</li></ul>';
 const UPD_HTML='<h3>Update-Hinweis</h3><p>Die App aktualisiert sich selbst: Beim Öffnen und nach längerer Pause fragt sie bei derselben Seite nach, ob es eine neue Version gibt, und lädt sich dann neu. Das passiert nie mitten in einer Sitzung, sondern erst, wenn kein Ton läuft. Die aktuelle Version steht unten im Footer (zum Beispiel v1.12.6.20261129); du musst nichts tun.</p>';
 const switchHtml=t=>'<h3>Schalter und Symbole</h3><ul>'+(SW_TAB[t]||[]).concat(SW_ALL).map(x=>'<li>'+x+'</li>').join('')+'</ul>'+KUGEL_HTML+UPD_HTML;
 const valueHtml=t=>'<h3>Was bringt dir das?</h3><p>'+VALUE[t]+'</p>';
@@ -581,7 +581,7 @@ function startPad(){
 }
 /* Kugel folgt dem Klangteppich: Schwerpunkt der gerade klingenden Kette (Wellenzahl) und zuletzt eingesetzter Ton (Zähligkeit) */
 const PAD_CHAIN=[47.61,77.04,124.63,201.68,326.32,854.32,1382.32,2236.65,3618.96,5855.64];
-let padFocN=-1, padFocLog=Math.log(528), padFocT=0;
+let padFocN=-1, padFocLog=Math.log(528), padFocT=0, padEvt=0, padEvtF=0, padConn=0;
 function padAmp(pts,t){ if(t<=pts[0][0]) return pts[0][1]; for(let i=1;i<pts.length;i++){ if(t<=pts[i][0]){ const a=pts[i-1], b=pts[i]; return b[0]>a[0]?a[1]+(b[1]-a[1])*(t-a[0])/(b[0]-a[0]):b[1]; } } return pts[pts.length-1][1]; }
 function padFocus(){
   const el=ctx.currentTime-padT0, tn=performance.now()/1000, inIntro=el<PAD.intro, t=inIntro?el:(el-PAD.intro)%PAD.body;
@@ -593,7 +593,8 @@ function padFocus(){
   });
   const dtm=Math.min(0.1,Math.max(0,tn-padFocT)); padFocT=tn;
   padFocLog+=((sa>3?sl/sa:Math.log(528))-padFocLog)*(1-Math.exp(-dtm*3));
-  if(newest!==padFocN){ padFocN=newest; if(newest>=0){ orbFlash=Math.max(orbFlash,0.7); addRipple(tn,0.9,1.8); } }
+  padConn+=(Math.min(1,sa/350)-padConn)*(1-Math.exp(-dtm*2));
+  if(newest!==padFocN){ padFocN=newest; if(newest>=0){ orbFlash=Math.max(orbFlash,0.7); addRipple(tn,0.9,1.8); padEvt++; padEvtF=PAD.tones[newest][0]; } }
   return {f:Math.exp(padFocLog), nf:newest>=0?PAD.tones[newest][0]:528};
 }
 function leavePad(){ if(padOn){ padOn=false; stopPad(0.15); } }
@@ -833,7 +834,7 @@ function renderInfo(){
   let ort="",th="",thHtml=null,w="",col=TH().c;
   if(tab==="profile"){
     const p=profId?PROFILES.find(x=>x.id===profId):null, mi=microId?MICRO.find(x=>x.id===microId):null;
-    if(mi){ ort="Sekunden-Session · "+mi.k; th=mi.e; w=((mi.pad&&padTimed())?"Schleife, Dauer nach Timer":mi.sec+" Sekunden")+" · "+(mi.hz||mi.f+" Hz"); }
+    if(mi){ ort="Sekunden-Session · "+mi.k; th=mi.e; w=((mi.pad&&padTimed())?"Schleife":mi.sec+" Sekunden")+" · "+(mi.hz||mi.f+" Hz"); }
     else if(seq&&seq.kind==="profile"){   // Reise mit Phasen: aktuelle Phase gross
       const i=Math.max(seqIdx,0), st=seq.steps[Math.min(i,seq.steps.length-1)];
       ort=seq.name+" · Phase "+(i+1)+" von "+seq.steps.length; th=st.name; thHtml=st.name+'<small class="zw">'+st.zweck+'</small>';
@@ -1089,10 +1090,69 @@ function setView(v){
   $("vbtn").innerHTML='<svg viewBox="0 0 24 24">'+VICON[v]+'</svg>'; $("vbtn").setAttribute("aria-label","Ansicht wechseln, jetzt: "+VNAME[v]); $("vbtn").title="Ansicht: "+VNAME[v];
   if(v!=="fig") requestAnimationFrame(fitOrb);
 }
+function drawOrbCrown(g,cx,cy,R,C,C2){   // Krone über der Kugel: leuchtet beim Start kurz auf und blendet wieder aus (wie an der Figur)
+  if(crownO<=0.002) return;
+  const cw=R*0.62, ch=cw*0.575, cx0=cx, yb=cy-R*1.04+crownRise*R/150, yt=yb-ch, x0=cx0-cw/2, x1=cx0-cw/4, x3=cx0+cw/4, x4=cx0+cw/2;
+  g.beginPath(); g.moveTo(x0,yb); g.lineTo(x0,yt+ch*0.15); g.lineTo(x1,yt+ch*0.55); g.lineTo(cx0,yt); g.lineTo(x3,yt+ch*0.55); g.lineTo(x4,yt+ch*0.15); g.lineTo(x4,yb); g.closePath();
+  g.moveTo(x0,yb-ch*0.2); g.lineTo(x4,yb-ch*0.2);
+  g.lineJoin="round"; g.shadowColor=rgba(C,0.9); g.shadowBlur=14; g.strokeStyle=rgba(C,0.8*crownO); g.lineWidth=3; g.stroke(); g.shadowBlur=0;
+  g.fillStyle=rgba(C2,0.12*crownO); g.fill(); g.strokeStyle="rgba(255,255,255,"+(0.95*crownO).toFixed(3)+")"; g.lineWidth=1.2; g.stroke();
+}
+/* ---------- Reset Brain: Gehirn-Netz statt Kugel ----------
+   Gehirn von der Seite (Stirn rechts) aus feinen Linien; ein Netz aus Knoten und Verbindungen. Jeder neu einsetzende Ton löst eine Welle aus, die sich
+   über das Netz ausbreitet (hohe Töne vorne, tiefe hinten); je mehr Töne klingen, desto dichter leuchtet das Netz, beim Ausklingen verblasst es. */
+const BR_A=[[.55,.35],[.78,.30],[.92,.12],[.95,-.10],[.86,-.35],[.68,-.55],[.42,-.70],[.12,-.76],[-.18,-.74],[-.48,-.66],[-.74,-.48],[-.90,-.22],[-.95,.05],[-.88,.28],[-.72,.42],[-.52,.48],[-.40,.52],[-.45,.68],[-.30,.80],[-.08,.78],[.05,.62],[.10,.55],[.25,.60],[.42,.52]];
+const BR_B=[[-.02,.58],[.14,.60],[.21,.98],[.06,1.0]];
+let brNodes=null, brEdges=null, brAdj=null, brWaves=[], brSeen=0;
+function brIn(P,x,y){ let c=false; for(let i=0,j=P.length-1;i<P.length;j=i++){ const a=P[i], b=P[j]; if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0]) c=!c; } return c; }
+function brBuild(){
+  let sd=7; const rnd=()=>{ sd=sd+0x6D2B79F5|0; let t=Math.imul(sd^sd>>>15,1|sd); t=t+Math.imul(t^t>>>7,61|t)^t; return((t^t>>>14)>>>0)/4294967296; };
+  const N=[]; let tries=0;
+  while(N.length<120&&tries<20000){ tries++; const x=-1+2*rnd(), y=-0.8+1.8*rnd(); if(!(brIn(BR_A,x,y)||brIn(BR_B,x,y))) continue; if(N.some(n=>Math.hypot(n.x-x,n.y-y)<0.075)) continue; N.push({x:x,y:y,act:0,ph:rnd()*6.28}); }
+  const E=[], seen={}, adj=N.map(()=>[]);
+  N.forEach((a,i)=>{ N.map((b,j)=>[Math.hypot(a.x-b.x,a.y-b.y),j]).filter(q=>q[1]!==i&&q[0]<0.24).sort((u,v)=>u[0]-v[0]).slice(0,3).forEach(([d,j])=>{ const key=i<j?i+"-"+j:j+"-"+i; if(!seen[key]){ seen[key]=1; E.push({a:i,b:j,ph:rnd()}); adj[i].push(j); adj[j].push(i); } }); });
+  brNodes=N; brEdges=E; brAdj=adj;
+}
+function brWave(f,t){   // Welle ab einem Knoten: hohe Töne vorne (rechts), tiefe hinten (links)
+  const idx=Math.max(0,PAD_CHAIN.indexOf(f)), tx=-0.85+1.8*idx/(PAD_CHAIN.length-1);
+  let seed=0, best=9; brNodes.forEach((n,i)=>{ const d=Math.hypot(n.x-tx,n.y+0.1); if(d<best){ best=d; seed=i; } });
+  const dist=brNodes.map(()=>Infinity); dist[seed]=0; const q=[seed];
+  for(let h=0;h<q.length;h++){ const u=q[h]; brAdj[u].forEach(v=>{ if(dist[v]===Infinity){ dist[v]=dist[u]+1; q.push(v); } }); }
+  brWaves.push({t0:t,dist:dist}); if(brWaves.length>6) brWaves.shift();
+}
+function brPath(g,P,cx,cy,s){   // geglättete Umrisslinie
+  const pt=i=>P[(i+P.length)%P.length], m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
+  g.beginPath(); let a=m(pt(-1),pt(0)); g.moveTo(cx+a[0]*s,cy+a[1]*s);
+  for(let i=0;i<P.length;i++){ const b=m(pt(i),pt(i+1)); g.quadraticCurveTo(cx+pt(i)[0]*s,cy+pt(i)[1]*s,cx+b[0]*s,cy+b[1]*s); }
+  g.closePath();
+}
+function drawBrain(tSec,dt,p,k,R0,C,C2){
+  if(!brNodes) brBuild();
+  const g=og, W=orbW, H=orbH, motion=reduce?0:1, on=playing&&padOn&&padNodes.length>0;
+  let s=R0*1.08*(0.97+0.04*p*(playing?1:0.3)); s=Math.min(s,(W/2-6)/0.98,(H/2-6)/0.92);
+  const cx=W/2, oy=H/2-0.12*s;
+  if(on){ padFocus(); if(padEvt!==brSeen){ brSeen=padEvt; brWave(padEvtF,tSec); } } else brWaves=[];
+  const conn=on?padConn:0.12;
+  brWaves=brWaves.filter(w=>tSec-w.t0<4);
+  brNodes.forEach(n=>{ let a=0; brWaves.forEach((w,wi)=>{ const d=w.dist[brNodes.indexOf(n)]; if(d===Infinity) return; const age=tSec-w.t0-d*0.085; a=Math.max(a,Math.exp(-(age*age)/(2*0.16*0.16))*Math.max(0,1-(tSec-w.t0)/3.6)); }); n.act=a; });
+  g.clearRect(0,0,W,H); g.globalCompositeOperation="lighter";
+  const gr=g.createRadialGradient(cx,oy,s*0.2,cx,oy,s*1.25); gr.addColorStop(0,rgba(C,0.16*k)); gr.addColorStop(1,rgba(C,0)); g.fillStyle=gr; g.fillRect(0,0,W,H);
+  [BR_A,BR_B].forEach(P=>{ brPath(g,P,cx,oy,s); g.fillStyle=rgba(C2,0.05*k); g.fill(); g.shadowColor=rgba(C2,0.8); g.shadowBlur=10; g.strokeStyle=rgba(C2,(0.5+0.3*orbFlash)*k); g.lineWidth=1.2; g.stroke(); g.shadowBlur=0; });
+  g.lineWidth=0.8;
+  brEdges.forEach(e=>{ const A=brNodes[e.a], B=brNodes[e.b], act=Math.min(A.act,B.act), al=(0.06+0.40*conn+0.9*act+0.25*orbFlash)*k;
+    g.strokeStyle=rgba(C,Math.min(1,al)); g.beginPath(); g.moveTo(cx+A.x*s,oy+A.y*s); g.lineTo(cx+B.x*s,oy+B.y*s); g.stroke();
+    if(act>0.12&&motion){ const f=(tSec*0.9+e.ph)%1; g.fillStyle="rgba(255,255,255,"+Math.min(1,act*1.2).toFixed(3)+")"; g.fillRect(cx+(A.x+(B.x-A.x)*f)*s-1,oy+(A.y+(B.y-A.y)*f)*s-1,2,2); } });
+  brNodes.forEach(n=>{ const tw=0.5+0.5*Math.sin(tSec*1.3*motion+n.ph), r=(1.4+2.6*n.act+0.5*conn*tw+0.8*orbLvl)*(0.45+0.55*Math.min(1,s/120));
+    if(n.act>0.35){ g.shadowColor=rgba(C2,0.9); g.shadowBlur=9; } g.fillStyle="rgba(255,255,255,"+Math.min(1,0.35+0.65*n.act+0.15*conn*tw).toFixed(3)+")";
+    g.beginPath(); g.arc(cx+n.x*s,oy+n.y*s,r,0,6.2832); g.fill(); g.shadowBlur=0; });
+  if(view==="orb") drawOrbCrown(g,cx,oy,s*0.85,C,C2);
+  g.globalCompositeOperation="source-over";
+}
 function drawOrb(tSec,dt,level){
   if(orbCv.clientWidth!==orbW||orbCv.clientHeight!==orbH) fitOrb();
   const W=orbW, H=orbH; if(!W||!H) return;
-  const T=TH(), cp=cymaParams(), C=hexRgb(cp.col||T.c), C2=hexRgb(T.c2), g=og, motion=reduce?0:1;
+  const brainOn=microId==="mreset"&&!seq;   // nur «Reset Brain»: Gehirn-Netz statt Kugel
+  const T=TH(), cp=brainOn?{col:null}:cymaParams(), C=hexRgb(cp.col||T.c), C2=hexRgb(T.c2), g=og, motion=reduce?0:1;
   // echter Pegel aus der Audio-Ausgabe (bei reinen Tönen gleichmässig, bei Naturklängen, Klangschale und Gong lebendig)
   let rms=0;
   if(an&&ctx&&ctx.state==="running"){ an.getFloatTimeDomainData(anBuf); let sum=0; for(let i=0;i<anBuf.length;i++) sum+=anBuf[i]*anBuf[i]; rms=Math.sqrt(sum/anBuf.length); }
@@ -1113,6 +1173,7 @@ function drawOrb(tSec,dt,level){
   orbFlash=Math.max(0,orbFlash-dt*1.1);
   const k=(playing?0.62+0.38*Math.min(1,0.4+orbLvl):0.42)*(view==="both"?0.62:1);
   const R0=Math.min(W,H)*(view==="orb"?0.40:0.29), R=R0*(0.86+0.20*p*(playing?1:0.35)+0.05*orbLvl+0.12*orbFlash), cx=W/2, cy=H/2, TAU=6.2832;
+  if(brainOn){ drawBrain(tSec,dt,p,k,R0,C,C2); return; }
   // Muster berechnen: N ebene Wellen im Winkel 2π/N, Knotenlinien leuchten
   const N=cp.n, kk=TAU*cp.c*(0.95+0.10*p), rot=tSec*0.05*motion, cs=[], sn=[], ph=[];
   for(let j=0;j<N;j++){ const a=rot+TAU*j/N; cs.push(Math.cos(a)); sn.push(Math.sin(a)); ph.push(0.45*Math.sin(tSec*0.7*motion+j*1.7)); }
@@ -1140,13 +1201,7 @@ function drawOrb(tSec,dt,level){
   g.strokeStyle=rgba(C2,0.45*k+0.08); g.lineWidth=1.3; g.shadowColor=rgba(C2,0.9); g.shadowBlur=12; g.beginPath(); g.arc(cx,cy,R,0,TAU); g.stroke(); g.shadowBlur=0;   // Rand
   orbRip=orbRip.filter(r=>tSec-r.t<r.d);
   orbRip.forEach(r=>{ const a=(tSec-r.t)/r.d; g.strokeStyle=rgba(C2,(1-a)*0.5*r.s*k); g.lineWidth=1.4; g.beginPath(); g.arc(cx,cy,Math.min(R*(1.02+a*0.55),half),0,TAU); g.stroke(); });   // Wellen
-  if(view==="orb"&&crownO>0.002){   // Krone über der Kugel: leuchtet beim Start kurz auf und blendet wieder aus (wie an der Figur)
-    const cw=R*0.62, ch=cw*0.575, cx0=cx, yb=cy-R*1.04+crownRise*R/150, yt=yb-ch, x0=cx0-cw/2, x1=cx0-cw/4, x3=cx0+cw/4, x4=cx0+cw/2;
-    g.beginPath(); g.moveTo(x0,yb); g.lineTo(x0,yt+ch*0.15); g.lineTo(x1,yt+ch*0.55); g.lineTo(cx0,yt); g.lineTo(x3,yt+ch*0.55); g.lineTo(x4,yt+ch*0.15); g.lineTo(x4,yb); g.closePath();
-    g.moveTo(x0,yb-ch*0.2); g.lineTo(x4,yb-ch*0.2);
-    g.lineJoin="round"; g.shadowColor=rgba(C,0.9); g.shadowBlur=14; g.strokeStyle=rgba(C,0.8*crownO); g.lineWidth=3; g.stroke(); g.shadowBlur=0;
-    g.fillStyle=rgba(C2,0.12*crownO); g.fill(); g.strokeStyle="rgba(255,255,255,"+(0.95*crownO).toFixed(3)+")"; g.lineWidth=1.2; g.stroke();
-  }
+  if(view==="orb") drawOrbCrown(g,cx,cy,R,C,C2);
   g.globalCompositeOperation="source-over";
 }
 function frame(t){
