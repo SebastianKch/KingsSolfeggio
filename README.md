@@ -14,6 +14,8 @@ Frequenzen sind kein medizinisches Heilmittel, sondern ein Entspannungsinstrumen
 
 `docs/index.html` ist eine einzelne Seite mit gleichem Umfang (Presets, eigene Frequenz, Lautstärke, Timer mit Fade-out, Sinus per Web Audio). Sie wird über GitHub Pages ausgeliefert (Einstellung: *Settings → Pages → Branch wählen, Ordner `/docs`*). Auf dem iPhone den Link in Safari öffnen, *Teilen → Zum Home-Bildschirm*. Bei gesperrtem Bildschirm kann Safari den Ton beenden; das ist nicht garantiert.
 
+QR-Code zum Verteilen der Web-App: `docs/qr/` (Logo in der Mitte, Inhalt ist der Seitenlink).
+
 ## Aufbau
 
 | Pfad | Inhalt |

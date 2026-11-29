@@ -45,9 +45,9 @@ main{height:100dvh;max-width:600px;margin:0 auto;display:grid;grid-template-rows
 .fig{height:100%;min-height:0;display:flex;align-items:center;justify-content:center}
 #body{height:100%;max-height:100%;width:100%;display:block}
 #aura{transform-box:fill-box;transform-origin:center}
-.pt{cursor:pointer}.pt text{font-size:21px;fill:rgba(255,255,255,.9);font-weight:300;font-variant-numeric:tabular-nums}
+.pt{cursor:pointer}.pt text{font-size:19px;fill:rgba(255,255,255,.85);font-weight:300;letter-spacing:.5px;font-variant-numeric:tabular-nums}
 .pt.dim{opacity:.22}.pt.sel text{font-weight:700;fill:#fff}
-.pt .ring{fill:none;stroke-width:2;opacity:0}.pt.sel .ring{opacity:1}
+.pt .ring{fill:none;opacity:0}.pt.sel .ring{opacity:1}
 .info{display:flex;flex-direction:column;gap:6px;min-width:0;overflow:hidden}
 .if{font-size:clamp(34px,9vw,46px);font-weight:200;line-height:1;font-variant-numeric:tabular-nums}
 .if small{font-size:13px;color:var(--accent2);margin-left:4px;letter-spacing:2px}
@@ -89,12 +89,12 @@ input[type=text].bad{border-color:#ff9500}
 .tab{flex:1;min-width:0;height:42px;border-radius:13px;font-size:10.5px;letter-spacing:-.1px;color:var(--text2);position:relative}
 .tab.sel{color:#fff;background:color-mix(in srgb,var(--accent) 22%,transparent)}
 .tab.sel::after{content:"";position:absolute;left:32%;right:32%;bottom:4px;height:2px;border-radius:2px;background:var(--accent)}
-.foot{font-size:10.5px;color:var(--text2);text-align:center;line-height:1.35;padding:0 6px}
+.foot{font-size:11px;letter-spacing:.3px;color:var(--text2);text-align:center;line-height:1.35;padding:0 6px}
 @media (max-height:700px){.panel{height:150px}.pc{height:48px}.pc b{margin-top:8px;font-size:18px}.hero{height:88px}}
 @media (min-width:700px){.read{font-size:15px}.pc.pf b{font-size:17px}.panel{height:200px}.pc{height:66px}.pc b{font-size:25px;margin-top:13px}.pc span{font-size:11.5px}.tab{font-size:13px}.iw{font-size:15px}.ith{font-size:17px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-.pc.pf b{font-size:14px;font-weight:500;margin-top:10px}
-.pc.pf span{font-size:10px}
+.pc.pf b{font-size:11px;font-weight:500;margin-top:12px;letter-spacing:-.25px;white-space:nowrap}
+.pc.pf span{font-size:11px;margin-top:5px}
 .rdbtn{height:30px;border-radius:12px;font-size:12px;color:var(--text2);border:1px dashed var(--line)}
 .rdbtn.on{color:#fff;border-color:var(--accent)}
 .read{grid-column:1/-1;height:100%;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:6px 8px;font-size:13px;line-height:1.5;color:var(--text2);-webkit-user-select:text;user-select:text}
@@ -144,21 +144,21 @@ input[type=text].bad{border-color:#ff9500}
     <button id="rd" class="rdbtn" aria-expanded="false">ℹ︎ Erklärung lesen ▾</button>
   </section>
 
-  <footer class="foot">Copyright © S.K. · Frequenzen sind kein medizinisches Heilmittel, sondern ein Entspannungsinstrument. Zuordnungen sind traditionell oder symbolisch und nicht wissenschaftlich belegt; Gehirnwellen sind EEG-Bänder, keine direkten Heilfrequenzen. Naturklänge sind Nachbildungen.</footer>
+  <footer class="foot">Copyright by S.K.</footer>
 </main>
 <script>
 "use strict";
 /* ---------- Daten ---------- */
 const CATS=["Einschlafen","Ausgleich","Fokus"];
 const SOL=[
- {f:174,ort:"Erde",thema:"Erdung, Geborgenheit",kurz:"Erdung",wann:"Abends zum Herunterfahren, bei Unruhe.",cat:0,col:"#d9b14e",x:155,y:410,side:"r"},
+ {f:174,ort:"Erde",thema:"Erdung, Geborgenheit",kurz:"Erdung",wann:"Abends zum Herunterfahren, bei Unruhe.",cat:0,col:"#d9b14e",x:155,y:404,side:"r"},
  {f:285,ort:"Umfeld",thema:"Regeneration",kurz:"Erholung",wann:"Nach Anstrengung und in Pausen.",cat:0,col:"#a58bd6",x:62,y:232,side:"l"},
  {f:396,ort:"Wurzel",thema:"Sicherheit, Loslassen",kurz:"Loslassen",wann:"Bei Sorgen und Anspannung, vor dem Einschlafen.",cat:0,col:"#e0605c",x:155,y:300,side:"r"},
  {f:417,ort:"Sakral",thema:"Veränderung, Neubeginn",kurz:"Wandel",wann:"In Übergangsphasen, bei kreativen Aufgaben.",cat:1,col:"#f0883e",x:155,y:252,side:"r"},
  {f:528,ort:"Solarplexus",thema:"Wohlbefinden",kurz:"Wohlgefühl",wann:"Tagsüber bei Antriebslosigkeit, für gute Stimmung.",cat:1,col:"#f2d04b",x:155,y:214,side:"r"},
  {f:639,ort:"Herz",thema:"Verbundenheit",kurz:"Nähe",wann:"Abends, für ein Gefühl von Nähe und Ruhe.",cat:1,col:"#4cc38a",x:155,y:172,side:"r"},
- {f:741,ort:"Hals",thema:"Ausdruck, Klarheit",kurz:"Klarheit",wann:"Zum Konzentrieren, vor Gesprächen.",cat:2,col:"#4aa8e0",x:155,y:118,side:"r"},
- {f:852,ort:"Stirn",thema:"Intuition, Einsicht",kurz:"Intuition",wann:"Zur Meditation, in ruhigen Momenten.",cat:2,col:"#7a76e6",x:155,y:72,side:"r"},
+ {f:741,ort:"Hals",thema:"Ausdruck, Klarheit",kurz:"Klarheit",wann:"Zum Konzentrieren, vor Gesprächen.",cat:2,col:"#4aa8e0",x:155,y:106,side:"r"},
+ {f:852,ort:"Stirn",thema:"Intuition, Einsicht",kurz:"Intuition",wann:"Zur Meditation, in ruhigen Momenten.",cat:2,col:"#7a76e6",x:155,y:68,side:"r"},
  {f:963,ort:"Krone",thema:"Bewusstsein",kurz:"Weite",wann:"Zur Meditation, für stille Momente.",cat:2,col:"#c58ae6",x:155,y:30,side:"r"}
 ];
 const BRAIN=[
@@ -179,23 +179,25 @@ const THEME={ // Figurfarben je Bereich
  atem:{c:"#2fd3c3",c2:"#8af0e2"}, yoga:{c:"#c58ae6",c2:"#f2a7d6"}, more:{c:"#8fa3f5",c2:"#7fd1c7"}
 };
 const PROFILES=[
- {id:"over",name:"Overthinker",kurz:"Gedanken beruhigen",theme:"brain",tone:{k:"brain",hz:10,mode:"iso"},nat:["wald"],timer:20,breath:true,
-  desc:"Für Momente, in denen die Gedanken kreisen. Gleichmässiger Puls im Alpha-Band (10 Hz, isochron) über einem 200-Hz-Ton, dazu leiser Wald und der Atemrhythmus 4 s ein, 6 s aus. 20 Minuten. Der Puls dient als ruhiger Anker für die Aufmerksamkeit."},
- {id:"nerv",name:"Nervenreset",kurz:"Anspannung loslassen",theme:"atem",tone:{k:"pure",f:396},nat:["wiese"],timer:10,breath:true,
-  desc:"Zum Loslassen nach einem hektischen Tag. 396 Hz (traditionell dem Loslassen zugeordnet), Wind und Grillen der Wiese und langsames Atmen. 10 Minuten. Schultern lockern, Kiefer entspannen."},
- {id:"calm",name:"Calm down",kurz:"Schnell runterkommen",theme:"sol",tone:{k:"pure",f:432},nat:["voegel"],timer:10,breath:true,
-  desc:"Kurze Pause bei Stress. 432 Hz mit Vogelstimmen und dem Atemrhythmus 4 s ein, 6 s aus. 10 Minuten. Augen schliessen oder in die Ferne schauen."},
- {id:"sleep",name:"Einschlafen",kurz:"Abends zur Ruhe",theme:"brain",tone:{k:"brain",hz:2,mode:"bin"},nat:["wald"],timer:45,breath:false,
-  desc:"Für den Abend im Bett. Langsamer Takt im Delta-Band (2 Hz, binaural: links 200 Hz, rechts 202 Hz), leiser Wald, 45 Minuten mit sanftem Ausblenden am Ende. Mit Kopfhörern am besten. Bildschirm abdunkeln, Lautstärke niedrig."},
- {id:"focus",name:"Fokus",kurz:"Konzentriert arbeiten",theme:"engel",tone:{k:"brain",hz:14,mode:"iso"},nat:[],timer:30,breath:false,
-  desc:"Zum konzentrierten Arbeiten. Gleichmässiger Puls im Beta-Band (14 Hz, isochron) über einem 200-Hz-Ton, 30 Minuten, ohne Naturklänge. Lautstärke so leise, dass es im Hintergrund bleibt."},
- {id:"med",name:"Meditation",kurz:"Still werden",theme:"yoga",tone:{k:"brain",hz:6,mode:"bin"},nat:[],timer:20,breath:false,bowl:true,
-  desc:"Zum Stillwerden. Theta-Band (6 Hz, binaural: links 200 Hz, rechts 206 Hz) mit Klangschale beim Start, 20 Minuten, ohne Naturklänge. Mit Kopfhörern am besten."}
+ {id:"over",name:"Overthinker",kurz:"Gedanken beruhigen",theme:"brain",tone:{k:"brain",hz:10,mode:"iso"},timer:20,breath:true,
+  desc:"Alpha-Band (10 Hz, isochron) über einem 200-Hz-Ton, dazu der Atemrhythmus 4 s ein, 6 s aus. 20 Minuten."},
+ {id:"nerv",name:"Nervenreset",kurz:"Anspannung abbauen",theme:"atem",tone:{k:"brain",hz:6,mode:"bin"},timer:10,breath:true,
+  desc:"Theta-Band (6 Hz, binaural: links 200 Hz, rechts 206 Hz) mit Atemrhythmus 4 s ein, 6 s aus. 10 Minuten. Mit Kopfhörern."},
+ {id:"calm",name:"Calm down",kurz:"Kurz runterkommen",theme:"sol",tone:{k:"brain",hz:10,mode:"bin"},timer:5,breath:true,
+  desc:"Alpha-Band (10 Hz, binaural: links 200 Hz, rechts 210 Hz) mit Atemrhythmus 4 s ein, 6 s aus. 5 Minuten. Mit Kopfhörern."},
+ {id:"sleep",name:"Einschlafen",kurz:"Abends zur Ruhe",theme:"brain",tone:{k:"brain",hz:2,mode:"bin"},timer:45,breath:false,
+  desc:"Delta-Band (2 Hz, binaural: links 200 Hz, rechts 202 Hz), 45 Minuten mit Ausblenden am Ende. Mit Kopfhörern. Lautstärke niedrig."},
+ {id:"focus",name:"Fokus",kurz:"Konzentriert arbeiten",theme:"engel",tone:{k:"brain",hz:14,mode:"iso"},timer:30,breath:false,
+  desc:"Beta-Band (14 Hz, isochron) über einem 200-Hz-Ton, 30 Minuten. Lautstärke so leise, dass es im Hintergrund bleibt."},
+ {id:"med",name:"Meditation",kurz:"Still werden",theme:"yoga",tone:{k:"brain",hz:6,mode:"iso"},timer:20,breath:false,
+  desc:"Theta-Band (6 Hz, isochron) über einem 200-Hz-Ton, 20 Minuten."},
+ {id:"god",name:"God Frequency",kurz:"Pineal Gland Activation",theme:"yoga",tone:{k:"pure",f:963},timer:0.25,breath:false,
+  desc:"963 Hz als reiner Sinus, 15 Sekunden. Bezeichnung: God Frequency (Pineal Gland Activation)."}
 ];
 const NOTE_END='';
 const READ={
- profile:()=>'<h3>Was passt zu mir?</h3><ul><li>Gedanken kreisen → <b>Overthinker</b></li><li>Körperlich angespannt → <b>Nervenreset</b></li><li>Akut gestresst, wenig Zeit → <b>Calm down</b></li><li>Schlecht einschlafen → <b>Einschlafen</b></li><li>Konzentriert arbeiten → <b>Fokus</b></li><li>Still werden → <b>Meditation</b></li></ul>'+
-   '<h3>Ein Tipp setzt alles</h3><p>Ein Profil wählt Ton, Naturklang, Timer und Atemrhythmus passend aus und startet sofort. Nochmals tippen stoppt. Alles lässt sich danach in den anderen Bereichen ändern.</p>'+
+ profile:()=>'<h3>Was passt zu mir?</h3><ul><li>Gedanken kreisen → <b>Overthinker</b></li><li>Körperlich angespannt → <b>Nervenreset</b></li><li>Akut gestresst, wenig Zeit → <b>Calm down</b></li><li>Schlecht einschlafen → <b>Einschlafen</b></li><li>Konzentriert arbeiten → <b>Fokus</b></li><li>Still werden → <b>Meditation</b></li><li>Kurzer Impuls, 15 Sekunden → <b>God Frequency</b></li></ul>'+
+   '<h3>Ein Tipp setzt alles</h3><p>Ein Profil wählt Ton, Timer und Atemrhythmus passend aus und startet sofort. Nochmals tippen stoppt. Die Karten zeigen die Dauer. Danach lässt sich alles in den anderen Bereichen ändern. Die Studienlage zu Klangreizen und Gehirnwellen ist uneinheitlich.</p>'+
    '<h3>Die Profile im Detail</h3>'+PROFILES.map(p=>'<p><b>'+p.name+'</b> · '+p.desc+'</p>').join('')+NOTE_END,
  sol:()=>'<h3>Die neun Solfeggio-Frequenzen</h3><p>Eine überlieferte Tonreihe, der bestimmte Stimmungen zugeordnet werden. Jeder Ton wird live als reiner Sinus erzeugt.</p>'+
    CATS.map((c,i)=>'<h3>'+c+'</h3><ul>'+SOL.filter(p=>p.cat===i).map(p=>'<li><b>'+p.f+' Hz · '+p.kurz+'</b> – '+p.wann+'</li>').join('')+'</ul>').join('')+
@@ -206,9 +208,10 @@ const READ={
  engel:()=>'<h3>Engelszahlen</h3><p>Zahlenfolgen wie 111 oder 444 werden in der Numerologie symbolisch gedeutet. Hier dienen sie als ruhiger Fokus für Meditation und Intention.</p><p>Jede Zahl wird als reiner Sinus in genau dieser Frequenz erzeugt (111 bis 999 Hz). Tiefe Töne geben kleine Lautsprecher leise wieder, Kopfhörer sind besser.</p>'+NOTE_END,
  atem:()=>'<h3>Atemarbeit</h3><p>Ruhige Frequenzen (174, 285, 396, 432 Hz) zum Runterkommen und vor dem Schlafen. Der Rhythmus <b>4 s ein, 6 s aus</b> hat eine längere Ausatmung. Die Aura der Figur folgt dem Rhythmus.</p><ul><li>Bequem sitzen oder liegen</li><li>Ruhig durch die Nase ein, langsam aus</li><li>5 bis 10 Minuten reichen</li><li>Bei Schwindel oder Unwohlsein aufhören</li></ul>'+NOTE_END,
  yoga:()=>'<h3>Yoga und Meditation</h3><p>Sechs Frequenzen der Solfeggio-Reihe, die traditionell Körperzentren zugeordnet werden (396 Wurzel bis 852 Stirn). Beim Start erklingt eine Klangschale, der Ton blendet langsam darunter ein.</p><ul><li><b>Klangschale</b> an oder aus schalten</li><li><b>Anschlagen</b> schlägt sie erneut an</li><li>Den Timer wählst du unten (ab 5 Minuten)</li></ul><p>Die Klangschale ist aus Sinustönen nachgebaut und klingt einfacher als ein echtes Instrument.</p>'+NOTE_END,
- more:()=>'<h3>Mehr</h3><p><b>Eigene Frequenz:</b> 20 bis 20 000 Hz, Komma oder Punkt. Der Ton wird in genau dieser Frequenz als Sinus erzeugt.</p><p><b>Naturklänge:</b> Vögel, Wald und Wiese sind Nachbildungen aus Rauschen und Tönen, keine Aufnahmen. Sie laufen zusammen mit dem Ton und blenden mit dem Timer aus.</p><p><b>Datenschutz:</b> Alles läuft auf deinem Gerät. Es werden keine Daten gesendet; gespeichert werden nur deine Einstellungen im Browser.</p>'+NOTE_END
+ more:()=>'<h3>Mehr</h3><p><b>Eigene Frequenz:</b> 20 bis 20 000 Hz, Komma oder Punkt. Der Ton wird in genau dieser Frequenz als Sinus erzeugt.</p><p><b>Naturklänge:</b> Vögel, Wald und Wiese sind Nachbildungen aus Rauschen und Tönen, keine Aufnahmen. Sie laufen zusammen mit dem Ton und blenden mit dem Timer aus.</p><p><b>Hinweis:</b> Frequenzen sind kein medizinisches Heilmittel, sondern ein Entspannungsinstrument. Zuordnungen sind traditionell oder symbolisch und nicht wissenschaftlich belegt; Gehirnwellen sind EEG-Bänder, keine direkten Heilfrequenzen. Naturklänge sind Nachbildungen.</p><p><b>Datenschutz:</b> Alles läuft auf deinem Gerät. Es werden keine Daten gesendet; gespeichert werden nur deine Einstellungen im Browser.</p>'+NOTE_END
 };
-const TIMERS=[5,10,15,20,30,45,60,90,0]; // 0 = Endlos
+const TIMERS=[0.25,5,10,15,20,30,45,60,90,0];
+const tlabel=m=>m<1?Math.round(m*60)+" s":m+" min"; // 0 = Endlos
 const CARRIER=200;               // Trägerton für Gehirnwellen-Modi (Hz)
 const FADE_OUT=30, MIN=20, MAX=20000, BREATH_IN=4, BREATH_OUT=6;
 const $=id=>document.getElementById(id);
@@ -224,7 +227,7 @@ let volume=store.get("vol",0.5), natVol=store.get("natvol",0.5), timerMin=store.
 let natOn=store.get("nat",[]); if(!Array.isArray(natOn)) natOn=[];
 let breathOn=store.get("breath",true), bowlOn=store.get("bowl",true);
 let playing=false, fadingOut=false, endAt=0, catSel=-1, profId=null, wantBowl=false, readOpen=false;
-let tickId=null, swapId=null, pauseId=null, birdId=null;
+let fadeLen=FADE_OUT, tickId=null, swapId=null, pauseId=null, birdId=null;
 let ctx=null, osc=null, oscR=null, lfo=null, lfoD=null, panL=null, panR=null, gR=null, isoG=null;
 let swapG=null, toneG=null, master=null, natG=null, audioEl=null, noiseBuf=null;
 const layers={};
@@ -310,7 +313,6 @@ function applyProfile(p){
   profId=p.id;
   if(p.tone.k==="brain"){ kind="brain"; brainHz=p.tone.hz; brainMode=p.tone.mode; } else { kind="pure"; freq=p.tone.f; }
   store.set("kind",kind); store.set("freq",freq); store.set("brainHz",brainHz); store.set("brainMode",brainMode);
-  natOn=p.nat.slice(); store.set("nat",natOn); NATUR.forEach(n=>layerSet(n.id,natOn.includes(n.id)));
   breathOn=p.breath; store.set("breath",breathOn);
   timerMin=p.timer; store.set("timer",timerMin);
   wantBowl=!!p.bowl;
@@ -325,14 +327,14 @@ function armTimer(){
   const was=fadingOut; fadingOut=false; clearInterval(tickId);
   if(was) ramp(master.gain,1,0.5);
   if(!timerMin){ endAt=0; render(); return; }
-  endAt=Date.now()+timerMin*60000;
+  endAt=Date.now()+timerMin*60000; fadeLen=Math.min(FADE_OUT,timerMin*60*0.2);
   tickId=setInterval(tick,500); tick();
 }
 function tick(){
   if(!playing||!endAt)return;
   const left=(endAt-Date.now())/1000;
   if(left<=0){ pause(); return; }
-  if(left<=FADE_OUT&&!fadingOut){ fadingOut=true; ramp(master.gain,0,left); }
+  if(left<=fadeLen&&!fadingOut){ fadingOut=true; ramp(master.gain,0,left); }
   render();
 }
 function mediaSession(){
@@ -444,9 +446,9 @@ function renderInfo(){
   if(tab==="profile"){
     const p=profId?PROFILES.find(x=>x.id===profId):null;
     if(p){ ort="Profil · "+p.name; th=p.kurz;
-      const tone=p.tone.k==="brain"?BRAIN.find(b=>b.hz===p.tone.hz).name+" "+p.tone.hz+" Hz":p.tone.f+" Hz";
-      w=tone+(p.nat.length?" · "+p.nat.map(id=>NATUR.find(n=>n.id===id).label.split(" ")[1]).join(", "):"")+" · "+p.timer+" min"+(p.breath?" · Atem "+BREATH_IN+"/"+BREATH_OUT:""); }
-    else { ort="Profile"; th="Wähle, was du brauchst"; w="Ton, Naturklang, Timer und Atem werden passend gesetzt."; }
+      const tone=p.tone.k==="brain"?BRAIN.find(x=>x.hz===p.tone.hz).name+" "+p.tone.hz+" Hz":p.tone.f+" Hz";
+      w=tone+" · "+tlabel(p.timer)+(p.breath?" · Atem "+BREATH_IN+"/"+BREATH_OUT:""); }
+    else { ort="Profile"; th="Wähle, was du brauchst"; w="Ton, Timer und Atem werden passend gesetzt."; }
   } else if(tab==="sol"){
     const p=kind==="pure"?byF(freq):null;
     if(p){ ort=p.ort+" · "+CATS[p.cat]; th=p.thema; w=p.wann; col=p.col; }
@@ -468,37 +470,35 @@ function renderInfo(){
   if(!breathActive()) $("iw").textContent=w;
 }
 
-const NEUTRAL_DOTS=[[155,30],[155,72],[155,118],[155,172],[155,214],[155,252],[155,300]];
-/* Figur: weiche, organische Silhouette, Farbe je Bereich */
-const BODY_SHAPES='<circle cx="155" cy="78" r="18"/>'+
-  '<path d="M147 98 C147 110 140 118 128 124 C114 134 110 154 109 184 C107 232 106 292 112 330 C115 344 124 350 134 348 L176 348 C186 350 195 344 198 330 C204 292 203 232 201 184 C200 154 196 134 182 124 C170 118 163 110 163 98 Z"/>'+
-  '<path d="M104 336 C70 344 50 362 58 378 C72 394 122 394 155 382 C188 394 238 394 252 378 C260 362 240 344 206 336 Z"/>';
+const NEUTRAL_DOTS=[[155,30],[155,68],[155,106],[155,172],[155,214],[155,252],[155,300]];
+/* Figur: feine Linien, wie eine Modeillustration; Farbe je Bereich */
+const mirrorD=d=>d.replace(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g,(m,x,y)=>(310-Number(x))+" "+y);
+const FIG_LEFT=[
+ "M149.5 91 C150 100 148.5 106 146 112","M146 112 C137 116 129 118 119 125",
+ "M123 140 C128 175 137 205 138 240 C138 270 134 298 130 322","M119 125 C109 156 104 196 106 238 C107 276 110 304 116 322",
+ "M123 140 C117 166 114 200 116 238 C117 270 120 296 125 316","M116 322 C113 330 117 336 125 335",
+ "M130 322 C108 328 86 338 70 357 C64 365 70 372 80 371","M80 371 C108 382 142 380 170 363 C176 359 183 359 187 362"];
+const FIG_CENTER='<ellipse cx="155" cy="74" rx="13" ry="17"/><path d="M149.5 57 C149 49.5 161 49.5 160.5 57"/><path d="M140 119 C149 123 161 123 170 119"/><path d="M130 322 C143 331 167 331 180 322"/>';
+const FIG_PATHS=FIG_CENTER+FIG_LEFT.map(d=>'<path d="'+d+'"/><path d="'+mirrorD(d)+'"/>').join("");
 function drawFigure(){
   const T=TH(), soft=tab==="engel";
   let h='<defs>'+
-   '<linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+T.c2+'"/><stop offset=".55" stop-color="'+T.c+'"/><stop offset="1" stop-color="'+T.c+'" stop-opacity=".6"/></linearGradient>'+
-   '<radialGradient id="au" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="'+T.c+'" stop-opacity="'+(soft?".42":".26")+'"/><stop offset="1" stop-color="'+T.c+'" stop-opacity="0"/></radialGradient>'+
-   '<filter id="gl" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>'+
-   '<filter id="bl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>'+
-   '<filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.4"/></filter></defs>';
-  h+='<ellipse id="aura" cx="155" cy="205" rx="112" ry="212" fill="url(#au)"/>';
-  h+='<g filter="url(#bl)" fill="'+T.c+'" opacity=".38">'+BODY_SHAPES+'</g>';
-  h+='<g'+(soft?' filter="url(#soft)"':'')+' fill="url(#fl)" opacity=".66">'+BODY_SHAPES+'</g>';
-  h+='<g fill="none" stroke="'+T.c2+'" stroke-opacity=".5" stroke-width="1.3" stroke-linecap="round"'+(soft?' filter="url(#soft)"':'')+'>'+
-     '<path d="M127 132 C121 172 118 252 125 334"/><path d="M183 132 C189 172 192 252 185 334"/><path d="M62 372 C100 386 125 384 155 372 C185 384 210 386 248 372"/></g>';
+   '<linearGradient id="ln" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+T.c2+'"/><stop offset="1" stop-color="'+T.c+'"/></linearGradient>'+
+   '<filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.1"/></filter></defs>';
+  h+='<ellipse id="aura" cx="155" cy="215" rx="118" ry="205" fill="none" stroke="'+T.c+'" stroke-opacity=".22" stroke-width=".8"/>';
+  h+='<g'+(soft?' filter="url(#soft)"':'')+' fill="none" stroke="url(#ln)" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">'+FIG_PATHS+'</g>';
   if(tab==="sol"||tab==="yoga"){
     SOL.filter(p=>tab==="sol"||YOGA.includes(p.f)).forEach(p=>{
-      const L=p.side==="l", lx2=L?98:236, tx=L?4:244, lx1=L?p.x+10:p.x+10;
+      const L=p.side==="l", lx2=L?100:240, tx=L?4:246;
       h+='<g class="pt" data-f="'+p.f+'" data-c="'+p.cat+'">'+
-        '<line x1="'+lx1+'" y1="'+p.y+'" x2="'+lx2+'" y2="'+p.y+'" stroke="'+p.col+'" stroke-opacity=".16"/>'+
-        '<circle cx="'+p.x+'" cy="'+p.y+'" r="12" fill="'+p.col+'" filter="url(#gl)" opacity=".85"/>'+
-        '<circle cx="'+p.x+'" cy="'+p.y+'" r="3.4" fill="#fff" opacity=".9"/>'+
-        '<circle class="ring" cx="'+p.x+'" cy="'+p.y+'" r="13" stroke="'+p.col+'"/>'+
-        '<circle cx="'+p.x+'" cy="'+p.y+'" r="22" fill="transparent"/>'+
-        '<text x="'+tx+'" y="'+(p.y+7)+'">'+p.f+'</text></g>';
+        '<line x1="'+(p.x+8)+'" y1="'+p.y+'" x2="'+lx2+'" y2="'+p.y+'" stroke="'+p.col+'" stroke-opacity=".2" stroke-width=".7"/>'+
+        '<circle cx="'+p.x+'" cy="'+p.y+'" r="4.2" fill="#070a1a" stroke="'+p.col+'" stroke-width="1.2"/>'+
+        '<circle class="ring" cx="'+p.x+'" cy="'+p.y+'" r="9" stroke="'+p.col+'" stroke-width="1"/>'+
+        '<circle cx="'+p.x+'" cy="'+p.y+'" r="20" fill="transparent"/>'+
+        '<text x="'+tx+'" y="'+(p.y+6)+'">'+p.f+'</text></g>';
     });
   } else {
-    NEUTRAL_DOTS.forEach(d=>{ h+='<circle cx="'+d[0]+'" cy="'+d[1]+'" r="10" fill="'+T.c2+'" filter="url(#gl)" opacity=".7"/>'; });
+    NEUTRAL_DOTS.forEach(d=>{ h+='<circle cx="'+d[0]+'" cy="'+d[1]+'" r="3.4" fill="#070a1a" stroke="'+T.c2+'" stroke-width="1" stroke-opacity=".8"/>'; });
   }
   $("body").innerHTML=h;
   $("body").querySelectorAll(".pt").forEach(g=>g.onclick=()=>pickPure(Number(g.dataset.f)));
@@ -528,8 +528,8 @@ function buildPanel(){
   if(tab==="more")return;
   let cols=5;
   if(tab==="profile"){
-    note("Tippe ein Profil: Ton, Naturklang, Timer und Atem werden gesetzt.");
-    cols=3; PROFILES.forEach(p=>{ card("prof:"+p.id,p.name,p.kurz,null,()=>applyProfile(p)); $("grid").lastChild.classList.add("pf"); });
+    note("Tippe ein Profil. Angezeigt ist die Dauer.");
+    cols=4; PROFILES.forEach(p=>{ card("prof:"+p.id,p.name,tlabel(p.timer),null,()=>applyProfile(p)); $("grid").lastChild.classList.add("pf"); });
   } else if(tab==="sol"){
     segs(["Alle"].concat(CATS),catSel+1,i=>{catSel=i-1;buildPanel();applyDim();render()});
     const items=SOL.filter(p=>catSel<0||p.cat===catSel); cols=Math.min(items.length,5);
@@ -586,7 +586,7 @@ function frame(t){
   const dt=Math.min((t-lastT)/1000,0.05); lastT=t;
   let level=0;
   if(playing){ level=0.3+0.7*volume;
-    if(fadingOut) level*=Math.max(0,(endAt-Date.now())/1000/FADE_OUT); }
+    if(fadingOut) level*=Math.max(0,(endAt-Date.now())/1000/fadeLen); }
   amp+=((0.09+0.9*level)-amp)*Math.min(1,dt*4);
   if(!reduce) ph+=dt*1.7;
   g2.clearRect(0,0,W,H);
@@ -622,7 +622,7 @@ buildStatic(); buildPanel(); drawFigure();
 $("play").onclick=()=>playing?pause():play();
 $("vol").value=volume; $("vol").oninput=e=>setVolume(Number(e.target.value));
 $("nvol").value=natVol; $("nvol").oninput=e=>setNatVol(Number(e.target.value));
-TIMERS.forEach(m=>{const o=document.createElement("option");o.value=String(m);o.textContent="⏱ "+(m?m+" min":"endlos");$("tsel").append(o)});
+TIMERS.forEach(m=>{const o=document.createElement("option");o.value=String(m);o.textContent="⏱ "+(m?tlabel(m):"endlos");$("tsel").append(o)});
 $("tsel").onchange=e=>setTimer(Number(e.target.value));
 $("go").onclick=applyCustom;
 $("rd").onclick=()=>setRead(!readOpen);
