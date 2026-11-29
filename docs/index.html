@@ -326,7 +326,7 @@ const MICRO_TABLE=[ // [Mehrwert, Sekunden, Frequenz]
 ];
 const MICRO_HEAD=["Mehrwert (Mikro-Reaktion)","Sekunden","Frequenz"];
 const SHARE_URL="https://sebastiankch.github.io/KingsSolfeggio/";
-const APP_VERSION="1.13.4", APP_DATE="20261129"; // einzige Quelle der Versionsangabe
+const APP_VERSION="1.13.5", APP_DATE="20261129"; // einzige Quelle der Versionsangabe
 const NOTE_END='';
 const VALUE={ // kurzer Mehrwert je Bereich (Nutzen der App, keine Wirkversprechen)
  profile:"Ein Tipp statt Einstellen: Ton, Dauer und Atemrhythmus sind passend gesetzt, du musst nichts abwägen. Dazu zwei Reisen mit Phasen zum Loslassen und kurze Sekunden-Sessions für zwischendurch.",
@@ -506,7 +506,7 @@ function applyProfile(p){
   if(p.tone.k==="brain"){ kind="brain"; brainHz=p.tone.hz; brainMode=p.tone.mode; } else { kind="pure"; freq=p.tone.f; }
   store.set("kind",kind); store.set("freq",freq); store.set("brainHz",brainHz); store.set("brainMode",brainMode);
   breathOn=p.breath; store.set("breath",breathOn);
-  sessMin=timerAuto?p.timer:null; microId=null;   // eine selbst gewählte feste Zeit gilt auch für Profile
+  sessMin=ovrFor("p:"+p.id,p.timer); microId=null;   // eigene Dauer, ausser du hast für diese Sitzung eine Zeit gewählt
   wantBowl=!!p.bowl;
   if(playing){ changeTone(()=>{ if(p.bowl) strikeBowl(); }); armTimer(); }
   drawFigure(); buildPanel(); render(); play();
@@ -515,7 +515,7 @@ function applyMicro(m){
   if(playing&&microId===m.id){ pause(); return; }
   if(seq){ stopSeq(0.15); seq=null; }
   const wasPad=padOn; padOn=!!m.pad; if(wasPad&&!padOn) stopPad(0.15);
-  microId=m.id; profId=null; atemSess=false; kind="pure"; freq=m.f; sessMin=(m.pad?padTimed():!timerAuto)?null:m.sec/60;   // eine selbst gewählte feste Zeit gilt für alle Sekunden-Sessions
+  microId=m.id; profId=null; atemSess=false; kind="pure"; freq=m.f; sessMin=ovrFor("m:"+m.id,(m.pad&&padTimed())?null:m.sec/60);   // eigene Dauer, ausser du hast für diese Sitzung eine Zeit gewählt
   store.set("kind",kind); store.set("freq",freq);
   if(playing&&padOn){ ramp(swapG.gain,0,0.12); clearTimeout(swapId); swapId=setTimeout(()=>{ if(padOn&&playing) startPad(); },170); armTimer(); }
   else if(playing){ changeTone(); armTimer(); }
@@ -529,7 +529,11 @@ function applyMicro(m){
    alle klingen gemeinsam aus. Einträge: [Frequenz, Verlauf intro, Verlauf body], Verlauf = [Sekunde, Amplitude in Tausendstel], stückweise linear.
    Weg: Oszillator -> Gain -> toneG; die Abfolge wird auf der Audio-Uhr vorausgeplant (6 Minuten Vorlauf, Nachplanung alle 15 s). */
 const sessDefault=()=>{ if(seq) return yTotal(seq); if(microId){ const m=MICRO.find(x=>x.id===microId); return m?((m.pad&&padLong)?null:m.sec/60):null; } if(profId){ const q=PROFILES.find(x=>x.id===profId); return q?q.timer:null; } return null; };   // eigene Dauer der Sitzung
-const padTimed=()=>padLong||!timerAuto;   // eigene Zeit gewählt oder Schleife an: Dauer nach Timer, sonst 22 s wie die Referenz
+const padTimed=()=>padLong;   // Schleife an: Dauer nach Timer, sonst 22 s wie die Referenz
+/* Selbst gewählte feste Zeit: gilt für die Sitzung, für die sie gewählt wurde (oder die als nächste gestartet wird). Jede andere Sitzung startet wieder mit ihrer eigenen Dauer. */
+let ovrMin=null, ovrKey=null;
+const sessKey=()=>microId?"m:"+microId:profId?"p:"+profId:null;
+function ovrFor(key,def){ if(ovrMin!==null&&(ovrKey===null||ovrKey===key)){ ovrKey=key; return ovrMin; } ovrMin=null; ovrKey=null; return def; }
 const PAD={intro:2.5,body:16,k:1.2,tones:[
  [18.19,[[0,3.8],[0.8,6.2],[1.5,11.1],[2.2,19.2],[2.5,24.4]],[[0,24.4],[8.5,25.5],[8.6,25.1],[8.9,16.4],[9.3,22.2],[9.6,19.9],[11.2,25.3],[16,25.3]]],
  [29.42,[[0,4.5],[0.1,8.1],[0.9,13.6],[1.6,22.2],[2.5,41.7]],[[0,41.7],[7.3,43],[8.2,40.9],[8.4,38.3],[8.7,42.2],[9,33.9],[9.3,37.4],[9.6,34.2],[9.8,37.6],[10.6,36.8],[10.9,41.2],[11.6,43.2],[16,42.9]]],
@@ -936,7 +940,7 @@ function buildPanel(){
   if(tab==="profile"){
     segs(["Profile","Sekunden"],pfView==="micro"?1:0,i=>{pfView=i?"micro":"profiles";store.set("pfv",pfView);buildPanel();render()});
     if(pfView!=="micro") chip("💨 Seufzer",sighOn,()=>{sighOn=!sighOn;store.set("sigh",sighOn);buildPanel();render()});
-    else chip("🔁 Schleife",padLong,()=>{ padLong=!padLong; store.set("padlong",padLong); if(microId==="mreset"){ sessMin=padTimed()?null:MICRO[0].sec/60; if(playing) armTimer(); } buildPanel(); render(); });
+    else chip("🔁 Schleife",padLong,()=>{ padLong=!padLong; store.set("padlong",padLong); if(microId==="mreset"){ sessMin=(ovrMin!==null&&ovrKey==="m:mreset")?ovrMin:(padTimed()?null:MICRO[0].sec/60); if(playing) armTimer(); } buildPanel(); render(); });
     if(pfView==="micro"){ cols=3; MICRO.forEach(m=>card("micro:"+m.id,m.k,(m.hz||m.f+" Hz")+" · "+((m.pad&&padTimed())?"Schleife":m.sec+" s"),null,()=>applyMicro(m),"pm pw")); }
     else { cols=4; PROFILES.forEach(p=>{ card("prof:"+p.id,p.name,tlabel(p.timer),null,()=>applyProfile(p)); $("grid").lastChild.classList.add("pf"); });
       PSEQ.forEach(p=>{ card("pseq:"+p.id,p.label,tlabel(yTotal(p)),null,()=>applyYoga(p)); $("grid").lastChild.classList.add("pf"); }); }
@@ -1311,8 +1315,10 @@ $("nvol").value=natVol; $("nvol").oninput=e=>setNatVol(Number(e.target.value));
 {const o=document.createElement("option"); o.value="auto"; o.textContent="⏱ Auto"; $("tsel").append(o);}
 TIMERS.forEach(m=>{const o=document.createElement("option");o.value=String(m);o.textContent="⏱ "+(m?tlabel(m):"endlos");$("tsel").append(o)});
 $("tsel").onchange=e=>{ const v=e.target.value;
-  if(v==="auto"){ timerAuto=true; sessMin=sessDefault(); store.set("tauto",true); if(playing) armTimer(); render(); }
-  else { timerAuto=false; store.set("tauto",false); setTimer(Number(v)); }
+  if(v==="auto"){ timerAuto=true; ovrMin=null; ovrKey=null; sessMin=sessDefault(); store.set("tauto",true); if(playing) armTimer(); render(); }
+  else { timerAuto=false; store.set("tauto",false); setTimer(Number(v));
+    ovrMin=seq?null:Number(v); ovrKey=playing?sessKey():null;   // im Lauf: für die laufende Sitzung; im Stillstand: für die nächste gestartete
+    if(sessKey()&&!seq){ sessMin=ovrMin; if(playing) armTimer(); render(); } }
   if(tab==="profile"&&pfView==="micro") buildPanel(); };
 $("cr").textContent="Copyright by S.K. v"+APP_VERSION+"."+APP_DATE;
 window.addEventListener("offline",()=>toast("Ohne Internet: Die App läuft weiter. Seite bitte nicht neu laden."));
