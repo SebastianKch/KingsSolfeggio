@@ -41,34 +41,38 @@ input[type=range]{flex:1;accent-color:var(--accent);height:30px;min-width:0}
 .row{display:flex;gap:8px}
 .t{flex:1;height:42px;border-radius:14px;background:var(--glass);border:1px solid var(--line);font-size:16px;color:var(--text2)}
 .t.sel{background:rgba(143,163,245,.22);border-color:var(--accent);color:#fff}
+.nat .t{height:48px;font-size:15px}
 
-/* Wichtige nebeneinander */
-.fav{flex:1;min-width:0;border-radius:18px;padding:10px 2px 9px;background:var(--glass);border:1px solid var(--line);text-align:center}
-.fav b{display:block;font-size:24px;font-weight:300;font-variant-numeric:tabular-nums;line-height:1.1}
+/* Menü + Frequenzen */
+.seg{display:flex;gap:4px;padding:4px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--line);margin-bottom:10px}
+.seg button{flex:1;height:36px;border-radius:12px;font-size:14px;color:var(--text2)}
+.seg button.sel{background:rgba(143,163,245,.26);color:#fff}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fav{position:relative;min-width:0;border-radius:18px;padding:11px 2px 9px;background:var(--glass);border:1px solid var(--line);text-align:center;overflow:hidden}
+.fav i{position:absolute;left:30%;right:30%;top:0;height:3px;border-radius:0 0 3px 3px;opacity:.9}
+.fav b{display:block;font-size:26px;font-weight:300;font-variant-numeric:tabular-nums;line-height:1.1}
 .fav span{display:block;font-size:11px;color:var(--text2);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px}
 .fav.sel{background:rgba(143,163,245,.22);border-color:var(--accent)}
 
 /* Körper + Erklärung */
-.body2{display:grid;grid-template-columns:1.12fr 1fr;gap:6px;padding:10px 12px 12px;align-items:stretch}
+.body2{display:grid;grid-template-columns:1.12fr 1fr;gap:6px;padding:10px 12px 12px;align-items:start}
 #body{width:100%;height:auto;display:block}
 .pt{cursor:pointer}.pt text{font-size:23px;fill:rgba(255,255,255,.9);font-weight:300;font-variant-numeric:tabular-nums}
-.pt.dim{opacity:.25}.pt.sel text{font-weight:700;fill:#fff}
+.pt.dim{opacity:.22}.pt.sel text{font-weight:700;fill:#fff}
 .pt .ring{fill:none;stroke-width:2;opacity:0}.pt.sel .ring{opacity:1}
-.info{display:flex;flex-direction:column;gap:8px;min-width:0}
+.info{display:flex;flex-direction:column;gap:8px;min-width:0;padding-top:4px}
 .if{font-size:44px;font-weight:200;line-height:1;font-variant-numeric:tabular-nums}
 .if small{font-size:14px;color:var(--teal);margin-left:4px;letter-spacing:2px}
 .ith{font-size:16px;font-weight:600;line-height:1.25}
 .iort{font-size:12px;letter-spacing:1.2px;text-transform:uppercase}
 .iw{font-size:14px;line-height:1.35;color:var(--text2)}
-.cats{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
-.c{height:34px;padding:0 12px;border-radius:999px;font-size:13px;background:var(--glass);border:1px solid var(--line);color:var(--text2)}
-.c.sel{background:rgba(143,163,245,.22);border-color:var(--accent);color:#fff}
 
 .own{display:flex;gap:8px}
 input[type=text]{flex:1;min-width:0;height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--glass);color:#fff;font-size:19px;padding:0 14px}
 input[type=text].bad{border-color:#ff9500}
 .go{height:48px;padding:0 18px;border-radius:14px;background:linear-gradient(145deg,#8fa3f5,#6f6bd8);font-size:16px;font-weight:600}
 #cnote{font-size:12px;color:var(--text2);margin-top:6px}#cnote.bad{color:#ff9500}
+.nvol{display:flex;align-items:center;gap:10px;color:var(--text2);margin-top:8px}
 .foot{font-size:12px;color:var(--text2);text-align:center;line-height:1.45;padding:2px 10px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -77,13 +81,13 @@ input[type=text].bad{border-color:#ff9500}
 <main>
   <section class="card hero">
     <canvas id="wave"></canvas>
-    <div class="in"><div id="freq">432</div><div class="hz">HERTZ</div></div>
+    <div class="in"><div id="freq">174</div><div class="hz">HERTZ</div></div>
     <div id="status">Pausiert</div>
   </section>
 
   <section class="card ctl">
     <button id="play" aria-label="Abspielen"></button>
-    <div class="volbox"><span>🔈</span><input id="vol" type="range" min="0" max="1" step="0.01" aria-label="Lautstärke"><span>🔊</span></div>
+    <div class="volbox"><span>🔈</span><input id="vol" type="range" min="0" max="1" step="0.01" aria-label="Lautstärke Ton"><span>🔊</span></div>
   </section>
 
   <section class="card sec">
@@ -92,19 +96,25 @@ input[type=text].bad{border-color:#ff9500}
   </section>
 
   <section class="card sec">
-    <div class="lab"><span>Wichtig</span></div>
-    <div id="favs" class="row"></div>
+    <div class="lab"><span>Die neun Solfeggio-Frequenzen</span></div>
+    <div id="tabs" class="seg"></div>
+    <div id="grid" class="g3"></div>
   </section>
 
   <section class="card body2">
     <svg id="body" viewBox="0 0 310 464" role="img" aria-label="Meditierende Figur mit Frequenzen an den Körperstellen"></svg>
     <div class="info">
-      <div class="if"><span id="if">432</span><small>Hz</small></div>
+      <div class="if"><span id="if">174</span><small>Hz</small></div>
       <div id="iort" class="iort"></div>
       <div id="ith" class="ith"></div>
       <div id="iw" class="iw"></div>
-      <div id="cats" class="cats"></div>
     </div>
+  </section>
+
+  <section class="card sec nat">
+    <div class="lab"><span>Naturklänge</span><small>live im Gerät erzeugt</small></div>
+    <div id="nat" class="row"></div>
+    <div class="nvol"><span>🔈</span><input id="nvol" type="range" min="0" max="1" step="0.01" aria-label="Lautstärke Naturklänge"><span>🔊</span></div>
   </section>
 
   <section class="card sec">
@@ -113,53 +123,64 @@ input[type=text].bad{border-color:#ff9500}
     <div id="cnote">Komma oder Punkt erlaubt.</div>
   </section>
 
-  <p class="foot">Frequenzen sind kein medizinisches Heilmittel, sondern ein Entspannungsinstrument. Die Zuordnungen sind traditionell, nicht wissenschaftlich belegt; die Zeitvorschläge sind Anregungen.</p>
+  <p class="foot">Frequenzen sind kein medizinisches Heilmittel, sondern ein Entspannungsinstrument. Die Zuordnungen sind traditionell, nicht wissenschaftlich belegt; die Zeitvorschläge sind Anregungen. Naturklänge sind Nachbildungen, keine Aufnahmen.</p>
 </main>
 <script>
 "use strict";
+const CATS=["Einschlafen","Ausgleich","Fokus"];
 const SOL=[
  {f:174,ort:"Erde",thema:"Erdung, Geborgenheit",kurz:"Erdung",wann:"Abends zum Herunterfahren, bei Unruhe.",cat:0,col:"#d9b14e",x:155,y:436,side:"r"},
  {f:285,ort:"Umfeld",thema:"Regeneration",kurz:"Erholung",wann:"Nach Anstrengung und in Pausen.",cat:0,col:"#a58bd6",x:48,y:250,side:"l"},
  {f:396,ort:"Wurzel",thema:"Sicherheit, Loslassen",kurz:"Loslassen",wann:"Bei Sorgen und Anspannung, vor dem Einschlafen.",cat:0,col:"#e0605c",x:155,y:332,side:"r"},
  {f:417,ort:"Sakral",thema:"Veränderung, Neubeginn",kurz:"Wandel",wann:"In Übergangsphasen, bei kreativen Aufgaben.",cat:1,col:"#f0883e",x:155,y:284,side:"r"},
- {f:432,ort:"",thema:"Grundstimmung",kurz:"Ruhe",wann:"Allgemein zum Entspannen und Einschlafen.",cat:0,col:"#7fd1c7",x:null,y:null},
  {f:528,ort:"Solarplexus",thema:"Wohlbefinden",kurz:"Wohlgefühl",wann:"Tagsüber bei Antriebslosigkeit, für gute Stimmung.",cat:1,col:"#f2d04b",x:155,y:237,side:"r"},
  {f:639,ort:"Herz",thema:"Verbundenheit",kurz:"Nähe",wann:"Abends, für ein Gefühl von Nähe und Ruhe.",cat:1,col:"#4cc38a",x:155,y:190,side:"r"},
  {f:741,ort:"Hals",thema:"Ausdruck, Klarheit",kurz:"Klarheit",wann:"Zum Konzentrieren, vor Gesprächen.",cat:2,col:"#4aa8e0",x:155,y:130,side:"r"},
  {f:852,ort:"Stirn",thema:"Intuition, Einsicht",kurz:"Intuition",wann:"Zur Meditation, in ruhigen Momenten.",cat:2,col:"#7a76e6",x:155,y:84,side:"r"},
  {f:963,ort:"Krone",thema:"Bewusstsein",kurz:"Weite",wann:"Zur Meditation, für stille Momente.",cat:2,col:"#c58ae6",x:155,y:36,side:"r"}
 ];
-const FAVS=[174,396,432,528];
+const NATUR=[{id:"voegel",label:"🐦 Vögel",level:0.9},{id:"wald",label:"🌲 Wald",level:0.9},{id:"wiese",label:"🌾 Wiese",level:0.8}];
 const TIMERS=[15,30,45,60,90,0]; // 0 = Endlos
-const CATS=["Einschlafen","Ausgleich","Fokus"];
 const FADE_OUT=30, MIN=20, MAX=20000;
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
-let freq=store.get("freq",432); if(!(freq>=MIN&&freq<=MAX)) freq=432;
+let freq=store.get("freq",174); if(!(freq>=MIN&&freq<=MAX)) freq=174;
 let volume=store.get("vol",0.5);
+let natVol=store.get("natvol",0.5);
+let natOn=store.get("nat",[]); if(!Array.isArray(natOn)) natOn=[];
 let timerMin=store.get("timer",30);
-let playing=false, fadingOut=false, endAt=0, tickId=null, swapId=null, pauseId=null, catSel=-1;
-let ctx=null, osc=null, gain=null, audioEl=null;
+let playing=false, fadingOut=false, endAt=0, tickId=null, swapId=null, pauseId=null, birdId=null, catSel=-1;
+let ctx=null, osc=null, swapG=null, toneG=null, master=null, natG=null, audioEl=null, noiseBuf=null;
+const layers={};
 
 const targetGain=()=>volume*volume*0.9;
+const natGain=()=>natVol*natVol*0.9;
 const fmt=f=>f.toFixed(3).replace(/0+$/,"").replace(/\.$/,"").replace(".",",");
 function parse(t){t=t.trim().replace(/hz/i,"").trim().replace(",",".");
   if(!/^\d+(\.\d+)?$|^\.\d+$/.test(t))return null;const v=Number(t);return v>=MIN&&v<=MAX?v:null}
 
-// ---------- Ton (Logik unverändert) ----------
-function ramp(to,sec){ if(!gain)return; const t=ctx.currentTime,g=gain.gain;
-  g.cancelScheduledValues(t); g.setValueAtTime(g.value,t); g.linearRampToValueAtTime(to,t+Math.max(sec,0.01)); }
+// ---------- Ton ----------
+// Signalweg: Oszillator -> swapG (Frequenzwechsel) -> toneG (Ton-Lautstärke) -> master
+//            Naturklänge -> natG (Natur-Lautstärke) -> master;  master: Start, Pause, Fade-out
+function ramp(p,to,sec){ if(!ctx)return; const t=ctx.currentTime;
+  p.cancelScheduledValues(t); p.setValueAtTime(p.value,t); p.linearRampToValueAtTime(to,t+Math.max(sec,0.01)); }
 function ensureAudio(){
   if(ctx)return;
   const AC=window.AudioContext||window.webkitAudioContext;
   ctx=new AC();
-  gain=ctx.createGain(); gain.gain.value=0;
-  osc=ctx.createOscillator(); osc.type="sine"; osc.frequency.value=freq; osc.connect(gain); osc.start();
+  master=ctx.createGain(); master.gain.value=0;
+  toneG=ctx.createGain(); toneG.gain.value=targetGain();
+  swapG=ctx.createGain(); swapG.gain.value=1;
+  natG=ctx.createGain(); natG.gain.value=natGain();
+  osc=ctx.createOscillator(); osc.type="sine"; osc.frequency.value=freq;
+  osc.connect(swapG); swapG.connect(toneG); toneG.connect(master); natG.connect(master);
+  osc.start();
   if(ctx.createMediaStreamDestination){
-    const dest=ctx.createMediaStreamDestination(); gain.connect(dest);
+    const dest=ctx.createMediaStreamDestination(); master.connect(dest);
     audioEl=new Audio(); audioEl.srcObject=dest.stream; audioEl.setAttribute("playsinline","");
-  } else gain.connect(ctx.destination);
+  } else master.connect(ctx.destination);
+  natOn.forEach(id=>layerSet(id,true));
 }
 async function play(){
   if(playing)return;
@@ -167,36 +188,38 @@ async function play(){
   ensureAudio();
   try{ if(ctx.state!=="running") await ctx.resume(); if(audioEl) await audioEl.play(); }catch(e){ setStatus("Ton konnte nicht gestartet werden."); return; }
   osc.frequency.setValueAtTime(freq,ctx.currentTime);
-  playing=true; ramp(targetGain(),1.0); armTimer(); render(); mediaSession();
+  ramp(swapG.gain,1,0.2);
+  playing=true; ramp(master.gain,1,1.0); armTimer(); birdLoop(); render(); mediaSession();
 }
 function pause(){
   if(!playing)return;
-  playing=false; fadingOut=false; clearInterval(tickId); clearTimeout(swapId);
-  ramp(0,0.4);
+  playing=false; fadingOut=false; clearInterval(tickId); clearTimeout(swapId); clearTimeout(birdId);
+  ramp(master.gain,0,0.4);
   pauseId=setTimeout(()=>{ if(!playing){ if(audioEl)audioEl.pause(); ctx&&ctx.suspend(); } },450);
   render(); mediaSession();
 }
 function setFreq(f){
   freq=f; store.set("freq",f);
-  if(playing){ clearTimeout(swapId); ramp(0,0.12);
-    swapId=setTimeout(()=>{ osc.frequency.setValueAtTime(freq,ctx.currentTime);
-      if(fadingOut) ramp(0,Math.max((endAt-Date.now())/1000,0.1)); else ramp(targetGain(),0.2); },160);
+  if(playing){ clearTimeout(swapId); ramp(swapG.gain,0,0.12);
+    swapId=setTimeout(()=>{ osc.frequency.setValueAtTime(freq,ctx.currentTime); ramp(swapG.gain,1,0.2); },160);
   }
   render(); mediaSession();
 }
-function setVolume(v){ volume=v; store.set("vol",v); if(playing&&!fadingOut) ramp(targetGain(),0.05); }
+function setVolume(v){ volume=v; store.set("vol",v); if(toneG) ramp(toneG.gain,targetGain(),0.05); }
+function setNatVol(v){ natVol=v; store.set("natvol",v); if(natG) ramp(natG.gain,natGain(),0.05); }
 function setTimer(m){ timerMin=m; store.set("timer",m); if(playing) armTimer(); render(); }
 function armTimer(){
   const was=fadingOut; fadingOut=false; clearInterval(tickId);
-  if(!timerMin){ endAt=0; if(was)ramp(targetGain(),0.5); render(); return; }
-  endAt=Date.now()+timerMin*60000; if(was)ramp(targetGain(),0.5);
+  if(was) ramp(master.gain,1,0.5);
+  if(!timerMin){ endAt=0; render(); return; }
+  endAt=Date.now()+timerMin*60000;
   tickId=setInterval(tick,500); tick();
 }
 function tick(){
   if(!playing||!endAt)return;
   const left=(endAt-Date.now())/1000;
   if(left<=0){ pause(); return; }
-  if(left<=FADE_OUT&&!fadingOut){ fadingOut=true; ramp(0,left); }
+  if(left<=FADE_OUT&&!fadingOut){ fadingOut=true; ramp(master.gain,0,left); }
   render();
 }
 function mediaSession(){
@@ -207,6 +230,64 @@ function mediaSession(){
     navigator.mediaSession.setActionHandler("play",play);
     navigator.mediaSession.setActionHandler("pause",pause);
   }catch(e){}
+}
+
+// ---------- Naturklänge (synthetisch, keine Aufnahmen) ----------
+function noise(){
+  if(!noiseBuf){ const n=ctx.sampleRate*4; noiseBuf=ctx.createBuffer(1,n,ctx.sampleRate);
+    const d=noiseBuf.getChannelData(0); for(let i=0;i<n;i++) d[i]=Math.random()*2-1; }
+  const s=ctx.createBufferSource(); s.buffer=noiseBuf; s.loop=true; s.start(); return s;
+}
+function lfo(freqHz,depth,target,type){
+  const o=ctx.createOscillator(); o.type=type||"sine"; o.frequency.value=freqHz;
+  const g=ctx.createGain(); g.gain.value=depth; o.connect(g); g.connect(target); o.start();
+}
+function filt(type,f,q){const b=ctx.createBiquadFilter(); b.type=type; b.frequency.value=f; if(q)b.Q.value=q; return b}
+function buildWald(out){            // Wind in den Bäumen
+  const n=noise(), bp=filt("bandpass",480,0.5), lp=filt("lowpass",1000), g=ctx.createGain();
+  g.gain.value=0.55; lfo(0.11,0.3,g.gain); lfo(0.07,150,bp.frequency);
+  n.connect(bp); bp.connect(lp); lp.connect(g); g.connect(out);
+  const n2=noise(), lp2=filt("lowpass",220), g2=ctx.createGain();   // tiefes Rauschen
+  g2.gain.value=0.35; n2.connect(lp2); lp2.connect(g2); g2.connect(out);
+}
+function buildWiese(out){           // sanfter Wind und Grillen
+  const n=noise(), bp=filt("bandpass",1600,0.7), g=ctx.createGain();
+  g.gain.value=0.12; lfo(0.09,0.08,g.gain); n.connect(bp); bp.connect(g); g.connect(out);
+  const o=ctx.createOscillator(); o.type="sine"; o.frequency.value=4300;
+  const am=ctx.createGain(); am.gain.value=0.02; lfo(31,0.02,am.gain,"square");
+  const env=ctx.createGain(); env.gain.value=0.55; lfo(0.17,0.45,env.gain);
+  o.connect(am); am.connect(env); env.connect(out); o.start();
+}
+function chirp(out){
+  let t=ctx.currentTime+0.05; const base=2000+Math.random()*2200, notes=2+Math.floor(Math.random()*4);
+  for(let i=0;i<notes;i++){
+    const o=ctx.createOscillator(), g=ctx.createGain(); o.type="sine";
+    const f1=base*(0.9+Math.random()*0.3), f2=f1*(0.6+Math.random()*0.9), d=0.05+Math.random()*0.1;
+    o.frequency.setValueAtTime(f1,t); o.frequency.exponentialRampToValueAtTime(f2,t+d);
+    g.gain.setValueAtTime(0.0001,t); g.gain.linearRampToValueAtTime(0.09,t+0.01); g.gain.exponentialRampToValueAtTime(0.0005,t+d+0.04);
+    o.connect(g); g.connect(out); o.start(t); o.stop(t+d+0.08);
+    t+=d+0.04+Math.random()*0.06;
+  }
+}
+function birdLoop(){
+  clearTimeout(birdId);
+  if(!playing||!ctx||!natOn.includes("voegel")||!layers.voegel)return;
+  chirp(layers.voegel.out);
+  birdId=setTimeout(birdLoop,1200+Math.random()*4500);
+}
+function layerSet(id,on){
+  if(!ctx)return;
+  let L=layers[id];
+  if(!L){ const out=ctx.createGain(); out.gain.value=0; out.connect(natG); L=layers[id]={out};
+    if(id==="wald")buildWald(out); if(id==="wiese")buildWiese(out); }
+  const lvl=NATUR.find(n=>n.id===id).level;
+  ramp(L.out.gain,on?lvl:0,on?1.5:1.0);
+  if(id==="voegel") birdLoop();
+}
+function toggleNat(id){
+  const on=!natOn.includes(id);
+  natOn=on?natOn.concat(id):natOn.filter(x=>x!==id);
+  store.set("nat",natOn); layerSet(id,on); render();
 }
 
 // ---------- Oberfläche ----------
@@ -220,53 +301,69 @@ function render(){
   $("play").setAttribute("aria-label",playing?"Pause":"Abspielen");
   document.querySelectorAll("[data-f]").forEach(b=>b.classList.toggle("sel",Number(b.dataset.f)===freq));
   document.querySelectorAll("#timers .t").forEach(b=>b.classList.toggle("sel",Number(b.dataset.m)===timerMin));
+  document.querySelectorAll("#nat .t").forEach(b=>b.classList.toggle("sel",natOn.includes(b.dataset.n)));
   if(!playing) setStatus("Pausiert");
   else if(fadingOut) setStatus("Ton blendet aus …");
   else if(endAt) setStatus("Noch "+mmss((endAt-Date.now())/1000));
   else setStatus("Läuft");
   const p=byF(freq);
   $("if").textContent=fmt(freq);
-  if(p){ $("iort").textContent=p.ort; $("iort").style.color=p.col; $("ith").textContent=p.thema; $("iw").textContent=p.wann; }
+  if(p){ $("iort").textContent=p.ort+" · "+CATS[p.cat]; $("iort").style.color=p.col; $("ith").textContent=p.thema; $("iw").textContent=p.wann; }
   else { $("iort").textContent="Eigene Frequenz"; $("iort").style.color="var(--teal)"; $("ith").textContent=""; $("iw").textContent="Keine feste Zuordnung."; }
 }
 
 function buildBody(){
-  let h='<defs><radialGradient id="bg" cx="50%" cy="30%" r="80%"><stop offset="0" stop-color="#2a3158"/><stop offset="1" stop-color="#10142b"/></radialGradient><filter id="gl" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="5"/></filter></defs>';
-  h+='<g transform="translate(5,0)" fill="url(#bg)" stroke="rgba(143,163,245,.45)" stroke-width="1.5">'+
-     '<circle cx="150" cy="84" r="30"/><rect x="138" y="108" width="24" height="22" rx="8"/>'+
-     '<path d="M104 142 Q150 126 196 142 Q190 232 180 346 L120 346 Q110 232 104 142 Z"/>'+
-     '<path d="M100 148 Q80 250 94 342 L112 348 Q106 250 118 170 Z"/><path d="M200 148 Q220 250 206 342 L188 348 Q194 250 182 170 Z"/>'+
-     '<path d="M36 404 Q50 340 150 346 Q250 340 264 404 Q210 440 150 424 Q90 440 36 404 Z"/>'+
-     '<path d="M70 410 Q150 380 230 410" fill="none"/></g>';
-  SOL.filter(p=>p.x!==null).forEach(p=>{
+  let h='<defs>'+
+    '<linearGradient id="ln" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe5ff"/><stop offset=".55" stop-color="#8fa3f5"/><stop offset="1" stop-color="#7fd1c7"/></linearGradient>'+
+    '<linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fa3f5" stop-opacity=".22"/><stop offset="1" stop-color="#7fd1c7" stop-opacity=".05"/></linearGradient>'+
+    '<radialGradient id="aura" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#8fa3f5" stop-opacity=".22"/><stop offset="1" stop-color="#8fa3f5" stop-opacity="0"/></radialGradient>'+
+    '<filter id="gl" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="5"/></filter></defs>';
+  h+='<ellipse cx="155" cy="215" rx="100" ry="215" fill="url(#aura)"/>';
+  h+='<path d="M155 44 L155 340" stroke="url(#ln)" stroke-opacity=".28" stroke-dasharray="1.5 6" stroke-linecap="round" fill="none"/>';
+  h+='<g fill="url(#fl)" stroke="url(#ln)" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round">'+
+     '<ellipse cx="155" cy="84" rx="21" ry="27"/>'+
+     '<path d="M147 110 L147 127 Q120 134 110 150 Q104 170 112 202 Q122 242 127 268 Q121 302 116 336 L194 336 Q189 302 183 268 Q188 242 198 202 Q206 170 200 150 Q190 134 163 127 L163 110"/>'+
+     '<path d="M110 153 Q88 226 90 306 Q91 337 104 361 L112 357 Q104 331 104 306 Q104 232 122 178 Z"/>'+
+     '<path d="M200 153 Q222 226 220 306 Q219 337 206 361 L198 357 Q206 331 206 306 Q206 232 188 178 Z"/>'+
+     '<ellipse cx="104" cy="366" rx="9" ry="6"/><ellipse cx="206" cy="366" rx="9" ry="6"/>'+
+     '<path d="M116 336 Q66 342 44 388 Q42 406 66 410 Q112 418 155 402 Q198 418 244 410 Q268 406 266 388 Q244 342 194 336 Z"/>'+
+     '<path d="M62 398 Q108 376 160 404 M248 398 Q202 376 150 404" fill="none" stroke-opacity=".6"/></g>';
+  SOL.forEach(p=>{
     const L=p.side==="l", lx2=L?72:250, tx=L?4:258;
     h+='<g class="pt" data-f="'+p.f+'" data-c="'+p.cat+'">'+
-       '<line x1="'+p.x+'" y1="'+p.y+'" x2="'+lx2+'" y2="'+p.y+'" stroke="'+p.col+'" stroke-opacity=".45"/>'+
-       '<circle cx="'+p.x+'" cy="'+p.y+'" r="15" fill="'+p.col+'" filter="url(#gl)" opacity=".85"/>'+
-       '<circle cx="'+p.x+'" cy="'+p.y+'" r="7" fill="'+p.col+'"/>'+
-       '<circle class="ring" cx="'+p.x+'" cy="'+p.y+'" r="14" stroke="'+p.col+'"/>'+
+       '<line x1="'+p.x+'" y1="'+p.y+'" x2="'+lx2+'" y2="'+p.y+'" stroke="'+p.col+'" stroke-opacity=".4"/>'+
+       '<circle cx="'+p.x+'" cy="'+p.y+'" r="14" fill="'+p.col+'" filter="url(#gl)" opacity=".85"/>'+
+       '<circle cx="'+p.x+'" cy="'+p.y+'" r="6" fill="'+p.col+'"/>'+
+       '<circle class="ring" cx="'+p.x+'" cy="'+p.y+'" r="13" stroke="'+p.col+'"/>'+
        '<circle cx="'+p.x+'" cy="'+p.y+'" r="22" fill="transparent"/>'+
        '<text x="'+tx+'" y="'+(p.y+8)+'">'+p.f+'</text></g>';
   });
   $("body").innerHTML=h;
   $("body").querySelectorAll(".pt").forEach(g=>g.onclick=()=>{setFreq(Number(g.dataset.f));play()});
 }
-function buildFavs(){
-  FAVS.forEach(f=>{const p=byF(f),b=document.createElement("button");b.className="fav";b.dataset.f=f;
-    b.innerHTML="<b>"+f+"</b><span>"+p.kurz+"</span>";b.onclick=()=>{setFreq(f);play()};$("favs").append(b)});
+function buildTabs(){
+  ["Alle"].concat(CATS).forEach((c,i)=>{const b=document.createElement("button");b.textContent=c;b.dataset.k=i-1;
+    b.onclick=()=>{catSel=Number(b.dataset.k);applyCat()};$("tabs").append(b)});
+}
+function buildGrid(){
+  $("grid").innerHTML="";
+  SOL.filter(p=>catSel<0||p.cat===catSel).forEach(p=>{
+    const b=document.createElement("button");b.className="fav";b.dataset.f=p.f;
+    b.innerHTML='<i style="background:'+p.col+'"></i><b>'+p.f+'</b><span>'+p.kurz+'</span>';
+    b.onclick=()=>{setFreq(p.f);play()};$("grid").append(b)});
+}
+function applyCat(){
+  $("tabs").querySelectorAll("button").forEach(b=>b.classList.toggle("sel",Number(b.dataset.k)===catSel));
+  document.querySelectorAll(".pt").forEach(c=>c.classList.toggle("dim",catSel>=0&&Number(c.dataset.c)!==catSel));
+  buildGrid(); render();
 }
 function buildTimers(){
   TIMERS.forEach(m=>{const b=document.createElement("button");b.className="t";b.dataset.m=m;b.textContent=m?m:"∞";
     b.setAttribute("aria-label",m?m+" Minuten":"Endlos");b.onclick=()=>setTimer(m);$("timers").append(b)});
 }
-function buildCats(){
-  ["Alle"].concat(CATS).forEach((c,i)=>{const b=document.createElement("button");b.className="c";b.textContent=c;b.dataset.k=i-1;
-    b.onclick=()=>{catSel=Number(b.dataset.k);applyCat()};$("cats").append(b)});
-  applyCat();
-}
-function applyCat(){
-  $("cats").querySelectorAll(".c").forEach(b=>b.classList.toggle("sel",Number(b.dataset.k)===catSel));
-  document.querySelectorAll(".pt").forEach(c=>c.classList.toggle("dim",catSel>=0&&Number(c.dataset.c)!==catSel));
+function buildNat(){
+  NATUR.forEach(n=>{const b=document.createElement("button");b.className="t";b.dataset.n=n.id;b.textContent=n.label;
+    b.onclick=()=>toggleNat(n.id);$("nat").append(b)});
 }
 function applyCustom(){
   const v=parse($("custom").value), bad=v===null;
@@ -306,9 +403,10 @@ function frame(t){
 }
 
 // ---------- Start ----------
-buildBody();buildFavs();buildTimers();buildCats();
+buildBody();buildTabs();buildTimers();buildNat();applyCat();
 $("play").onclick=()=>playing?pause():play();
 $("vol").value=volume; $("vol").oninput=e=>setVolume(Number(e.target.value));
+$("nvol").value=natVol; $("nvol").oninput=e=>setNatVol(Number(e.target.value));
 $("go").onclick=applyCustom;
 $("custom").addEventListener("keydown",e=>{if(e.key==="Enter")applyCustom()});
 $("custom").addEventListener("input",()=>{$("custom").classList.remove("bad");$("cnote").classList.remove("bad")});
