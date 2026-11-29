@@ -12,7 +12,7 @@ Frequenzen sind kein medizinisches Heilmittel, sondern ein Entspannungsinstrumen
 
 ## Web-App (ohne Xcode, direkt im iPhone-Safari)
 
-`docs/index.html` ist eine einzelne Seite mit gleichem Umfang (Presets, eigene Frequenz, Lautstärke, Timer mit Fade-out, Sinus per Web Audio). Sie wird über GitHub Pages ausgeliefert (Einstellung: *Settings → Pages → Branch wählen, Ordner `/docs`*). Auf dem iPhone den Link in Safari öffnen, *Teilen → Zum Home-Bildschirm*. Bei gesperrtem Bildschirm kann Safari den Ton beenden; das ist nicht garantiert.
+`docs/index.html` ist eine einzelne Seite mit gleichem Umfang (Presets, eigene Frequenz, Lautstärke, Timer mit Fade-out, Sinus per Web Audio). Sie wird über GitHub Pages ausgeliefert (Einstellung: *Settings → Pages → Branch wählen, Ordner `/docs`*). Die Web-App prüft beim Öffnen und nach längerer Pause auf derselben Seite, ob es eine neue Version gibt, und lädt sich dann selbst neu (nie mitten in einer Sitzung; es werden keine Daten gesendet). Auf dem iPhone den Link in Safari öffnen, *Teilen → Zum Home-Bildschirm*. Bei gesperrtem Bildschirm kann Safari den Ton beenden; das ist nicht garantiert.
 
 QR-Code zum Verteilen der Web-App: `docs/qr/` (Logo in der Mitte, Inhalt ist der Seitenlink).
 
