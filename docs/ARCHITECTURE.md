@@ -16,6 +16,7 @@ Eine einzelne Seite (`docs/index.html`) mit eingebettetem Stil und Programm, ohn
 - **Zustand und Speicherung:** Variablen der aktuellen Sitzung; gespeichert werden Einstellungen im Browser (`localStorage`: `view`, `freq`, `kind`, `brainHz`, `brainMode`, `tab`, `vol`, `natvol`, `timer`, `tauto`, `nat`, `breath`, `bowl`, `ybreath`, `pfv`, `sigh`, `dock`)
 - **Ton:** Signalweg Oszillatoren → Pan/Isochron-Modulation → Frequenzwechsel (`swapG`) → Ton-Lautstärke (`toneG`) → Hauptstufe (`master`: Start, Pause, Fade-out); Naturklänge über `natG` in die Hauptstufe. Modi: rein (ein Sinus), binaural (links 200 Hz, rechts 200 Hz plus Band, Kopfhörer), isochron (200-Hz-Träger, Amplitude mit der Bandfrequenz moduliert)
 - **Abfolgen:** zwei Sinus-Stimmen mit Kreuzblende (12 s, gleichbleibende Gesamtlautstärke), geplant auf der Audio-Uhr; gilt für Yoga und die Reisen; Seufzer als gefiltertes Rauschen
+- **Klangteppich:** Sekunden-Session «Reset Brain» (`PAD`, `startPad`/`stopPad`): neun Sinus-Oszillatoren mit Verlaufskurven (stückweise linear, geplant auf der Audio-Uhr) direkt an `toneG`; `swapG` ist dabei stumm. Frequenzen und Verläufe stammen aus der Analyse der Referenzaufnahme des Auftraggebers (22 s).
 - **Klangschale:** feste, tiefe Tibet-Schale aus Sinus-Teiltönen (Einleitung 6 s vor den Tönen, Gong am Ende über einen eigenen Ausgang, der das Ausblenden umgeht)
 - **Naturklänge:** Vögel, Wald, Wiese aus Rauschen und Tönen
 - **Oberfläche:** Reiter, Karten (Bedeutung vor Frequenz), Info-Feld, Erklärung («i»), Menü zum Einklappen, Timer mit «Auto»
