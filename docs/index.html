@@ -118,6 +118,14 @@ input[type=text].bad{border-color:#ff9500}
 .toast{position:fixed;left:50%;bottom:calc(70px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;padding:8px 14px;border-radius:999px;background:#1d2350;border:1px solid var(--line);font-size:13px}
 .pc.py b{font-size:15px;font-weight:400;margin-top:11px}
 .pc.py span{font-size:11px;margin-top:5px}
+/* Bedeutung vor Frequenz */
+.info .iort{order:1}.info .ith{order:2;font-size:clamp(17px,4.6vw,24px);line-height:1.2}.info .iw{order:3}
+.info .if{order:4;font-size:clamp(24px,6.4vw,32px);margin-top:2px;color:var(--text2)}
+.pc.pm{padding:0 1px}
+.pc.pm b{font-size:11px;font-weight:500;margin-top:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.1px}
+.pc.pm span{font-size:10px;letter-spacing:-.2px;margin-top:5px}
+@media (max-width:390px){.pc.pm b{font-size:10px;letter-spacing:-.2px}}
+@media (min-width:700px){.pc.pm b{font-size:16px;margin-top:15px}.pc.pm span{font-size:12px}}
 </style>
 </head>
 <body>
@@ -184,13 +192,25 @@ const SOL=[
  {f:963,ort:"Krone",thema:"Bewusstsein",kurz:"Weite",wann:"Zur Meditation, für stille Momente.",cat:2,col:"#c58ae6",x:155,y:30,side:"r"}
 ];
 const BRAIN=[
- {hz:2,name:"Delta",range:"1–4 Hz",txt:"Tiefe Entspannung, Schlaf"},
- {hz:6,name:"Theta",range:"4–8 Hz",txt:"Meditation, Trance"},
- {hz:10,name:"Alpha",range:"8–13 Hz",txt:"Ruhe, Achtsamkeit"},
- {hz:14,name:"Beta",range:"13–30 Hz",txt:"Fokus, Wachheit"},
- {hz:40,name:"Gamma",range:"30–100 Hz",txt:"Konzentration, Klarheit"}
+ {hz:2,name:"Delta",range:"1–4 Hz",k:"Schlaf",txt:"Tiefe Entspannung, Schlaf"},
+ {hz:6,name:"Theta",range:"4–8 Hz",k:"Meditation",txt:"Meditation, Trance"},
+ {hz:10,name:"Alpha",range:"8–13 Hz",k:"Ruhe",txt:"Ruhe, Achtsamkeit"},
+ {hz:14,name:"Beta",range:"13–30 Hz",k:"Fokus",txt:"Fokus, Wachheit"},
+ {hz:40,name:"Gamma",range:"30–100 Hz",k:"Klarheit",txt:"Konzentration, Klarheit"}
 ];
-const ENGEL=[111,222,333,444,555,666,777,888,999];
+const ENGEL_INFO=[ // k = Kurzbedeutung, m = symbolische Bedeutung
+ {f:111,k:"Neuanfang",m:"Manifestation, Klarheit, Neuanfang"},
+ {f:222,k:"Vertrauen",m:"Vertrauen, Ordnung, Stabilität"},
+ {f:333,k:"Wachstum",m:"Spirituelle Unterstützung, Wachstum"},
+ {f:444,k:"Schutz",m:"Schutz, Geborgenheit, Sicherheit"},
+ {f:555,k:"Wandel",m:"Veränderung, Transformation"},
+ {f:666,k:"Reflexion",m:"Reflexion, Selbsterkenntnis"},
+ {f:777,k:"Erfolg",m:"Glück, Erfolg, spirituelles Erwachen"},
+ {f:888,k:"Balance",m:"Balance, Unendlichkeit, Ordnung"},
+ {f:999,k:"Abschluss",m:"Loslassen, Abschluss, Neubeginn"},
+ {f:1111,k:"Erwachen",m:"Synchronizität, spirituelles Erwachen, Manifestation"}
+];
+const ENGEL=ENGEL_INFO.map(e=>e.f);
 const ATEM=[{f:174,k:"Erden"},{f:285,k:"Beruhigen"},{f:396,k:"Loslassen"},{f:432,k:"Ruhe"}];
 const YOGA=[285,396,417,528,639,963]; // Punkte an der Figur im Yoga-Tab
 const XF=12; // Überblendung zwischen Tönen in Sekunden
@@ -243,7 +263,7 @@ const MICRO_TABLE=[
 ];
 const MICRO_HEAD=["Sekunden","Frequenz","Zugeordneter Effekt (Mikro-Reaktion)"];
 const SHARE_URL="https://sebastiankch.github.io/KingsSolfeggio/";
-const APP_VERSION="1.1.0", APP_DATE="20261129"; // einzige Quelle der Versionsangabe
+const APP_VERSION="1.2.0", APP_DATE="20261129"; // einzige Quelle der Versionsangabe
 const NOTE_END='';
 const READ={
  profile:()=>'<h3>Was passt zu mir?</h3><ul><li>Gedanken kreisen → <b>Overthinker</b></li><li>Körperlich angespannt → <b>Nervenreset</b></li><li>Akut gestresst, wenig Zeit → <b>Calm down</b></li><li>Schlecht einschlafen → <b>Einschlafen</b></li><li>Konzentriert arbeiten → <b>Fokus</b></li><li>Still werden → <b>Meditation</b></li><li>Kurzer Impuls, 15 Sekunden → <b>God Frequency</b></li></ul>'+
@@ -253,10 +273,13 @@ const READ={
  sol:()=>'<h3>Die neun Solfeggio-Frequenzen</h3><p>Eine überlieferte Tonreihe, der bestimmte Stimmungen zugeordnet werden. Jeder Ton wird live als reiner Sinus erzeugt.</p>'+
    CATS.map((c,i)=>'<h3>'+c+'</h3><ul>'+SOL.filter(p=>p.cat===i).map(p=>'<li><b>'+p.f+' Hz · '+p.kurz+'</b> – '+p.wann+'</li>').join('')+'</ul>').join('')+
    '<p>Tippe eine Frequenz zum Starten, nochmals tippen zum Stoppen. Tiefe Töne geben kleine Lautsprecher leise wieder, mit Kopfhörern klingen sie besser.</p>'+NOTE_END,
- brain:()=>'<h3>Gehirnwellen-Labor</h3><p>Gehirnwellen sind Frequenzbänder im EEG, der Messung der Hirnströme. Unter 20 Hz hört man nichts, deshalb wird ein 200-Hz-Trägerton verwendet.</p><ul>'+
-   BRAIN.map(b=>'<li><b>'+b.name+' · '+b.range+'</b> – zugeordnet: '+b.txt+' (Preset '+b.hz+' Hz)</li>').join('')+'</ul>'+
+ brain:()=>'<h3>Gehirnwellen-Labor: was bedeuten die Bänder?</h3><table class="tbl"><tr><th>Band</th><th>Bereich</th><th>Bedeutung</th></tr>'+
+   BRAIN.map(b=>'<tr><td><b>'+b.name+'</b></td><td>'+b.range+'</td><td>'+b.txt+'</td></tr>').join('')+'</table>'+
+   '<p>Gehirnwellen sind Frequenzbänder im EEG, der Messung der Hirnströme. Unter 20 Hz hört man nichts, deshalb wird ein 200-Hz-Trägerton verwendet. Die Presets sind '+BRAIN.map(b=>b.hz+' Hz').join(', ')+'.</p>'+
    '<h3>Binaural</h3><p>Links hörst du 200 Hz, rechts 200 Hz plus die Bandfrequenz. Der Unterschied entspricht dem Band. Dafür Kopfhörer tragen.</p><h3>Isochron</h3><p>Der 200-Hz-Ton pulsiert in genau der Bandfrequenz. Das geht auch über Lautsprecher.</p><p>Wie stark solche Klänge wirken, ist uneinheitlich.</p>'+NOTE_END,
- engel:()=>'<h3>Engelszahlen</h3><p>Zahlenfolgen wie 111 oder 444 werden in der Numerologie symbolisch gedeutet. Hier dienen sie als ruhiger Fokus für Meditation und Intention.</p><p>Jede Zahl wird als reiner Sinus in genau dieser Frequenz erzeugt (111 bis 999 Hz). Tiefe Töne geben kleine Lautsprecher leise wieder, Kopfhörer sind besser.</p>'+NOTE_END,
+ engel:()=>'<h3>Die wichtigsten Engelsfrequenzen, einfach erklärt</h3><table class="tbl"><tr><th>Frequenz</th><th>Symbolische Bedeutung</th></tr>'+
+   ENGEL_INFO.map(e=>'<tr><td><b>'+e.f+' Hz</b></td><td>'+e.m+'</td></tr>').join('')+'</table>'+
+   '<p>Zahlenfolgen werden in der Numerologie symbolisch gedeutet. Hier dienen sie als ruhiger Fokus für Meditation und Intention. Jede Zahl wird als reiner Sinus in genau dieser Frequenz erzeugt. Tiefe Töne geben kleine Lautsprecher leise wieder, Kopfhörer sind besser.</p>'+NOTE_END,
  atem:()=>'<h3>Atemarbeit</h3><p>Ruhige Frequenzen (174, 285, 396, 432 Hz) zum Runterkommen und vor dem Schlafen. Der Rhythmus <b>4 s ein, 6 s aus</b> hat eine längere Ausatmung. Die Aura der Figur folgt dem Rhythmus.</p><ul><li>Bequem sitzen oder liegen</li><li>Ruhig durch die Nase ein, langsam aus</li><li>5 bis 10 Minuten reichen</li><li>Bei Schwindel oder Unwohlsein aufhören</li></ul>'+NOTE_END,
  yoga:()=>'<h3>Yoga-Abfolgen</h3><p>Statt einer einzigen Frequenz läuft eine sanfte Abfolge aus zwei bis drei Tönen. Zwischen den Tönen wird '+XF+' Sekunden lang überblendet, ohne abrupten Wechsel. Jeder Ton ist ein reiner Sinus in genau der angegebenen Frequenz.</p><ul>'+
    YOGAS.map(y=>'<li><b>Yoga – '+y.name+' ('+yTotal(y)+' min)</b>: '+y.steps.map(s=>s.f+' Hz ('+s.min+' min)').join(' → ')+', Atem '+y.breath[0]+'/'+y.breath[1]+'</li>').join('')+'</ul>'+
@@ -538,6 +561,14 @@ function toggleNat(id){
 /* ---------- Oberfläche ---------- */
 function setStatus(t){$("status").textContent=t}
 function mmss(s){s=Math.max(Math.ceil(s),0);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+function shortMeaning(){
+  if(seq) return "Yoga "+seq.name;
+  if(microId){ const m=MICRO.find(x=>x.id===microId); return m?m.k:""; }
+  if(profId){ const p=PROFILES.find(x=>x.id===profId); return p?p.kurz:""; }
+  if(kind==="brain"){ const b=BRAIN.find(x=>x.hz===brainHz); return b?b.k:""; }
+  const e=ENGEL_INFO.find(x=>x.f===freq); if(e) return e.k;
+  const p=byF(freq); return p?p.kurz:"";
+}
 const breathActive=()=>playing&&((breathOn&&(tab==="atem"||(tab==="profile"&&!!profId)))||(tab==="yoga"&&!!seq&&seqBreath));
 const curBreath=()=>tab==="yoga"&&seq?seq.breath:[BREATH_IN,BREATH_OUT];
 
@@ -556,10 +587,11 @@ function render(){
   if(![...ts.options].some(o=>Number(o.value)===eff)){ const o=document.createElement("option"); o.value=String(eff); o.dataset.x="1"; o.textContent="⏱ "+tlabel(eff); ts.insertBefore(o,ts.firstChild); }
   ts.value=String(eff);
   document.querySelectorAll("#tabs .tab").forEach(b=>b.classList.toggle("sel",b.dataset.t===tab));
-  if(!playing) setStatus("Pausiert");
-  else if(fadingOut) setStatus("Ton blendet aus …");
-  else if(endAt) setStatus("Noch "+mmss((endAt-Date.now())/1000));
-  else setStatus("Läuft");
+  const sm=shortMeaning(), sfx=sm?" · "+sm:"";
+  if(!playing) setStatus("Pausiert"+sfx);
+  else if(fadingOut) setStatus("Ton blendet aus …"+sfx);
+  else if(endAt) setStatus("Noch "+mmss((endAt-Date.now())/1000)+sfx);
+  else setStatus("Läuft"+sfx);
   renderInfo(); applyDim();
 }
 function renderInfo(){
@@ -579,10 +611,12 @@ function renderInfo(){
   } else if(tab==="brain"){
     const b=kind==="brain"?BRAIN.find(x=>x.hz===brainHz):null;
     ort=b?b.name+" · "+b.range:"Gehirnwellen-Labor";
-    th=b?"Zugeordnet: "+b.txt:"Wähle ein Band";
+    th=b?b.txt:"Wähle ein Band";
     w=(b?(brainMode==="bin"?"Binaural: links "+CARRIER+" Hz, rechts "+(CARRIER+brainHz)+" Hz, mit Kopfhörern. ":"Isochron: "+CARRIER+" Hz Träger, pulsierend mit "+fmt(brainHz)+" Hz. "):"").trim();
   } else if(tab==="engel"){
-    ort="Engelszahl"; th="Symbolische Frequenz"; w="Für Meditation und Intention.";
+    const e=kind==="pure"?ENGEL_INFO.find(x=>x.f===freq):null;
+    if(e){ ort="Engelszahl · "+e.f+" Hz"; th=e.m; w="Symbolische Bedeutung, für Meditation und Intention."; }
+    else { ort="Engelszahlen"; th="Wähle eine Zahl"; w="Symbolische Frequenzen für Meditation und Intention."; }
   } else if(tab==="atem"){
     ort="Atemarbeit"; th=breathOn?BREATH_IN+" s ein · "+BREATH_OUT+" s aus":"Ruhige Frequenzen"; w="Zum Runterkommen und vor dem Schlafen.";
   } else if(tab==="yoga"){
@@ -645,8 +679,8 @@ function segs(labels,selIdx,onPick){
 }
 function chip(label,on,onClick){const b=document.createElement("button");b.className="chip"+(on?" sel":"");b.textContent=label;b.onclick=onClick;$("sub").append(b);return b}
 function note(t){const d=document.createElement("div");d.className="note";d.textContent=t;$("sub").append(d)}
-function card(key,num,label,color,onPick){
-  const b=document.createElement("button");b.className="pc";b.dataset.k=key;
+function card(key,num,label,color,onPick,cls){
+  const b=document.createElement("button");b.className="pc"+(cls?" "+cls:"");b.dataset.k=key;
   b.innerHTML='<i'+(color?' style="background:'+color+'"':'')+'></i><b>'+num+'</b><span>'+label+'</span>';
   b.onclick=onPick;$("grid").append(b);
 }
@@ -662,13 +696,13 @@ function buildPanel(){
   } else if(tab==="sol"){
     segs(["Alle"].concat(CATS),catSel+1,i=>{catSel=i-1;buildPanel();applyDim();render()});
     const items=SOL.filter(p=>catSel<0||p.cat===catSel); cols=Math.min(items.length,5);
-    items.forEach(p=>card("pure:"+p.f,p.f,p.kurz,p.col,()=>pickPure(p.f)));
+    items.forEach(p=>card("pure:"+p.f,p.kurz,p.f+" Hz",p.col,()=>pickPure(p.f),"pm"));
   } else if(tab==="brain"){
     segs(["Binaural · Kopfhörer","Isochron · Lautsprecher"],brainMode==="bin"?0:1,i=>setBrainMode(i?"iso":"bin"));
-    BRAIN.forEach(b=>card("brain:"+b.hz,b.hz,b.name,null,()=>pickBrain(b.hz)));
+    BRAIN.forEach(b=>card("brain:"+b.hz,b.k,b.name+" "+b.hz+" Hz",null,()=>pickBrain(b.hz),"pm"));
   } else if(tab==="engel"){
     note("Symbolische Frequenzen für Meditation und Intention.");
-    ENGEL.forEach(f=>card("pure:"+f,f,"Hz",null,()=>pickPure(f)));
+    ENGEL_INFO.forEach(e=>card("pure:"+e.f,e.k,e.f+" Hz",null,()=>pickPure(e.f),"pm"));
   } else if(tab==="atem"){
     chip("Atemrhythmus "+BREATH_IN+" · "+BREATH_OUT,breathOn,()=>{breathOn=!breathOn;store.set("breath",breathOn);buildPanel();render()});
     note("ein "+BREATH_IN+" s · aus "+BREATH_OUT+" s");
