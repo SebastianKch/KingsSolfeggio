@@ -4,6 +4,8 @@
 
 ### Hinzugefügt
 
+- 2026-11-29 (Version 1.5.3.20261129): Web-App: Die Zeile unter dem Copyright heisst nur noch «energetische Grüsse» (vorher «energetische Grüsse sende ich Dir»). Betrifft nur `docs/index.html`. Tests: Headless-Browser auf vier Bildschirmgrössen, kein Überlauf, keine Skriptfehler.
+
 - 2026-11-29 (Version 1.5.2.20261129): Web-App: Unter dem Copyright steht dezent die Zeile «energetische Grüsse sende ich Dir» (kleine Schrift, leicht abgeschwächt). Betrifft nur `docs/index.html`. Tests: Headless-Browser auf vier Bildschirmgrössen (kein Überlauf, keine Skriptfehler), Sichtprüfung.
 
 - 2026-11-29 (Version 1.5.1.20261129): Web-App: Name «KingsSolfeggio» statt «Solfeggio» in Seitentitel (Lesezeichen, Browser-Tab), Namen für den Home-Bildschirm (`apple-mobile-web-app-title`, Manifest `name` und `short_name`), Sperrbildschirm-Anzeige und Teilen-Texten. Die Bezeichnung des Bereichs «Solfeggio» in der Oberfläche bleibt. Betrifft `docs/index.html` und `docs/manifest.webmanifest`. Tests: Headless-Browser (Titel, Home-Bildschirm-Name, Manifest gültig, keine Skriptfehler).
