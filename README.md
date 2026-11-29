@@ -1,37 +1,61 @@
-# Solfeggio
+# KingsSolfeggio
 
-Native iPhone-App (SwiftUI, iOS 17+), die exakte Frequenzen als reinen Sinuston abspielt, zum Entspannen und Einschlafen.
+Eine ruhige Web-App für das iPhone (und jeden Browser), die exakte Frequenzen als reinen Sinuston abspielt: zum Runterkommen, Einschlafen, Loslassen und für kurze Pausen zwischendurch. Eine einzelne Seite, kein Abo, keine Werbung, kein Konto.
 
-- Presets: 174, 285, 396, 417, 432, 528, 639, 741, 852, 963 Hz
-- Eigene Frequenz von 20 bis 20 000 Hz (Komma oder Punkt)
-- Lautstärke, Timer (15/30/45/60/90 Minuten oder Endlos) mit 30 Sekunden Fade-out
-- Läuft bei gesperrtem Bildschirm weiter, Steuerung über den Sperrbildschirm
-- Kein Abo, keine Werbung, keine externen Dienste, keine Netzwerkanfragen, keine Datenerfassung, nur Apple-Frameworks
+## Die Idee
 
-Frequenzen sind kein medizinisches Heilmittel, sondern ein Entspannungsinstrument.
+In einer hektischen Zeit fällt es vielen schwer, abzuschalten, ohne erst lange einzustellen, nachzuschlagen oder zu entscheiden. KingsSolfeggio nimmt das ab:
 
-## Web-App (ohne Xcode, direkt im iPhone-Safari)
+- **Ein Tipp statt Einstellen.** Ein Profil wählt Ton, Dauer und Atemrhythmus passend aus und startet sofort.
+- **Nicht raten müssen.** Jede Frequenz erklärt sich selbst: Du siehst zuerst, wofür sie überliefert steht («Loslassen», «Wohlgefühl», «Neuanfang»), die Zahl steht klein dabei. Der Timer schlägt die passende Dauer vor.
+- **Atmen als Anker.** Eine Kurve zeigt Ein- und Ausatmen, Sterne zeigen den Wechsel. Du musst nicht zählen.
+- **Alles echt und einfach.** Jeder Ton entsteht live auf deinem Gerät als reiner Sinus in genau der gewählten Frequenz, ohne Aufnahmen. Ohne Konto, ohne Datenerfassung, nach dem Laden auch ohne Internet.
 
-`docs/index.html` ist eine einzelne Seite mit gleichem Umfang (Presets, eigene Frequenz, Lautstärke, Timer mit Fade-out, Sinus per Web Audio). Sie wird über GitHub Pages ausgeliefert (Einstellung: *Settings → Pages → Branch wählen, Ordner `/docs`*). Auf dem iPhone den Link in Safari öffnen, *Teilen → Zum Home-Bildschirm*. Bei gesperrtem Bildschirm kann Safari den Ton beenden; das ist nicht garantiert.
+Die Frequenzen sind kein medizinisches Heilmittel, sondern ein Entspannungsinstrument. Die Bedeutungen sind überlieferte Zuordnungen und nicht wissenschaftlich belegt; was hilft, sind vor allem Ruhe, Atem und Aufmerksamkeit.
 
-QR-Code zum Verteilen der Web-App: `docs/qr/` (Logo in der Mitte, Inhalt ist der Seitenlink).
+> Ich freue mich, wenn es Menschen in dieser hektischen Zeit damit ein wenig besser geht.
+>
+> S.K. · energetische Grüsse
 
-## Aufbau
+## Was die App kann
+
+| Reiter | Inhalt |
+|---|---|
+| **Profile** | Sitzungen mit einem Tipp: **Overthinker**, **Nervenreset**, **Calm down**, **Einschlafen**, **Fokus**, **Meditation**. Dazu zwei Reisen mit Phasen, **Rucksack ablegen** (12 min) und **Emotional Release** (8 min), und unter «Sekunden» sechs kurze Impulse (Zentrierung, God Frequency, Reset, Release, Harmonie, Clear Mind) |
+| **Solfeggio** | die neun Frequenzen 174, 285, 396, 417, 528, 639, 741, 852 und 963 Hz, gruppiert nach Einschlafen, Ausgleich und Fokus |
+| **Gehirn** | Delta, Theta, Alpha, Beta und Gamma als hörbarer Takt, binaural (Kopfhörer) oder isochron (auch über Lautsprecher) |
+| **Engel** | Engelszahlen von 111 bis 1111 mit ihrer symbolischen Bedeutung |
+| **Atem** | ruhige Frequenzen mit Atemkurve (4 Sekunden ein, 6 Sekunden aus) |
+| **Yoga** | fünf Abfolgen (Morgen, Abend, Flow, Tief, Kurz) mit sanften Übergängen, Klangschale zur Einleitung, Seufzern und einem Gong am Ende |
+| **Mehr** | eigene Frequenz (20 bis 20 000 Hz), Naturklänge (Vögel, Wald, Wiese, nachgebildet) und Hinweise |
+
+Das Symbol oben links an der Figur wechselt die **Ansicht**: feine Figur, Kymatik-Kugel (ein berechnetes Wellenmuster je Frequenz, es atmet mit und pulsiert im Takt) oder beides. Mit dem **«i»** öffnet sich zu jedem Bereich eine Erklärung («Was bringt dir das?»), mit **Plus und Minus** klappt das Menü ein, damit die Figur und die Atemkurve mehr Platz bekommen. Der Timer steht auf «Auto» (empfohlene Dauer je Frequenztyp), blendet am Ende sanft aus und lässt sich fest einstellen.
+
+## So nutzt du sie
+
+1. Link in Safari öffnen oder den QR-Code scannen (`docs/qr/`).
+2. Über das Teilen-Symbol im Footer: *Zum Home-Bildschirm* hinzufügen, dann öffnet die App ohne Adressleiste.
+3. Einen Reiter wählen, eine Karte tippen, zurücklehnen. Nochmals tippen stoppt.
+
+Bei gesperrtem Bildschirm kann Safari den Ton beenden; das ist nicht garantiert. Kleine Lautsprecher geben tiefe Töne leise wieder, mit Kopfhörern klingt es besser (für binaurale Töne nötig).
+
+## Datenschutz
+
+Alles läuft auf deinem Gerät, gespeichert werden nur deine Einstellungen im Browser. Einzige Netzwerkanfrage: Die App fragt beim Öffnen und nach längerer Pause bei derselben Seite nach, ob es eine neue Version gibt (meist antwortet der Server nur «unverändert»), und lädt sich dann neu, nie mitten in einer Sitzung.
+
+## Für Entwicklerinnen und Entwickler
 
 | Pfad | Inhalt |
 |---|---|
-| `Solfeggio.xcodeproj` | Xcode-Projekt |
-| `Solfeggio/` | Quellcode, `Info.plist`, Assets |
-| `docs/INSTALLATION.md` | Anleitung: kostenlos mit eigener Apple-ID aufs iPhone installieren, Testen |
+| `docs/index.html` | die gesamte App (Seite, Gestaltung, Programm), ohne Bibliotheken |
+| `docs/manifest.webmanifest`, `docs/icons/` | Name, Vollbildmodus und Symbole für den Home-Bildschirm |
+| `docs/qr/` | QR-Code mit Figur |
+| `docs/INSTALLATION.md` | Veröffentlichen (GitHub Pages) und aufs iPhone bringen |
 | `docs/ARCHITECTURE.md` | Architektur |
-| `docs/` | übrige Projektdokumente (Changelog, Restore, Tests, Entscheidungen) |
+| `docs/` | übrige Projektdokumente (Changelog, Entscheidungen, Tests, Restore, aktive Version) |
 
-## Schnellstart
+Veröffentlicht wird über GitHub Pages (*Settings → Pages → Branch wählen, Ordner `/docs`*). Die Version steht im Footer als `v<Major.Minor.Patch>.<Datum>` und hat ihre einzige Quelle in `APP_VERSION` und `APP_DATE` in `docs/index.html`.
 
-1. `Solfeggio.xcodeproj` in Xcode öffnen.
-2. Unter *Signing & Capabilities* das eigene Team wählen und die Bundle-ID eindeutig machen.
-3. iPhone anschliessen, als Ziel wählen, Run (⌘R).
-
-Details: `docs/INSTALLATION.md`.
+Eine frühere native iPhone-App (SwiftUI, Xcode) wurde entfernt; sie bleibt in der Git-Historie (siehe `docs/DECISIONS.md`).
 
 Arbeitsregeln für Claude Code: `CLAUDE.md`. Wiederherstellung: `docs/RESTORE.md`.

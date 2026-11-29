@@ -1,11 +1,11 @@
 # Aktive Version
 
-- Projekt: `Solfeggio`
-- Version: Web-App `1.4.1` vom 29.11.2026 (angezeigt als v1.4.1.20261129) (Quelle: `APP_VERSION` und `APP_DATE` in `docs/index.html`); Xcode-App `1.0` (Entwurf). Noch kein geprüfter Stand.
-- Produktive Datei/Startpunkt: `Solfeggio.xcodeproj`
-- Commit: `noch keiner (Branch feature/solfeggio-app, ungeprüft)`
-- Restore-Tag: `keiner`; Restore-Basis ist `main` (Commit «Initial commit», enthält nur die Vorlage)
+- Projekt: `KingsSolfeggio` (Web-App)
+- Version: `1.12.6` vom 29.11.2026, angezeigt als `v1.12.6.20261129` (Quelle: `APP_VERSION` und `APP_DATE` in `docs/index.html`)
+- Produktive Datei/Startpunkt: `docs/index.html` (ausgeliefert über GitHub Pages)
+- Commit: siehe `git log` auf dem Branch `feature/web-app-1-10` (Pull Request offen, nicht gemergt); Pull Request #1 (bis Version 1.4.1) ist gemergt
+- Restore-Tag: `keiner`; Restore-Basis ist `main` (Vorlage ohne App)
 - SHA-256: `nicht anwendbar`
-- Teststatus: `ungeprüft: nicht in Xcode gebaut, nicht auf dem iPhone getestet`
+- Teststatus: `Headless-Browser geprüft (Layout, Töne, Abläufe); Hör- und Praxistest auf dem iPhone steht aus`
 - Vorheriger geprüfter Stand: `main` (Vorlage ohne App)
-- Restore-Anweisung: `git switch -c restore/vorlage main`
+- Restore-Anweisung: `git switch -c restore/vorlage main`; die entfernte Xcode-App liegt im Commit vor der Bereinigung (siehe `docs/DECISIONS.md`)

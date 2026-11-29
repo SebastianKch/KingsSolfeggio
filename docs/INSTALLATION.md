@@ -1,52 +1,31 @@
-# Installation auf dem iPhone (ohne App Store, kostenlos)
+# Veröffentlichen und aufs iPhone bringen
 
-Voraussetzungen: Mac mit Xcode 15 oder neuer (kostenlos im Mac App Store), iPhone mit iOS 17 oder neuer, Lightning-/USB-C-Kabel, eigene Apple-ID (kostenlos, kein Entwicklerprogramm nötig).
+Die App ist eine einzelne Seite (`docs/index.html`). Es braucht keinen Mac, kein Xcode und keine Apple-ID.
 
-## 1. Projekt öffnen
+## 1. Veröffentlichen (GitHub Pages, kostenlos für öffentliche Repositories)
 
-```bash
-gh repo clone SebastianKch/KingsSolfeggio
-cd KingsSolfeggio
-git switch feature/solfeggio-app
-open Solfeggio.xcodeproj
-```
+1. Im Repository *Settings → Pages* öffnen.
+2. *Source:* «Deploy from a branch», Branch wählen (`main` nach dem Mergen), Ordner `/docs`, *Save*.
+3. Nach etwa einer Minute steht oben die Adresse, hier `https://sebastiankch.github.io/KingsSolfeggio/`.
 
-## 2. Apple-ID in Xcode eintragen
+Alternative ohne öffentliches Repository: Den Ordner mit `index.html` (und, für Symbol und Name, `manifest.webmanifest` und `icons/`) auf einen beliebigen Webspace legen, zum Beispiel per Netlify Drop. Eine einzeln hochgeladene `index.html` funktioniert, hat aber kein eigenes Symbol.
 
-1. Xcode → *Settings* → *Accounts* → «+» → *Apple ID* und anmelden.
+## 2. Aufs iPhone
 
-## 3. Signierung einstellen
+1. Die Adresse in Safari öffnen (oder den QR-Code aus `docs/qr/` scannen).
+2. *Teilen → Zum Home-Bildschirm → Hinzufügen*. Auf dem iPhone kann eine Webseite das nicht selbst auslösen; die App zeigt die Schritte im Teilen-Fenster (Symbol im Footer).
+3. Die App öffnet danach ohne Adressleiste.
 
-1. Links das Projekt «Solfeggio» wählen, dann das Target «Solfeggio» → Tab *Signing & Capabilities*.
-2. *Automatically manage signing* aktiviert lassen, bei *Team* die eigene Apple-ID («Personal Team») wählen.
-3. *Bundle Identifier* eindeutig machen, z. B. `com.deinname.Solfeggio` (die Vorgabe `com.example.Solfeggio` ist meist schon vergeben).
-4. Der Eintrag «Background Modes → Audio» ist über `Info.plist` (`UIBackgroundModes = audio`) bereits gesetzt; es ist keine Capability nötig.
+## 3. Aktualisieren
 
-## 4. iPhone vorbereiten
+Neue Versionen erscheinen, sobald sie ausgeliefert sind. Die App fragt beim Öffnen und nach längerer Pause nach und lädt sich selbst neu, nie mitten in einer Sitzung. Hast du eine alte Version ohne diese Funktion, einmal manuell neu laden.
 
-1. iPhone per Kabel anschliessen und entsperren, «Diesem Computer vertrauen» bestätigen.
-2. iPhone: *Einstellungen → Datenschutz & Sicherheit → Entwicklermodus* einschalten, iPhone startet neu, Aktivierung bestätigen.
+## 4. Schnelltest
 
-## 5. Bauen und starten
-
-1. Oben in Xcode das angeschlossene iPhone als Ziel wählen.
-2. Run (⌘R).
-3. Beim ersten Start meldet iOS «Nicht vertrauenswürdiger Entwickler»: *Einstellungen → Allgemein → VPN & Geräteverwaltung* → eigene Apple-ID wählen → *Vertrauen*. Danach die App erneut starten.
-
-Hinweis: Mit einer kostenlosen Apple-ID läuft die App 7 Tage. Danach in Xcode erneut mit ⌘R installieren (Daten bleiben erhalten, solange die App nicht gelöscht wird).
-
-## Schnelltest
-
-1. Preset **432** tippen: Der Ton startet, die Anzeige zeigt «432 Hz».
-2. Lautstärke mit dem Regler einstellen.
-3. Anderes Preset tippen: Der Ton blendet kurz aus und mit der neuen Frequenz wieder ein.
-4. Timer **15 Min** wählen, Bildschirm sperren: Ton läuft weiter, Pause/Play am Sperrbildschirm bedienbar.
-5. App neu starten: Letzte Frequenz, Lautstärke und Timer sind wieder eingestellt.
-
-Ausführliche Prüfliste: `docs/TESTING.md`.
+Siehe `docs/TESTING.md`.
 
 ## Fehlersuche
 
-- *Failed to register bundle identifier*: Bundle Identifier ändern (Schritt 3).
-- *Developer Mode disabled*: Schritt 4 durchführen.
-- Kein Ton: Stummschalter spielt bei dieser App keine Rolle (Kategorie «playback»); Lautstärke am iPhone und in der App prüfen.
+- Kein Ton: Lautstärke am iPhone und in der App prüfen; der Stummschalter spielt bei Web-Audio keine Rolle, aber kleine Lautsprecher geben tiefe Töne unter etwa 150 Hz kaum wieder (Kopfhörer nutzen).
+- Ton stoppt bei gesperrtem Bildschirm: Safari beendet Webton manchmal; das ist nicht garantiert zu verhindern.
+- Lesezeichen oder Home-Bildschirm zeigt den alten Namen: einmal entfernen und neu anlegen.

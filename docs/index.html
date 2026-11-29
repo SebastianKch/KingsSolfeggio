@@ -2,13 +2,16 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<title>Solfeggio</title>
+<title>KingsSolfeggio</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Solfeggio">
+<meta name="apple-mobile-web-app-title" content="KingsSolfeggio">
 <meta name="theme-color" content="#070a1a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
 <style>
 :root{--accent:#8fa3f5;--accent2:#7fd1c7;--text2:rgba(255,255,255,.62);--glass:rgba(255,255,255,.06);--line:rgba(255,255,255,.1)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -20,10 +23,10 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
 .sel-bg{background:color-mix(in srgb,var(--accent) 24%,transparent)}
 .card{background:var(--glass);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 
-main{height:100dvh;max-width:600px;margin:0 auto;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:8px;
+main{height:100dvh;max-width:600px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;gap:8px;
   padding:calc(8px + env(safe-area-inset-top)) 14px calc(8px + env(safe-area-inset-bottom))}
 @media (min-width:880px) and (orientation:landscape){
-  main{max-width:1180px;grid-template-columns:1.05fr 1fr;grid-template-rows:auto minmax(0,1fr) auto;
+  main{max-width:1180px;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;
     grid-template-areas:"hero dock" "stage dock" "foot foot";column-gap:14px}
   .hero{grid-area:hero}.stage{grid-area:stage}.dock{grid-area:dock;align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end}.foot{grid-area:foot}
 }
@@ -57,7 +60,7 @@ main{height:100dvh;max-width:600px;margin:0 auto;display:grid;grid-template-rows
 
 /* Dock */
 .dock{padding:10px 10px 8px;display:flex;flex-direction:column;gap:8px}
-.panel{height:176px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.panel{min-height:0;display:flex;flex-direction:column;gap:8px;overflow:hidden}
 .sub{height:36px;flex:none;display:flex;gap:6px;align-items:center}
 .sub .note{font-size:12px;color:var(--text2);line-height:1.3}
 .seg{flex:1;display:flex;gap:3px;padding:3px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
@@ -84,19 +87,16 @@ input[type=text].bad{border-color:#ff9500}
 .go{height:42px;padding:0 16px;border-radius:13px;background:linear-gradient(145deg,var(--accent),color-mix(in srgb,var(--accent) 55%,#3a2fa0));font-size:15px;font-weight:600}
 #cnote{font-size:11.5px;color:var(--text2)}#cnote.bad{color:#ff9500}
 
-.strip{display:flex;align-items:center;gap:8px;color:var(--text2);font-size:14px;height:36px}
 .tabs{display:flex;gap:2px}
 .tab{flex:1;min-width:0;height:42px;border-radius:13px;font-size:10.5px;letter-spacing:-.1px;color:var(--text2);position:relative}
 .tab.sel{color:#fff;background:color-mix(in srgb,var(--accent) 22%,transparent)}
 .tab.sel::after{content:"";position:absolute;left:32%;right:32%;bottom:4px;height:2px;border-radius:2px;background:var(--accent)}
 .foot{font-size:11px;letter-spacing:.3px;color:var(--text2);text-align:center;line-height:1.35;padding:0 6px}
-@media (max-height:700px){.panel{height:150px}.pc{height:48px}.pc b{margin-top:8px;font-size:18px}.hero{height:88px}}
-@media (min-width:700px){.read{font-size:15px}.pc.pf b{font-size:17px}.panel{height:200px}.pc{height:66px}.pc b{font-size:25px;margin-top:13px}.pc span{font-size:11.5px}.tab{font-size:13px}.iw{font-size:15px}.ith{font-size:17px}}
+@media (max-height:700px){.pc{height:48px}.pc b{margin-top:8px;font-size:18px}.hero{height:88px}}
+@media (min-width:700px){.read{font-size:15px}.pc.pf b{font-size:17px}.pc{height:66px}.pc b{font-size:25px;margin-top:13px}.pc span{font-size:11.5px}.tab{font-size:13px}.iw{font-size:15px}.ith{font-size:17px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .pc.pf b{font-size:11px;font-weight:500;margin-top:12px;letter-spacing:-.25px;white-space:nowrap}
 .pc.pf span{font-size:11px;margin-top:5px}
-.rdbtn{height:30px;border-radius:12px;font-size:12px;color:var(--text2);border:1px dashed var(--line)}
-.rdbtn.on{color:#fff;border-color:var(--accent)}
 .read{grid-column:1/-1;height:100%;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:6px 8px;font-size:13px;line-height:1.5;color:var(--text2);-webkit-user-select:text;user-select:text}
 .read h3{font-size:14px;color:#fff;margin:10px 0 4px;font-weight:600}.read h3:first-child{margin-top:2px}
 .read p{margin:0 0 6px}.read b{color:#fff;font-weight:600}.read ul{margin:0 0 6px;padding-left:18px}.read li{margin:2px 0}
@@ -106,8 +106,9 @@ input[type=text].bad{border-color:#ff9500}
 .tbl th{text-align:left;color:#fff;font-weight:600;padding:5px 6px;border-bottom:1px solid var(--line)}
 .tbl td{padding:5px 6px;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:top}
 .cpbtn{height:34px;padding:0 14px;border-radius:12px;font-size:13px;background:color-mix(in srgb,var(--accent) 24%,transparent);border:1px solid var(--accent);color:#fff}
-.foot{flex-wrap:nowrap;display:flex;align-items:center;justify-content:center;gap:6px}
-#shareBtn{width:34px;height:30px;display:flex;align-items:center;justify-content:center;color:var(--text2);border-radius:10px}
+.foot{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;column-gap:8px;row-gap:0;font-size:10px;letter-spacing:.2px}
+.fl2{opacity:.75}
+#shareBtn{width:28px;height:24px;display:flex;align-items:center;justify-content:center;color:var(--text2);border-radius:10px}
 #shareBtn:active{background:var(--glass)}
 .modal{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(3,5,16,.84);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .mcard{width:min(86vw,340px);padding:16px;border-radius:24px;background:#0e1230;border:1px solid var(--line);text-align:center}
@@ -115,6 +116,11 @@ input[type=text].bad{border-color:#ff9500}
 .mtxt{font-size:13px;color:var(--text2);margin:10px 0}
 .mrow{display:flex;gap:8px;margin-bottom:8px}.mrow>*{flex:1}
 .mcard .chip{width:100%}
+.mcard{max-height:94dvh;overflow-y:auto}
+.mcard.help img{width:170px;margin:0 auto}
+.a2h{text-align:left;font-size:13px;line-height:1.5;color:var(--text2);background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:8px}
+.a2h ol{margin:4px 0 0;padding-left:18px}.a2h b{color:#fff;font-weight:600}
+.a2h svg{vertical-align:-3px}
 .toast{position:fixed;left:50%;bottom:calc(70px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;padding:8px 14px;border-radius:999px;background:#1d2350;border:1px solid var(--line);font-size:13px}
 .pc.py b{font-size:15px;font-weight:400;margin-top:11px}
 .pc.py span{font-size:11px;margin-top:5px}
@@ -126,6 +132,55 @@ input[type=text].bad{border-color:#ff9500}
 .pc.pm span{font-size:9.5px;letter-spacing:-.5px;margin-top:5px;padding:0}
 @media (max-width:390px){.pc.pm b{font-size:10px;letter-spacing:-.2px}}
 @media (min-width:700px){.pc.pm b{font-size:16px;margin-top:15px}.pc.pm span{font-size:12px}}
+.bgraph{order:3;width:100%;height:50px;display:block;margin-top:2px}
+.info.nofreq .if{display:none}
+.info.nofreq .ith,.info.nofreq .iw{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+.info.nofreq .ith{-webkit-line-clamp:2}.info.nofreq .iw{-webkit-line-clamp:2}
+.info.nofreq .bgraph{flex:0 1 68px;min-height:36px}
+.info.nofreq .bgraph{height:68px}
+/* Menü ein- und ausklappen */
+.dkhead{display:flex;align-items:center;gap:8px;height:34px;padding:0 2px 0 4px}
+.dkvol{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:5px}
+.dkic{font-size:14px;color:var(--text2)}
+.dkhead input[type=range]{flex:1;min-width:0}
+.dkhead select.chip{flex:0 1 auto;height:30px;min-width:72px;max-width:44%;padding:0 6px;font-size:12.5px;text-overflow:ellipsis}
+.dkbtns{display:flex;gap:6px}
+#dkBtn,#rd{width:38px;height:26px;border-radius:10px;border:1px solid var(--line);background:var(--glass);font-size:19px;line-height:1;color:#fff}
+#rd{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:700;font-size:17px}
+#rd.on{background:color-mix(in srgb,var(--accent) 28%,transparent);border-color:var(--accent)}
+main.min .panel,main.min .tabs{display:none}
+@media (max-width:879px),(orientation:portrait){
+  main.min .stage{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:6px;align-items:stretch}
+  main.min .fig{height:100%}
+  main.min .info{padding:0 6px 4px}
+  main.min .info .bgraph{height:96px;flex:0 0 96px}
+  main.min .info .ith{font-size:clamp(19px,5.2vw,26px)}
+  main.min .info .iw{font-size:14px}
+}
+@media (min-width:880px) and (orientation:landscape){main.min .dock{align-self:end}}
+.pc.pw b{font-size:14px;font-weight:500;margin-top:11px}
+.pc.pw span{font-size:11px;letter-spacing:0}
+.zw{display:block;font-size:12.5px;font-weight:400;color:var(--text2);margin-top:3px;line-height:1.3}
+.info.nofreq .ith:has(.zw){-webkit-line-clamp:5}
+/* Nichts darf breiter werden als der Bildschirm: Rasterfelder und Zeilen dürfen schrumpfen */
+main>*{min-width:0}
+.seg{min-width:0}
+.seg button{min-width:0;padding:0 4px;overflow:hidden;text-overflow:ellipsis}
+.sub>*{min-width:0}
+.sub .chip,.sub .note{flex:0 1 auto}
+.sub .chip{overflow:hidden;text-overflow:ellipsis}
+@media (max-width:400px){.sub .chip{padding:0 8px;font-size:12px}}
+@media (max-width:350px){.sub .chip{padding:0 6px;font-size:11px}}
+.dkhead>*{min-width:0}
+.dkhead input[type=range]{width:0;flex:1 1 0}
+/* Ansicht: Figur, Kugel oder beides */
+.fig{position:relative}
+.orb{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none}
+.fig.v-orb .orb,.fig.v-both .orb{display:block}
+.fig.v-orb #body{visibility:hidden}
+#body{position:relative}
+#vbtn{position:absolute;left:0;top:2px;z-index:3;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--glass);display:flex;align-items:center;justify-content:center;color:var(--text2)}
+#vbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -137,17 +192,19 @@ input[type=text].bad{border-color:#ff9500}
   </section>
 
   <section class="stage">
-    <div class="fig"><svg id="body" viewBox="0 0 310 436" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Meditierende Figur"></svg></div>
+    <div class="fig v-fig"><canvas id="orb" class="orb" aria-hidden="true"></canvas><button id="vbtn" aria-label="Ansicht wechseln: Figur"></button><svg id="body" viewBox="0 0 310 436" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Meditierende Figur"></svg></div>
     <div class="info">
       <div class="if"><span id="if">174</span><small>Hz</small></div>
       <div id="iort" class="iort"></div>
       <div id="ith" class="ith"></div>
       <div id="iw" class="iw"></div>
+      <canvas id="bgraph" class="bgraph" hidden aria-hidden="true"></canvas>
     </div>
     <div id="read" class="read" hidden></div>
   </section>
 
   <section class="card dock">
+    <div class="dkhead"><span class="dkvol"><span class="dkic" aria-hidden="true">🔈</span><input id="vol" type="range" min="0" max="1" step="0.01" aria-label="Lautstärke"></span><select id="tsel" class="chip" aria-label="Timer"></select><span class="dkbtns"><button id="rd" aria-expanded="false" aria-label="Erklärung lesen" title="Erklärung lesen">i</button><button id="dkBtn" aria-expanded="true" aria-label="Menü einklappen">−</button></span></div>
     <div class="panel">
       <div id="presets" style="display:flex;flex-direction:column;gap:8px">
         <div id="sub" class="sub"></div>
@@ -160,20 +217,17 @@ input[type=text].bad{border-color:#ff9500}
         <div id="cnote">Komma oder Punkt erlaubt.</div>
       </div>
     </div>
-    <div class="strip">
-      <span>🔈</span><input id="vol" type="range" min="0" max="1" step="0.01" aria-label="Lautstärke"><span>🔊</span>
-      <select id="tsel" class="chip" aria-label="Timer"></select>
-    </div>
     <nav id="tabs" class="tabs" aria-label="Bereiche"></nav>
-    <button id="rd" class="rdbtn" aria-expanded="false">ℹ︎ Erklärung lesen ▾</button>
   </section>
 
-  <footer class="foot"><span id="cr">Copyright by S.K.</span><button id="shareBtn" aria-label="QR-Code anzeigen und teilen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg></button></footer>
+  <footer class="foot"><span id="cr">Copyright by S.K.</span><span class="fl2">energetische Grüsse</span><button id="shareBtn" aria-label="QR-Code anzeigen und teilen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg></button></footer>
   <div id="shareModal" class="modal" hidden role="dialog" aria-label="App teilen"><div class="mcard">
     <img id="qrImg" alt="QR-Code zur App" src="data:image/png;base64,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">
     <div class="mtxt">Tippe auf den QR-Code oder «Link teilen».</div>
     <div class="mrow"><button id="shLink" class="go">Link teilen</button><button id="shImg" class="chip">Bild teilen</button></div>
-    <button id="shClose" class="chip">Schliessen</button></div></div>
+    <button id="shHome" class="chip">＋ Zum Home-Bildschirm</button>
+    <div id="a2hHelp" class="a2h" hidden></div>
+    <button id="shClose" class="chip" style="margin-top:8px">Schliessen</button></div></div>
   <div id="toast" class="toast" hidden></div>
 </main>
 <script>
@@ -215,12 +269,15 @@ const ATEM=[{f:174,k:"Erden"},{f:285,k:"Beruhigen"},{f:396,k:"Loslassen"},{f:432
 const YOGA=[285,396,417,528,639,963]; // Punkte an der Figur im Yoga-Tab
 const XF=12; // Überblendung zwischen Tönen in Sekunden
 const YOGAS=[
- {id:"y1",name:"Morgen",breath:[4,4],steps:[{f:396,min:3},{f:417,min:3},{f:528,min:4}]},
- {id:"y2",name:"Abend",breath:[4,8],steps:[{f:432,min:3},{f:396,min:3},{f:285,min:4}]},
- {id:"y3",name:"Flow",breath:[4,6],steps:[{f:396,min:5},{f:528,min:5},{f:639,min:5}]},
- {id:"y4",name:"Tief",breath:[4,8],steps:[{f:285,min:5},{f:417,min:5},{f:963,min:5}]},
- {id:"y5",name:"Kurz",breath:[4,6],steps:[{f:432,min:2},{f:528,min:3}]}
+ {id:"y1",sigh:"phase",name:"Morgen",idee:"Vom Loslassen über den Wandel zum Wohlgefühl: ein sanfter Start in den Tag. Der gleichmässige Atem 4/4 hält dich wach und ruhig zugleich.",breath:[4,4],steps:[{f:396,min:3},{f:417,min:3},{f:528,min:4}]},
+ {id:"y2",sigh:"phase",name:"Abend",idee:"Von der Grundruhe über das Loslassen zur Erholung: ein Weg zum Abschalten. Die lange Ausatmung (8 s) wird häufig zum Beruhigen genutzt.",breath:[4,8],steps:[{f:432,min:3},{f:396,min:3},{f:285,min:4}]},
+ {id:"y3",sigh:"phase",name:"Flow",idee:"Loslassen, Wohlgefühl, Verbundenheit: ein gleichmässiger Fluss für eine längere Übung. Der Atem 4/6 passt zu ruhigen Bewegungen.",breath:[4,6],steps:[{f:396,min:5},{f:528,min:5},{f:639,min:5}]},
+ {id:"y4",sigh:"phase",name:"Tief",idee:"Von der Erholung über den Wandel zur Weite: ein Weg nach innen und nach oben für eine tiefe Meditation. Lange Ausatmung 4/8.",breath:[4,8],steps:[{f:285,min:5},{f:417,min:5},{f:963,min:5}]},
+ {id:"y5",sigh:"phase",name:"Kurz",idee:"Erst Ruhe, dann Wohlgefühl: eine kurze Einheit für zwischendurch, wenn wenig Zeit ist.",breath:[4,6],steps:[{f:432,min:2},{f:528,min:3}]}
 ];
+const meanOf=f=>{ const p=SOL.find(x=>x.f===f); return p?p.kurz:(f===432?"Ruhe":""); };
+const meanLong=f=>{ const p=SOL.find(x=>x.f===f); return p?p.thema:(f===432?"Grundstimmung, Ruhe":""); };
+const whenOf=f=>{ const p=SOL.find(x=>x.f===f); return p?p.wann:(f===432?"Allgemein zum Entspannen und Einschlafen.":""); };
 const yTotal=y=>y.steps.reduce((a,x)=>a+x.min,0);
 const NATUR=[{id:"voegel",label:"🐦 Vögel",level:0.9},{id:"wald",label:"🌲 Wald",level:0.9},{id:"wiese",label:"🌾 Wiese",level:0.8}];
 const TABS=[["profile","Profile"],["sol","Solfeggio"],["brain","Gehirn"],["engel","Engel"],["atem","Atem"],["yoga","Yoga"],["more","Mehr"]];
@@ -241,50 +298,84 @@ const PROFILES=[
  {id:"focus",name:"Fokus",kurz:"Konzentriert arbeiten",theme:"engel",tone:{k:"brain",hz:14,mode:"iso"},timer:10,breath:false,
   desc:"Beta-Band (14 Hz, isochron) über einem 200-Hz-Ton. Lautstärke so leise, dass es im Hintergrund bleibt."},
  {id:"med",name:"Meditation",kurz:"Still werden",theme:"yoga",tone:{k:"brain",hz:6,mode:"iso"},timer:5,breath:false,
-  desc:"Theta-Band (6 Hz, isochron) über einem 200-Hz-Ton."},
- {id:"god",name:"God Frequency",kurz:"Pineal Gland Activation",theme:"yoga",tone:{k:"pure",f:963},timer:0.25,breath:false,
-  desc:"963 Hz als reiner Sinus. Bezeichnung: God Frequency (Pineal Gland Activation)."}
+  desc:"Theta-Band (6 Hz, isochron) über einem 200-Hz-Ton."}
+];
+const PSEQ=[ // Reisen mit Phasen (laufen wie die Yoga-Abfolgen mit Überblendung und Atemrhythmus)
+ {id:"rk",kind:"profile",name:"Rucksack ablegen",label:"Rucksack",theme:"atem",breath:[4,8],sigh:"phase",
+  idee:"Ein Ritual zum Loslassen und Runterkommen: erst ankommen, dann loslassen, neu ordnen und zur Ruhe kommen. Nach jeder Phase markiert ein Seufzer den Wechsel.",
+  steps:[{f:174,min:3,name:"Ankommen",zweck:"Sicherer Boden, Körper spüren"},{f:396,min:3,name:"Loslassen",zweck:"Druck, Angst und «Schulden» symbolisch abgeben"},{f:417,min:3,name:"Neu ordnen",zweck:"Alte Muster loslassen, Platz schaffen"},{f:528,min:3,name:"Integrieren",zweck:"Ruhe, Leichtigkeit, «neues Gewicht»"}]},
+ {id:"er",kind:"profile",name:"Emotional Release",label:"Release",theme:"yoga",breath:[4,6],sigh:"start",
+  idee:"Für Tage, an denen viel drinsteckt: mehr Bewegung im Klang, kürzer und intensiver. Zu Beginn laden drei Seufzer zum tiefen Ausatmen ein.",
+  steps:[{f:396,min:2,name:"Loslassen",zweck:"Druck und Anspannung abgeben"},{f:417,min:2,name:"Wandel",zweck:"Veränderung zulassen"},{f:528,min:2,name:"Wohlgefühl",zweck:"Leichtigkeit und gute Stimmung"},{f:639,min:2,name:"Verbundenheit",zweck:"Nähe und Ruhe"}]}
 ];
 const MICRO=[
  {id:"m963a",f:963,sec:5,k:"Zentrierung",e:"Mentale Zentrierung, Klarheitsimpuls, kurzes Gefühl von Weite"},
- {id:"m963b",f:963,sec:10,k:"Umschalten",e:"Mini-Entspannung, Fokuswechsel, inneres «Umschalten»"},
+ {id:"mgod",f:963,sec:15,k:"God Frequency",e:"Kurzer Impuls für Weite und Aufmerksamkeit. Bezeichnung: Pineal Gland Activation"},
  {id:"m417",f:417,sec:5,k:"Reset",e:"Gedankenstopp, Unterbrechung des inneren Dialogs"},
  {id:"m528",f:528,sec:10,k:"Release",e:"Emotionaler Mini-Release, leichte Beruhigung, harmonisierender Impuls"},
  {id:"m639",f:639,sec:6,k:"Harmonie",e:"Kurzzeit-Harmoniegefühl, Verbindung, sanfte Klarheit"},
  {id:"m741",f:741,sec:10,k:"Clear Mind",e:"Reinigungs- oder «Clear-Mind»-Impuls, kurze mentale Ordnung"}
 ];
-const MICRO_TABLE=[
- ["3–5 s","963 Hz","Mentale Zentrierung, Klarheitsimpuls, kurzes Gefühl von Weite"],
- ["5–10 s","963 Hz","Mini-Entspannung, Fokuswechsel, inneres «Umschalten»"],
- ["3–6 s","417 Hz (Reset)","Gedankenstopp, Unterbrechung des inneren Dialogs"],
- ["5–12 s","528 Hz","Emotionaler Mini-Release, leichte Beruhigung, harmonisierender Impuls"],
- ["4–8 s","639 Hz","Kurzzeit-Harmoniegefühl, Verbindung, sanfte Klarheit"],
- ["6–12 s","741 Hz","Reinigungs- oder «Clear-Mind»-Impuls, kurze mentale Ordnung"]
+const MICRO_TABLE=[ // [Mehrwert, Sekunden, Frequenz]
+ ["Mentale Zentrierung, Klarheitsimpuls, kurzes Gefühl von Weite","3–5 s","963 Hz"],
+ ["Kurzer Impuls für Weite und Aufmerksamkeit (Bezeichnung: God Frequency, Pineal Gland Activation)","15 s","963 Hz"],
+ ["Gedankenstopp, Unterbrechung des inneren Dialogs","3–6 s","417 Hz (Reset)"],
+ ["Emotionaler Mini-Release, leichte Beruhigung, harmonisierender Impuls","5–12 s","528 Hz"],
+ ["Kurzzeit-Harmoniegefühl, Verbindung, sanfte Klarheit","4–8 s","639 Hz"],
+ ["Reinigungs- oder «Clear-Mind»-Impuls, kurze mentale Ordnung","6–12 s","741 Hz"]
 ];
-const MICRO_HEAD=["Sekunden","Frequenz","Zugeordneter Effekt (Mikro-Reaktion)"];
+const MICRO_HEAD=["Mehrwert (Mikro-Reaktion)","Sekunden","Frequenz"];
 const SHARE_URL="https://sebastiankch.github.io/KingsSolfeggio/";
-const APP_VERSION="1.4.1", APP_DATE="20261129"; // einzige Quelle der Versionsangabe
+const APP_VERSION="1.12.6", APP_DATE="20261129"; // einzige Quelle der Versionsangabe
 const NOTE_END='';
+const VALUE={ // kurzer Mehrwert je Bereich (Nutzen der App, keine Wirkversprechen)
+ profile:"Ein Tipp statt Einstellen: Ton, Dauer und Atemrhythmus sind passend gesetzt, du musst nichts abwägen. Dazu zwei Reisen mit Phasen zum Loslassen und kurze Sekunden-Sessions für zwischendurch.",
+ sol:"Du musst nicht raten: Jede der neun Frequenzen läuft als reiner Sinus in exakt dieser Frequenz, mit Bedeutung und empfohlener Dauer, und der Timer stellt sich dazu passend ein.",
+ brain:"Gehirnwellen-Bänder liegen unter dem hörbaren Bereich. Die App macht sie über einen Trägerton hörbar, mit exakt berechnetem Takt, als binaurale oder isochrone Variante.",
+ engel:"Du bekommst die Zahl und ihre überlieferte Bedeutung auf einen Blick und kannst sie als ruhigen Fokus für Meditation und Intention hören, ohne etwas nachzuschlagen.",
+ atem:"Die Atemkurve zeigt dir Ein- und Ausatmen: Sie steigt, fällt, und die Sterne zeigen jeweils den Wechsel. So brauchst du nicht zu zählen.",
+ yoga:"Eine fertige Abfolge ohne Bildschirmblick: Klangschale zum Beginn, sanfte Übergänge zwischen den Tönen, Atemkurve zum Mitatmen und ein Gong am Ende.",
+ more:"Eigene Frequenz, Naturklänge und Timer an einem Ort, alles auf deinem Gerät und ohne Konto."
+};
+const SW_TAB={ // Schalter des jeweiligen Bereichs
+ profile:['<b>Profile | Sekunden:</b> wechselt zwischen den Profilen mit den beiden Reisen und den sechs Sekunden-Sessions.','<b>💨 Seufzer</b> (bei den Profilen): ein leiser, langer Ausatemton bei den Reisen und im Yoga. An: er erklingt, aus: nicht.','<b>Karte nochmals tippen:</b> stoppt die laufende Sitzung.'],
+ sol:['<b>Alle · Einschlafen · Ausgleich · Fokus:</b> zeigt alle neun Frequenzen oder nur eine Gruppe; an der Figur werden die anderen Punkte abgeblendet.','<b>Punkt an der Figur tippen:</b> spielt dieselbe Frequenz wie die Karte, nochmals tippen stoppt.'],
+ brain:['<b>Binaural · Kopfhörer:</b> links 200 Hz, rechts 200 Hz plus Bandfrequenz; der Unterschied ergibt den Takt (Kopfhörer nötig).','<b>Isochron · Lautsprecher:</b> der 200-Hz-Ton pulsiert im Takt des Bandes, das geht auch über Lautsprecher. Der Wechsel gilt sofort.'],
+ engel:['Hier gibt es keine eigenen Schalter: Karte tippen startet, nochmals tippen stoppt.'],
+ atem:['<b>Atemrhythmus 4 · 6:</b> an: Kreis an der Figur und Atemkurve zeigen Ein- und Ausatmen (4 Sekunden ein, 6 aus); aus: nur der Ton.'],
+ yoga:['<b>◯ Atemkreis:</b> Kreis an der Figur und Atemkurve zum Mitatmen; aus: nur die Töne.','<b>🔔 Klangschale:</b> eine Klangschale leitet die Abfolge ein (etwa 6 Sekunden vor den Tönen) und ein Gong beschliesst sie. Aus: die Abfolge startet sofort und endet ohne Gong.','<b>💨 Seufzer:</b> ein leiser Ausatemton nach jedem Phasenwechsel; aus: ohne.'],
+ more:['<b>Eigene Frequenz und «Abspielen»:</b> spielt jede Frequenz von 20 bis 20 000 Hz, Komma oder Punkt.']
+};
+const SW_ALL=['<b>🐦 Vögel · 🌲 Wald · 🌾 Wiese:</b> Naturklänge zum Ton zuschalten, einzeln oder zusammen; nochmals tippen schaltet sie aus. Ihre Lautstärke regelst du mit dem Regler unter «Mehr».','<b>Symbol oben links an der Figur (Ansicht):</b> wechselt zwischen Figur, Kugel und Figur mit Kugel; die Wahl wird gemerkt.','<b>− und + in der Kopfzeile des Menüs:</b> klappt das Menü ein oder aus. Eingeklappt bleiben nur Lautstärke und Timer, Figur oder Kugel und Atemkurve bekommen den Platz; der Zustand wird gemerkt.','<b>i:</b> öffnet diese Erklärung und klappt dabei das Menü ein; nochmals «i» bringt alles zurück.','<b>Regler:</b> Lautstärke des Tons (Naturklänge haben unter «Mehr» einen eigenen).','<b>Timer:</b> «Auto» nimmt die empfohlene Dauer der gewählten Frequenz, du kannst auch eine feste Zeit von 15 Sekunden bis 90 Minuten oder endlos wählen. Profile, Reisen, Yoga-Abfolgen und Sekunden-Sessions bringen ihre eigene Dauer mit. Am Ende blendet der Ton aus.','<b>Teilen-Symbol im Footer:</b> QR-Code, Link oder Bild teilen und «Zum Home-Bildschirm».'];
+const UPD_HTML='<h3>Update-Hinweis</h3><p>Die App aktualisiert sich selbst: Beim Öffnen und nach längerer Pause fragt sie bei derselben Seite nach, ob es eine neue Version gibt, und lädt sich dann neu. Das passiert nie mitten in einer Sitzung, sondern erst, wenn kein Ton läuft. Die aktuelle Version steht unten im Footer (zum Beispiel v1.12.6.20261129); du musst nichts tun.</p>';
+const switchHtml=t=>'<h3>Schalter und Symbole</h3><ul>'+(SW_TAB[t]||[]).concat(SW_ALL).map(x=>'<li>'+x+'</li>').join('')+'</ul>'+UPD_HTML;
+const valueHtml=t=>'<h3>Was bringt dir das?</h3><p>'+VALUE[t]+'</p>';
+const OFFLINE_HTML='<h3>Ohne Internet</h3><p>Die App funktioniert auch ohne Internet, sobald die Seite einmal geladen ist: Alle Töne entstehen auf deinem Gerät. Bitte die Seite dann nicht neu laden und den Tab nicht schliessen, solange du offline bist, sonst lässt sie sich nicht mehr öffnen.</p>';
 const READ={
- profile:()=>'<h3>Was passt zu mir?</h3><ul><li>Gedanken kreisen → <b>Overthinker</b></li><li>Körperlich angespannt → <b>Nervenreset</b></li><li>Akut gestresst, wenig Zeit → <b>Calm down</b></li><li>Schlecht einschlafen → <b>Einschlafen</b></li><li>Konzentriert arbeiten → <b>Fokus</b></li><li>Still werden → <b>Meditation</b></li><li>Kurzer Impuls, 15 Sekunden → <b>God Frequency</b></li></ul>'+
+ profile:()=>valueHtml('profile')+switchHtml('profile')+'<h3>Was passt zu mir?</h3><ul><li>Gedanken kreisen → <b>Overthinker</b></li><li>Körperlich angespannt → <b>Nervenreset</b></li><li>Akut gestresst, wenig Zeit → <b>Calm down</b></li><li>Schlecht einschlafen → <b>Einschlafen</b></li><li>Konzentriert arbeiten → <b>Fokus</b></li><li>Still werden → <b>Meditation</b></li><li>Zeit für ein Ritual zum Loslassen (12 min) → <b>Rucksack ablegen</b></li><li>Viel drinnen, wenig Zeit (8 min) → <b>Emotional Release</b></li><li>Kurzer Impuls, 15 Sekunden → <b>God Frequency</b> (Sekunden-Sessions)</li></ul>'+
    '<h3>Ein Tipp setzt alles</h3><p>Ein Profil wählt Ton, Timer und Atemrhythmus passend aus und startet sofort. Nochmals tippen stoppt. Die Karten zeigen die Dauer. Danach lässt sich alles in den anderen Bereichen ändern. Die Studienlage zu Klangreizen und Gehirnwellen ist uneinheitlich.</p>'+
    '<h3>Die Profile im Detail</h3>'+PROFILES.map(p=>'<p><b>'+p.name+' ('+tlabel(p.timer)+')</b> · '+p.desc+'</p>').join('')+
-   '<h3>Sekunden-Sessions</h3><p>Sehr kurze Klangimpulse. Die Effekte sind traditionelle Zuordnungen und Erfahrungsberichte.</p><table class="tbl"><tr>'+MICRO_HEAD.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+MICRO_TABLE.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table><button id="copyTbl" class="cpbtn">Übersicht kopieren</button>'+NOTE_END,
- sol:()=>'<h3>Die neun Solfeggio-Frequenzen</h3><p>Eine überlieferte Tonreihe, der bestimmte Stimmungen zugeordnet werden. Jeder Ton wird live als reiner Sinus erzeugt.</p>'+
+   '<h3>Zwei Reisen mit Phasen</h3><p>Statt eines Tons durchläuft die Sitzung mehrere Phasen. Zwischen den Phasen wird '+XF+' Sekunden lang überblendet, der Atemrhythmus mit Kurve und Sternen dient als Anker, und am Ende blendet alles über 30 Sekunden aus. Ein leiser Seufzer (aus Rauschen nachgebaut, mit «💨 Seufzer» schaltbar) lädt zum langen Ausatmen ein. Ein Ritual zum Loslassen und Runterkommen: Die Wirkung hängt vor allem von Ritual, Atem und Aufmerksamkeit ab, die Frequenzen haben traditionelle Zuordnungen.</p>'+
+   PSEQ.map(p=>'<p><b>'+p.name+' ('+yTotal(p)+' min, Atem '+p.breath[0]+'/'+p.breath[1]+')</b>: '+p.idee+'</p><table class="tbl"><tr><th>Phase</th><th>Zeit</th><th>Hz</th><th>Zweck</th></tr>'+p.steps.map(s=>'<tr><td><b>'+s.name+'</b></td><td>'+s.min+' min</td><td>'+s.f+'</td><td>'+s.zweck+'</td></tr>').join('')+'</table>').join('')+
+   '<h3>Sekunden-Sessions</h3><p><b>Mehrwert:</b> ein kurzer Impuls statt einer langen Sitzung, wenn du nur Sekunden Zeit hast: kurz zentrieren, umschalten oder Gedanken unterbrechen. Die Karten zeigen, wofür der Impuls steht, die Frequenz steht klein darunter. Die Effekte sind traditionelle Zuordnungen und Erfahrungsberichte.</p><table class="tbl"><tr>'+MICRO_HEAD.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+MICRO_TABLE.map(r=>'<tr>'+r.map((c,i)=>'<td>'+(i===0?'<b>'+c+'</b>':c)+'</td>').join('')+'</tr>').join('')+'</table><button id="copyTbl" class="cpbtn">Übersicht kopieren</button>'+OFFLINE_HTML+NOTE_END,
+ sol:()=>valueHtml('sol')+switchHtml('sol')+'<h3>Was hat es mit Solfeggio auf sich?</h3><p>Solfeggio-Frequenzen sind spezielle Schallfrequenzen, die auf einer alten musikalischen Skala basieren und seit Jahrhunderten in verschiedenen Kulturen für spirituelle, heilende und meditative Zwecke genutzt werden. Sie unterscheiden sich von herkömmlicher Musik durch ihre gezielt ausgewählten Schwingungen, die auf bestimmte energetische und emotionale Prozesse wirken sollen. Diese Frequenzen sind in der Lage, unser Energiefeld zu harmonisieren, Blockaden zu lösen und das innere Gleichgewicht wiederherzustellen. Sie werden oft in Klangtherapien, Meditationen oder bei der Heilung eingesetzt, um Körper, Geist und Seele in Einklang zu bringen.</p><h3>Die neun Solfeggio-Frequenzen</h3><p>Eine überlieferte Tonreihe, der bestimmte Stimmungen zugeordnet werden. Jeder Ton wird live als reiner Sinus erzeugt.</p>'+
    CATS.map((c,i)=>'<h3>'+c+'</h3><ul>'+SOL.filter(p=>p.cat===i).map(p=>'<li><b>'+p.f+' Hz · '+p.kurz+'</b> – '+p.wann+'</li>').join('')+'</ul>').join('')+
    '<p>Tippe eine Frequenz zum Starten, nochmals tippen zum Stoppen. Tiefe Töne geben kleine Lautsprecher leise wieder, mit Kopfhörern klingen sie besser.</p>'+RICHT_HTML+NOTE_END,
- brain:()=>'<h3>Gehirnwellen-Labor: was bedeuten die Bänder?</h3><table class="tbl"><tr><th>Band</th><th>Bereich</th><th>Bedeutung</th></tr>'+
+ brain:()=>valueHtml('brain')+switchHtml('brain')+'<h3>Gehirnwellen-Labor: was bedeuten die Bänder?</h3><table class="tbl"><tr><th>Band</th><th>Bereich</th><th>Bedeutung</th></tr>'+
    BRAIN.map(b=>'<tr><td><b>'+b.name+'</b></td><td>'+b.range+'</td><td>'+b.txt+'</td></tr>').join('')+'</table>'+
    '<p>Die Bänder sind die fünf in der EEG-Forschung definierten Gehirnwellenbereiche (Delta, Theta, Alpha, Beta, Gamma). Gehirnwellen sind Frequenzbänder im EEG, der Messung der Hirnströme. Unter 20 Hz hört man nichts, deshalb wird ein 200-Hz-Trägerton verwendet. Die Presets sind '+BRAIN.map(b=>b.hz+' Hz').join(', ')+'.</p>'+
    '<h3>Binaural</h3><p>Links hörst du 200 Hz, rechts 200 Hz plus die Bandfrequenz. Der Unterschied entspricht dem Band. Dafür Kopfhörer tragen.</p><h3>Isochron</h3><p>Der 200-Hz-Ton pulsiert in genau der Bandfrequenz. Das geht auch über Lautsprecher.</p><p>Wie stark solche Klänge wirken, ist uneinheitlich.</p>'+RICHT_HTML+NOTE_END,
- engel:()=>'<h3>Die wichtigsten Engelsfrequenzen, einfach erklärt</h3><table class="tbl"><tr><th>Frequenz</th><th>Symbolische Bedeutung</th></tr>'+
+ engel:()=>valueHtml('engel')+switchHtml('engel')+'<h3>Die wichtigsten Engelsfrequenzen, einfach erklärt</h3><table class="tbl"><tr><th>Frequenz</th><th>Symbolische Bedeutung</th></tr>'+
    ENGEL_INFO.map(e=>'<tr><td><b>'+e.f+' Hz</b></td><td>'+e.m+'</td></tr>').join('')+'</table>'+
    '<p>Zahlenfolgen werden in der Numerologie symbolisch gedeutet. Hier dienen sie als ruhiger Fokus für Meditation und Intention. Jede Zahl wird als reiner Sinus in genau dieser Frequenz erzeugt. Tiefe Töne geben kleine Lautsprecher leise wieder, Kopfhörer sind besser.</p>'+RICHT_HTML+NOTE_END,
- atem:()=>'<h3>Atemarbeit</h3><p>Ruhige Frequenzen (174, 285, 396, 432 Hz) zum Runterkommen und vor dem Schlafen. Der Rhythmus <b>4 s ein, 6 s aus</b> hat eine längere Ausatmung. Die Aura der Figur folgt dem Rhythmus.</p><ul><li>Bequem sitzen oder liegen</li><li>Ruhig durch die Nase ein, langsam aus</li><li>5 bis 10 Minuten reichen</li><li>Bei Schwindel oder Unwohlsein aufhören</li></ul>'+NOTE_END,
- yoga:()=>'<h3>Yoga-Abfolgen</h3><p>Statt einer einzigen Frequenz läuft eine sanfte Abfolge aus zwei bis drei Tönen. Zwischen den Tönen wird '+XF+' Sekunden lang überblendet, ohne abrupten Wechsel. Jeder Ton ist ein reiner Sinus in genau der angegebenen Frequenz.</p><ul>'+
+ atem:()=>valueHtml('atem')+switchHtml('atem')+'<h3>Atemarbeit</h3><p>Ruhige Frequenzen (174, 285, 396, 432 Hz) zum Runterkommen und vor dem Schlafen. Der Rhythmus <b>4 s ein, 6 s aus</b> hat eine längere Ausatmung. Die Aura der Figur folgt dem Rhythmus.</p><ul><li>Bequem sitzen oder liegen</li><li>Ruhig durch die Nase ein, langsam aus</li><li>5 bis 10 Minuten reichen</li><li>Bei Schwindel oder Unwohlsein aufhören</li></ul>'+NOTE_END,
+ yoga:()=>valueHtml('yoga')+switchHtml('yoga')+'<h3>Yoga-Abfolgen</h3><p>Statt einer einzigen Frequenz läuft eine sanfte Abfolge aus zwei bis drei Tönen. Zwischen den Tönen wird '+XF+' Sekunden lang überblendet, ohne abrupten Wechsel. Jeder Ton ist ein reiner Sinus in genau der angegebenen Frequenz.</p><ul>'+
    YOGAS.map(y=>'<li><b>Yoga – '+y.name+' ('+yTotal(y)+' min)</b>: '+y.steps.map(s=>s.f+' Hz ('+s.min+' min)').join(' → ')+', Atem '+y.breath[0]+'/'+y.breath[1]+'</li>').join('')+'</ul>'+
-   '<p><b>Atemkreis:</b> Optional bewegt sich ein Kreis an der Figur mit dem Atem (erste Zahl: Sekunden ein, zweite: Sekunden aus). <b>Klangschale:</b> Eine tiefe Klangschale im Tibet-Stil leitet die Sitzung ein. Sie erklingt immer gleich, etwa 6 Sekunden bevor die Yoga-Töne einsetzen, und ist aus Sinustönen nachgebaut. Den Timer stellen die Abfolgen selbst ein; die Einleitung kommt dazu.</p>'+NOTE_END,
- more:()=>'<h3>Mehr</h3><p><b>Eigene Frequenz:</b> 20 bis 20 000 Hz, Komma oder Punkt. Der Ton wird in genau dieser Frequenz als Sinus erzeugt.</p><p><b>Naturklänge:</b> Vögel, Wald und Wiese sind Nachbildungen aus Rauschen und Tönen, keine Aufnahmen. Sie laufen zusammen mit dem Ton und blenden mit dem Timer aus.</p><p><b>Hinweis:</b> Frequenzen sind kein medizinisches Heilmittel, sondern ein Entspannungsinstrument. Zuordnungen sind traditionell oder symbolisch und nicht wissenschaftlich belegt; Gehirnwellen sind EEG-Bänder, keine direkten Heilfrequenzen. Naturklänge sind Nachbildungen.</p><p><b>Datenschutz:</b> Alles läuft auf deinem Gerät. Es werden keine Daten gesendet; gespeichert werden nur deine Einstellungen im Browser.</p>'+RICHT_HTML+NOTE_END
+   '<h3>Warum diese Frequenzen?</h3><p>Jede Abfolge führt von einer Bedeutung zur nächsten, statt einen Ton über die ganze Zeit zu halten. Die Bedeutungen sind überlieferte Zuordnungen:</p><table class="tbl"><tr><th>Frequenz</th><th>Bedeutung</th><th>Wann</th></tr>'+
+   [...new Set(YOGAS.flatMap(y=>y.steps.map(s=>s.f)))].sort((a,b)=>a-b).map(f=>'<tr><td><b>'+f+' Hz</b></td><td>'+meanLong(f)+'</td><td>'+whenOf(f)+'</td></tr>').join('')+'</table>'+
+   '<h3>Die Idee hinter jeder Abfolge</h3><ul>'+YOGAS.map(y=>'<li><b>'+y.name+':</b> '+y.steps.map(s=>meanOf(s.f)).join(' → ')+'. '+y.idee+'</li>').join('')+'</ul>'+
+   '<p><b>Seufzer:</b> Nach jedem Phasenwechsel erklingt ein leiser, langer Ausatemton (aus Rauschen nachgebaut), der zum langen Ausatmen einlädt; mit «💨 Seufzer» schaltbar. <b>Atemkreis und Atemkurve:</b> Optional bewegt sich ein Kreis an der Figur mit dem Atem, und eine Kurve neben der Figur steigt beim Einatmen und fällt beim Ausatmen; der Punkt darauf zeigt die aktuelle Stelle (erste Zahl: Sekunden ein, zweite: Sekunden aus). <b>Klangschale:</b> Eine tiefe Klangschale im Tibet-Stil leitet die Sitzung ein und beschliesst sie mit einem Gong. Sie erklingt immer gleich, etwa 6 Sekunden bevor die Yoga-Töne einsetzen, und ist aus Sinustönen nachgebaut. Den Timer stellen die Abfolgen selbst ein; die Einleitung kommt dazu.</p>'+NOTE_END,
+ more:()=>valueHtml('more')+switchHtml('more')+'<h3>Mehr</h3><p><b>Eigene Frequenz:</b> 20 bis 20 000 Hz, Komma oder Punkt. Der Ton wird in genau dieser Frequenz als Sinus erzeugt.</p><p><b>Ansicht:</b> Das Symbol oben links an der Figur wechselt zwischen Figur, Kugel und Figur mit Kugel. Beim Start einer Frequenz leuchtet an der Figur und über der Kugel kurz die Krone auf und blendet wieder aus. Die Kugel ist eine Kymatik-Kugel: ein berechnetes Wellenmuster, das sich je Frequenz unterscheidet (tiefe Töne grob, hohe fein), mit Zähligkeit nach der Quersumme der Frequenz (174 hat 3, 528 hat 6, 963 hat 9); bei 6 entsteht ein Muster ähnlich der Blume des Lebens. <b>Heilige Geometrie, einfach erklärt:</b> Wenn mehrere gleich starke Wellen von allen Seiten gleichmässig aufeinandertreffen (3, 6 oder 9 Richtungen, im Kreis verteilt), verstärken und löschen sie sich an festen Stellen aus. Es entstehen Linien, Sterne und Waben, wie man sie aus Sand auf einer schwingenden Platte oder aus Wasser unter Schall kennt (Kymatik). Das ist dieselbe Ordnung, die in der «heiligen Geometrie» (Blume des Lebens, Mandala) als Symbol steht: Dreier- und Sechser-Symmetrie. Die Zahlen 3, 6 und 9 sind hier eine Gestaltungsregel der App, keine Naturregel; ein tiefer Ton gibt ein grobes Muster, ein hoher ein feines. Es ist nachempfunden und keine Messung. Die Kugel pulsiert mit dem Atem, bei Gehirn-Takten mit dem Takt, und reagiert auf den Pegel von Naturklängen, Klangschale und Gong. <b>Naturklänge:</b> Vögel, Wald und Wiese sind Nachbildungen aus Rauschen und Tönen, keine Aufnahmen. Sie laufen zusammen mit dem Ton und blenden mit dem Timer aus.</p><p><b>Hinweis:</b> Frequenzen sind kein medizinisches Heilmittel, sondern ein Entspannungsinstrument. Zuordnungen sind traditionell oder symbolisch und nicht wissenschaftlich belegt; Gehirnwellen sind EEG-Bänder, keine direkten Heilfrequenzen. Naturklänge sind Nachbildungen.</p><p><b>Datenschutz:</b> Alles läuft auf deinem Gerät. Es werden keine Daten gesendet; gespeichert werden nur deine Einstellungen im Browser. Einzige Netzwerkanfrage: Die App fragt beim Öffnen und nach längerer Pause bei derselben Seite nach, ob es eine neue Version gibt (meist lautet die Antwort nur «unverändert»), und lädt sich dann selbst neu, nie mitten in einer Sitzung.</p>'+OFFLINE_HTML+RICHT_HTML+NOTE_END
 };
 const TIMERS=[0.25,1,3,5,10,15,20,30,45,60,90,0];
 const tlabel=m=>m<1?Math.round(m*60)+" s":m+" min";
@@ -309,19 +400,19 @@ let tab=store.get("tab","profile"); if(!TABS.some(t=>t[0]===tab)) tab="sol";
 let volume=store.get("vol",0.5), natVol=store.get("natvol",0.5), timerMin=store.get("timer",30);
 let natOn=store.get("nat",[]); if(!Array.isArray(natOn)) natOn=[];
 let breathOn=store.get("breath",true), bowlOn=store.get("bowl",true);
-let introSec=0, playing=false, fadingOut=false, endAt=0, catSel=-1, profId=null, microId=null, sessMin=null, wantBowl=false, readOpen=false;
+let atemSess=false, introSec=0, playing=false, fadingOut=false, endAt=0, catSel=-1, profId=null, microId=null, sessMin=null, wantBowl=false, readOpen=false;
 let timerAuto=store.get("tauto",true)!==false;
 let seq=null, seqWall=0, seqIdx=-1, voices=null, seqBreath=store.get("ybreath",true);
 let pfView=store.get("pfv","profiles"); if(pfView!=="profiles"&&pfView!=="micro") pfView="profiles";
 let fadeLen=FADE_OUT, tickId=null, swapId=null, pauseId=null, birdId=null;
 let ctx=null, osc=null, oscR=null, lfo=null, lfoD=null, panL=null, panR=null, gR=null, isoG=null;
-let swapG=null, toneG=null, master=null, natG=null, audioEl=null, noiseBuf=null;
+let an=null, anBuf=null, bowlBus=null, swapG=null, toneG=null, master=null, natG=null, audioEl=null, noiseBuf=null;
 const layers={};
 
 const targetGain=()=>volume*volume*0.9;
 const natGain=()=>natVol*natVol*0.9;
 const fmt=f=>f.toFixed(3).replace(/0+$/,"").replace(/\.$/,"").replace(".",",");
-const TH=()=>{ if(tab==="profile"&&profId){const p=PROFILES.find(x=>x.id===profId); if(p) return THEME[p.theme]} return THEME[tab]; };
+const TH=()=>{ if(tab==="profile"){ const p=profId?PROFILES.find(x=>x.id===profId):null; if(p) return THEME[p.theme]; if(seq&&seq.theme) return THEME[seq.theme]; } return THEME[tab]; };
 const byF=f=>SOL.find(p=>p.f===f);
 function parse(t){t=t.trim().replace(/hz/i,"").trim().replace(",",".");
   if(!/^\d+(\.\d+)?$|^\.\d+$/.test(t))return null;const v=Number(t);return v>=MIN&&v<=MAX?v:null}
@@ -360,10 +451,14 @@ function ensureAudio(){
   lfo.connect(lfoD); lfoD.connect(isoG.gain); isoG.connect(swapG);
   swapG.connect(toneG); toneG.connect(master); natG.connect(master);
   osc.start(); oscR.start(); lfo.start(); applyTone();
+  let outNode;
   if(ctx.createMediaStreamDestination){
-    const dest=ctx.createMediaStreamDestination(); master.connect(dest);
+    const dest=ctx.createMediaStreamDestination(); outNode=dest;
     audioEl=new Audio(); audioEl.srcObject=dest.stream; audioEl.setAttribute("playsinline","");
-  } else master.connect(ctx.destination);
+  } else outNode=ctx.destination;
+  master.connect(outNode);
+  bowlBus=ctx.createGain(); bowlBus.connect(outNode);   // Schluss-Gong läuft am Ausblenden vorbei
+  an=ctx.createAnalyser(); an.fftSize=512; anBuf=new Float32Array(an.fftSize); master.connect(an); bowlBus.connect(an);   // Pegel für die Kugel
   natOn.forEach(id=>layerSet(id,true));
 }
 async function play(){
@@ -379,15 +474,18 @@ async function play(){
     swapG.gain.cancelScheduledValues(t); swapG.gain.setValueAtTime(0,t); swapG.gain.setValueAtTime(0,t+intro); swapG.gain.linearRampToValueAtTime(1,t+intro+2.5);
     ramp(master.gain,1,0.15); strikeBowl();
   } else { const sh=curTimer()&&curTimer()<1; ramp(swapG.gain,1,0.2); ramp(master.gain,1,sh?0.2:1.0); }
+  breathT0=performance.now()+intro*1000+40; // gleichzeitig mit dem Einsatz der Töne
   playing=true; if(intro) setTimeout(()=>{ if(playing) startShine(); },intro*1000); else startShine();
   armTimer(); introSec=0; birdLoop(); render(); mediaSession();
 }
-function pause(){
+function pause(keepMs){
   if(!playing)return;
+  const ms=typeof keepMs==="number"?keepMs:450;
   playing=false; fadingOut=false; clearInterval(tickId); clearTimeout(swapId); clearTimeout(birdId);
   ramp(master.gain,0,0.4);
   seqIdx=-1;
-  pauseId=setTimeout(()=>{ if(!playing){ stopSeq(0); if(audioEl)audioEl.pause(); ctx&&ctx.suspend(); } },450);
+  if(newerVersion) setTimeout(applyUpdate,1500+(typeof keepMs==="number"?keepMs:0));
+  pauseId=setTimeout(()=>{ if(!playing){ stopSeq(0); if(audioEl)audioEl.pause(); ctx&&ctx.suspend(); } },ms);
   render(); mediaSession();
 }
 function changeTone(after){
@@ -395,13 +493,13 @@ function changeTone(after){
     swapId=setTimeout(()=>{ applyTone(); ramp(swapG.gain,1,0.2); startShine(); if(after)after(); },160); }
   render(); mediaSession();
 }
-function pickPure(f){ if(playing&&kind==="pure"&&freq===f){ pause(); return; } if(seq){ stopSeq(0.15); seq=null; } profId=null; microId=null; sessMin=null; kind="pure"; freq=f; store.set("kind",kind); store.set("freq",f);
+function pickPure(f){ if(playing&&kind==="pure"&&freq===f){ pause(); return; } if(seq){ stopSeq(0.15); seq=null; } profId=null; microId=null; sessMin=null; atemSess=(tab==="atem"); kind="pure"; freq=f; store.set("kind",kind); store.set("freq",f);
   changeTone(); play(); }
-function pickBrain(h){ if(playing&&kind==="brain"&&brainHz===h){ pause(); return; } if(seq){ stopSeq(0.15); seq=null; } profId=null; microId=null; sessMin=null; kind="brain"; brainHz=h; store.set("kind",kind); store.set("brainHz",h); changeTone(); play(); }
+function pickBrain(h){ if(playing&&kind==="brain"&&brainHz===h){ pause(); return; } if(seq){ stopSeq(0.15); seq=null; } profId=null; microId=null; sessMin=null; atemSess=false; kind="brain"; brainHz=h; store.set("kind",kind); store.set("brainHz",h); changeTone(); play(); }
 function applyProfile(p){
   if(playing&&profId===p.id){ pause(); return; }
   if(seq){ stopSeq(0.15); seq=null; }
-  profId=p.id;
+  profId=p.id; atemSess=false;
   if(p.tone.k==="brain"){ kind="brain"; brainHz=p.tone.hz; brainMode=p.tone.mode; } else { kind="pure"; freq=p.tone.f; }
   store.set("kind",kind); store.set("freq",freq); store.set("brainHz",brainHz); store.set("brainMode",brainMode);
   breathOn=p.breath; store.set("breath",breathOn);
@@ -413,7 +511,7 @@ function applyProfile(p){
 function applyMicro(m){
   if(playing&&microId===m.id){ pause(); return; }
   if(seq){ stopSeq(0.15); seq=null; }
-  microId=m.id; profId=null; kind="pure"; freq=m.f; sessMin=m.sec/60;
+  microId=m.id; profId=null; atemSess=false; kind="pure"; freq=m.f; sessMin=m.sec/60;
   store.set("kind",kind); store.set("freq",freq);
   if(playing){ changeTone(); armTimer(); }
   render(); play();
@@ -426,6 +524,7 @@ function ensureVoices(){
   voices=[0,1].map(()=>{ const o=ctx.createOscillator(), g=ctx.createGain(); o.type="sine"; o.frequency.value=freq; g.gain.value=0; o.connect(g); g.connect(toneG); o.start(); return {o,g}; });
 }
 function stopSeq(sec){
+  sighNodes.forEach(n=>{ try{ n.stop(); }catch(e){} }); sighNodes=[];   // noch geplante Seufzer verwerfen
   if(!voices||!ctx)return;
   const now=ctx.currentTime;
   voices.forEach(v=>{ const val=v.g.gain.value; v.g.gain.cancelScheduledValues(now); v.g.gain.setValueAtTime(val,now);
@@ -449,6 +548,13 @@ function startSeq(slowIn,delay){
     voices[cur].g.gain.setValueCurveAtTime(EQ_OUT,a,XF);
     cur=n;
   }
+  if(seq.sigh&&sighOn){   // Seufzer: «phase» = kurz nach jedem Phasenwechsel (Beginn des Ausatmens), «start» = drei Seufzer zu Beginn
+    const times=[], bi=seq.breath[0], cyc=bi+seq.breath[1];
+    const exhaleAfter=x=>Math.ceil((x-bi)/cyc)*cyc+bi;   // nächster Beginn des Ausatmens ab x (Atemuhr startet mit den Tönen)
+    if(seq.sigh==="phase"){ let T2=0; for(let i=0;i<st.length-1;i++){ T2+=st[i].min*60; times.push(exhaleAfter(T2+2)); } }   // kurz nach jedem Phasenwechsel
+    else if(seq.sigh==="start"){ for(let k=0;k<3;k++) times.push(k*cyc+bi); }                                              // die ersten drei Ausatmer
+    times.forEach(x=>scheduleSigh(t0+x));
+  }
   seqWall=Date.now()+(delay||0)*1000; seqIdx=0; freq=st[0].f; store.set("freq",freq);
 }
 function seqUpdate(){
@@ -461,9 +567,9 @@ function applyYoga(y){
   if(playing&&seq&&seq.id===y.id){ pause(); return; }
   const was=playing, hadSeq=!!seq;
   if(was){ if(hadSeq) stopSeq(0.15); else ramp(swapG.gain,0,0.12); }
-  seq=y; profId=null; microId=null; kind="pure"; freq=y.steps[0].f; sessMin=yTotal(y);
+  seq=y; profId=null; microId=null; atemSess=false; kind="pure"; freq=y.steps[0].f; sessMin=yTotal(y);
   store.set("kind",kind); store.set("freq",freq);
-  if(was){ clearTimeout(swapId); swapId=setTimeout(()=>{ if(seq===y&&playing) startSeq(false); },170); armTimer(); }
+  if(was){ breathT0=performance.now()+170+40; clearTimeout(swapId); swapId=setTimeout(()=>{ if(seq===y&&playing) startSeq(false); },170); armTimer(); }
   drawFigure(); render(); play();
 }
 function setBrainMode(m){ brainMode=m; store.set("brainMode",m); if(kind==="brain") changeTone(); buildPanel(); render(); }
@@ -478,11 +584,16 @@ function armTimer(){
   endAt=Date.now()+T*60000+introSec*1000; fadeLen=Math.min(FADE_OUT,T*60*0.2);
   tickId=setInterval(tick,500); tick();
 }
+function endSession(){ // Ende durch Timer: bei Yoga mit Klangschale beschliesst ein Gong die Sitzung
+  const gong=!!seq&&bowlOn;
+  pause(gong?GONG_RING*1000:undefined);
+  if(gong) strikeGong();
+}
 function tick(){
   seqUpdate();
   if(!playing||!endAt)return;
   const left=(endAt-Date.now())/1000;
-  if(left<=0){ pause(); return; }
+  if(left<=0){ endSession(); return; }
   if(left<=fadeLen&&!fadingOut){ fadingOut=true; ramp(master.gain,0,left); }
   render();
 }
@@ -490,7 +601,7 @@ function mediaSession(){
   if(!("mediaSession" in navigator))return;
   try{
     const b=BRAIN.find(x=>x.hz===brainHz);
-    navigator.mediaSession.metadata=new MediaMetadata({title:kind==="brain"?(b.name+" "+fmt(brainHz)+" Hz"):(fmt(freq)+" Hz"),artist:"Solfeggio"});
+    navigator.mediaSession.metadata=new MediaMetadata({title:kind==="brain"?(b.name+" "+fmt(brainHz)+" Hz"):(fmt(freq)+" Hz"),artist:"KingsSolfeggio"});
     navigator.mediaSession.playbackState=playing?"playing":"paused";
     navigator.mediaSession.setActionHandler("play",play);
     navigator.mediaSession.setActionHandler("pause",pause);
@@ -500,28 +611,47 @@ function mediaSession(){
 /* ---------- Klangschale (Sinus-Teiltöne mit exponentiellem Abklingen) ---------- */
 /* Tiefe Klangschale (Tibet-Stil, nachgebaut aus Sinustönen): immer derselbe Klang, unabhängig von der gewählten Frequenz.
    Grundton um 131 Hz mit leichter Schwebung durch einen zweiten, minimal verstimmten Ton, dazu unharmonische Obertöne und ein leiser Anschlag. */
+const GONG_RING=14; // Sekunden Nachklang des Schluss-Gongs
 const BOWL_INTRO=6; // Sekunden von Anschlag bis Beginn der Yoga-Töne
 const BOWL_PARTIALS=[ // [Frequenz Hz, Pegel, Abklingzeit s]
  [130.8,0.42,17],[132.4,0.30,16],[354,0.16,10],[676,0.07,6],[1105,0.035,3.5]
 ];
-function strikeBowl(){
+function strikeBowl(out){
   if(!ctx)return;
+  out=out||toneG;
   const t=ctx.currentTime+0.03;
   BOWL_PARTIALS.forEach(([f,a,d])=>{
     const o=ctx.createOscillator(), g=ctx.createGain(); o.type="sine"; o.frequency.value=f;
     g.gain.setValueAtTime(0.0001,t); g.gain.linearRampToValueAtTime(a,t+0.04); g.gain.exponentialRampToValueAtTime(0.0005,t+d);
-    o.connect(g); g.connect(toneG); o.start(t); o.stop(t+d+0.1);
+    o.connect(g); g.connect(out); o.start(t); o.stop(t+d+0.1);
   });
   const n=noise(), bp=filt("bandpass",900,1.2), ng=ctx.createGain();   // weicher Anschlag
   ng.gain.setValueAtTime(0.0001,t); ng.gain.linearRampToValueAtTime(0.09,t+0.008); ng.gain.exponentialRampToValueAtTime(0.0005,t+0.08);
-  n.connect(bp); bp.connect(ng); ng.connect(toneG); n.stop(t+0.1);
+  n.connect(bp); bp.connect(ng); ng.connect(out); n.stop(t+0.1);
+}
+function strikeGong(){ // derselbe Klang wie zu Beginn, in der aktuellen Lautstärke
+  if(!ctx||!bowlBus)return;
+  const g=ctx.createGain(); g.gain.value=Math.max(targetGain(),0.12); g.connect(bowlBus); strikeBowl(g);
 }
 
 /* ---------- Naturklänge (synthetisch, keine Aufnahmen) ---------- */
-function noise(){
+function noiseBuffer(){
   if(!noiseBuf){ const n=ctx.sampleRate*4; noiseBuf=ctx.createBuffer(1,n,ctx.sampleRate);
     const d=noiseBuf.getChannelData(0); for(let i=0;i<n;i++) d[i]=Math.random()*2-1; }
-  const s=ctx.createBufferSource(); s.buffer=noiseBuf; s.loop=true; s.start(); return s;
+  return noiseBuf;
+}
+function noise(){
+  const s=ctx.createBufferSource(); s.buffer=noiseBuffer(); s.loop=true; s.start(); return s;
+}
+/* Seufzer: leiser, langer Ausatemton (gefiltertes Rauschen, Filter fährt nach unten), markiert Phasenwechsel oder Beginn */
+let sighNodes=[], sighOn=store.get("sigh",true)!==false;
+function scheduleSigh(t){
+  const n=ctx.createBufferSource(); n.buffer=noiseBuffer(); n.loop=true;
+  const bp=filt("bandpass",1400,0.9), lp=filt("lowpass",2600), g=ctx.createGain();
+  bp.frequency.setValueAtTime(1400,t); bp.frequency.exponentialRampToValueAtTime(480,t+2.8);
+  g.gain.setValueAtTime(0.0001,t); g.gain.linearRampToValueAtTime(0.7,t+0.45); g.gain.exponentialRampToValueAtTime(0.0005,t+2.9);
+  n.connect(bp); bp.connect(lp); lp.connect(g); g.connect(toneG); n.start(t); n.stop(t+3.0);
+  sighNodes.push(n);
 }
 function lfoTo(freqHz,depth,target,type){
   const o=ctx.createOscillator(); o.type=type||"sine"; o.frequency.value=freqHz;
@@ -578,15 +708,20 @@ function toggleNat(id){
 function setStatus(t){$("status").textContent=t}
 function mmss(s){s=Math.max(Math.ceil(s),0);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
 function shortMeaning(){
-  if(seq) return "Yoga "+seq.name;
+  if(seq) return seq.kind==="profile"?seq.steps[Math.max(seqIdx,0)].name:"Yoga "+seq.name;
   if(microId){ const m=MICRO.find(x=>x.id===microId); return m?m.k:""; }
   if(profId){ const p=PROFILES.find(x=>x.id===profId); return p?p.kurz:""; }
   if(kind==="brain"){ const b=BRAIN.find(x=>x.hz===brainHz); return b?b.k:""; }
   const e=ENGEL_INFO.find(x=>x.f===freq); if(e) return e.k;
   const p=byF(freq); return p?p.kurz:"";
 }
-const breathActive=()=>playing&&((breathOn&&(tab==="atem"||(tab==="profile"&&!!profId)))||(tab==="yoga"&&!!seq&&seqBreath));
-const curBreath=()=>tab==="yoga"&&seq?seq.breath:[BREATH_IN,BREATH_OUT];
+const breathCurve=(c,bi,bo)=>c<bi?0.5-0.5*Math.cos(Math.PI*c/bi):0.5+0.5*Math.cos(Math.PI*(c-bi)/bo); // 0 = leer, 1 = voll
+let breathT0=null; // Beginn der Atmung in performance.now()-Millisekunden; bei Yoga mit Klangschale erst nach der Einleitung
+const breathWanted=()=>playing&&((!!seq&&(seqBreath||seq.kind==="profile"))||(breathOn&&(tab==="atem"||atemSess||!!profId))); // überall, wo geatmet wird, in jedem Bereich
+const breathActive=()=>breathWanted()&&breathT0!==null&&performance.now()>=breathT0;
+const breathPhase=(cyc)=>((performance.now()-breathT0)/1000)%cyc;
+const breathText=()=>tab==="atem"||tab==="yoga"||tab==="profile"; // nur dort ersetzt «Einatmen · 3» den Infotext
+const curBreath=()=>seq?seq.breath:[BREATH_IN,BREATH_OUT];
 
 function render(){
   const T=TH(), r=document.documentElement.style;
@@ -595,7 +730,7 @@ function render(){
   $("if").textContent=fmt(shown());
   $("play").innerHTML=playing?'<svg viewBox="0 0 24 24"><rect x="5" y="3" width="5" height="18" rx="1.5"/><rect x="14" y="3" width="5" height="18" rx="1.5"/></svg>':'<svg viewBox="0 0 24 24"><path d="M8 3.5v17l13-8.5z"/></svg>';
   $("play").setAttribute("aria-label",playing?"Pause":"Abspielen");
-  const key=tab==="profile"?(microId?"micro:"+microId:profId?"prof:"+profId:""):tab==="yoga"?(seq?"yoga:"+seq.id:""):(kind==="brain"?"brain:"+brainHz:"pure:"+freq);
+  const key=tab==="profile"?(microId?"micro:"+microId:profId?"prof:"+profId:(seq&&seq.kind==="profile"?"pseq:"+seq.id:"")):tab==="yoga"?(seq&&seq.kind!=="profile"?"yoga:"+seq.id:""):(kind==="brain"?"brain:"+brainHz:"pure:"+freq);
   document.querySelectorAll("[data-k]").forEach(b=>b.classList.toggle("sel",b.dataset.k===key));
   document.querySelectorAll("#nat .chip").forEach(b=>b.classList.toggle("sel",natOn.includes(b.dataset.n)));
   const eff=curTimer(), ts=$("tsel"), mode=sessMin!==null?"sess":timerAuto?"auto":"fix";
@@ -612,14 +747,19 @@ function render(){
   renderInfo(); applyDim();
 }
 function renderInfo(){
-  let ort="",th="",w="",col=TH().c;
+  let ort="",th="",thHtml=null,w="",col=TH().c;
   if(tab==="profile"){
     const p=profId?PROFILES.find(x=>x.id===profId):null, mi=microId?MICRO.find(x=>x.id===microId):null;
-    if(mi){ ort="Sekunden-Session · "+mi.f+" Hz"; th=mi.k; w=mi.e+" ("+mi.sec+" s)"; }
+    if(mi){ ort="Sekunden-Session · "+mi.k; th=mi.e; w=mi.sec+" Sekunden · "+mi.f+" Hz"; }
+    else if(seq&&seq.kind==="profile"){   // Reise mit Phasen: aktuelle Phase gross
+      const i=Math.max(seqIdx,0), st=seq.steps[Math.min(i,seq.steps.length-1)];
+      ort=seq.name+" · Phase "+(i+1)+" von "+seq.steps.length; th=st.name; thHtml=st.name+'<small class="zw">'+st.zweck+'</small>';
+      w="Atem "+seq.breath[0]+"/"+seq.breath[1]+" · "+yTotal(seq)+" min";
+    }
     else if(p){ ort="Profil · "+p.name; th=p.kurz;
       const tone=p.tone.k==="brain"?BRAIN.find(x=>x.hz===p.tone.hz).name+" "+p.tone.hz+" Hz":p.tone.f+" Hz";
       w=tone+" · "+tlabel(p.timer)+(p.breath?" · Atem "+BREATH_IN+"/"+BREATH_OUT:""); }
-    else if(pfView==="micro"){ ort="Sekunden-Sessions"; th="Kurze Klangimpulse"; w="Tippe eine Karte, der Ton endet nach wenigen Sekunden."; }
+    else if(pfView==="micro"){ ort="Sekunden-Sessions"; th="Kurzer Impuls für zwischendurch"; w="Tippe eine Karte: Der Klang endet nach wenigen Sekunden."; }
     else { ort="Profile"; th="Wähle, was du brauchst"; w="Ton, Timer und Atem werden passend gesetzt."; }
   } else if(tab==="sol"){
     const p=kind==="pure"?byF(freq):null;
@@ -637,11 +777,12 @@ function renderInfo(){
   } else if(tab==="atem"){
     ort="Atemarbeit"; th=breathOn?BREATH_IN+" s ein · "+BREATH_OUT+" s aus":"Ruhige Frequenzen"; w="Zum Runterkommen und vor dem Schlafen.";
   } else if(tab==="yoga"){
-    if(seq){ const i=Math.max(seqIdx,0); ort="Yoga · "+seq.name; th="Schritt "+(i+1)+" von "+seq.steps.length+" · "+seq.steps[i].f+" Hz"; w="Atem "+seq.breath[0]+"/"+seq.breath[1]+" · Überblendung "+XF+" s"; }
+    if(seq){ const i=Math.max(seqIdx,0); ort="Yoga · "+seq.name; th="Schritt "+(i+1)+" von "+seq.steps.length+" · "+meanOf(seq.steps[i].f); w="Atem "+seq.breath[0]+"/"+seq.breath[1]+" · Überblendung "+XF+" s";
+      const il=playing&&breathT0!==null?(breathT0-performance.now())/1000:0; if(il>0.3) w="Klangschale · Start in "+Math.ceil(il)+" s"; }
     else { ort="Yoga"; th="Sanfte Abfolge mit Überblendung"; w="Wähle Morgen, Abend, Flow, Tief oder Kurz."; }
   } else { ort="Mehr"; th="Eigene Frequenz, Naturklänge"; w="Stelle eine eigene Frequenz ein und mische Naturklänge dazu."; }
-  $("iort").textContent=ort; $("iort").style.color=col; $("ith").textContent=th;
-  if(!breathActive()) $("iw").textContent=w;
+  $("iort").textContent=ort; $("iort").style.color=col; if(thHtml) $("ith").innerHTML=thHtml; else $("ith").textContent=th;
+  if(!(breathActive()&&breathText())) $("iw").textContent=w;
 }
 
 const NEUTRAL_DOTS=[[155,30],[155,68],[155,106],[155,172],[155,214],[155,252],[155,300]];
@@ -714,9 +855,11 @@ function buildPanel(){
   if(tab==="more")return;
   let cols=5;
   if(tab==="profile"){
-    segs(["Profile","Sekunden-Sessions"],pfView==="micro"?1:0,i=>{pfView=i?"micro":"profiles";store.set("pfv",pfView);buildPanel();render()});
-    if(pfView==="micro"){ cols=3; MICRO.forEach(m=>card("micro:"+m.id,m.f,m.sec+" s · "+m.k,null,()=>applyMicro(m))); }
-    else { cols=4; PROFILES.forEach(p=>{ card("prof:"+p.id,p.name,tlabel(p.timer),null,()=>applyProfile(p)); $("grid").lastChild.classList.add("pf"); }); }
+    segs(["Profile","Sekunden"],pfView==="micro"?1:0,i=>{pfView=i?"micro":"profiles";store.set("pfv",pfView);buildPanel();render()});
+    if(pfView!=="micro") chip("💨 Seufzer",sighOn,()=>{sighOn=!sighOn;store.set("sigh",sighOn);buildPanel();render()});
+    if(pfView==="micro"){ cols=3; MICRO.forEach(m=>card("micro:"+m.id,m.k,m.f+" Hz · "+m.sec+" s",null,()=>applyMicro(m),"pm pw")); }
+    else { cols=4; PROFILES.forEach(p=>{ card("prof:"+p.id,p.name,tlabel(p.timer),null,()=>applyProfile(p)); $("grid").lastChild.classList.add("pf"); });
+      PSEQ.forEach(p=>{ card("pseq:"+p.id,p.label,tlabel(yTotal(p)),null,()=>applyYoga(p)); $("grid").lastChild.classList.add("pf"); }); }
   } else if(tab==="sol"){
     segs(["Alle"].concat(CATS),catSel+1,i=>{catSel=i-1;buildPanel();applyDim();render()});
     const items=SOL.filter(p=>catSel<0||p.cat===catSel); cols=Math.min(items.length,5);
@@ -734,20 +877,22 @@ function buildPanel(){
   } else if(tab==="yoga"){
     chip("◯ Atemkreis",seqBreath,()=>{seqBreath=!seqBreath;store.set("ybreath",seqBreath);buildPanel();render()});
     chip("🔔 Klangschale",bowlOn,()=>{bowlOn=!bowlOn;store.set("bowl",bowlOn);buildPanel();render()});
-    note("Blende "+XF+" s");
+    chip("💨 Seufzer",sighOn,()=>{sighOn=!sighOn;store.set("sigh",sighOn);buildPanel();render()});
     cols=5; YOGAS.forEach(y=>{ card("yoga:"+y.id,y.name,yTotal(y)+" min",null,()=>applyYoga(y)); $("grid").lastChild.classList.add("py"); });
   }
   $("grid").style.gridTemplateColumns="repeat("+cols+",1fr)";
 }
 function setRead(open){
   readOpen=open;
+  if(open){ if(!dockMin){ autoDock=true; showDock(true); } }          // Erklärung nutzt den Platz: Menü klappt automatisch ein
+  else if(autoDock){ autoDock=false; showDock(dockMin); }              // beim Schliessen wieder wie vorher
   document.querySelector(".fig").hidden=open; document.querySelector(".info").hidden=open; $("read").hidden=!open;
   $("rd").classList.toggle("on",open); $("rd").setAttribute("aria-expanded",String(open));
-  $("rd").textContent=open?"▴ Zurück zur Figur":"ℹ︎ Erklärung lesen ▾";
+  $("rd").setAttribute("aria-label",open?"Zurück zur Figur":"Erklärung lesen"); $("rd").title=open?"Zurück zur Figur":"Erklärung lesen";
   if(open){ $("read").innerHTML=READ[tab](); $("read").scrollTop=0; const cb=$("copyTbl"); if(cb) cb.onclick=copyTable; }
 }
 function setTab(t){
-  tab=t; store.set("tab",t); buildPanel(); drawFigure(); render();
+  lastBreath=""; tab=t; store.set("tab",t); buildPanel(); drawFigure(); render();
   if(readOpen) setRead(true);
 }
 function buildStatic(){
@@ -766,13 +911,157 @@ function applyCustom(){
 /* ---------- Schwungwelle und Atemanimation ---------- */
 const cv=$("wave"), g2=cv.getContext("2d");
 const reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
-let amp=0.1, ph=0, lastT=0, W=0, H=0, lastBreath="", glow=0, shineT=-1, symT=-1, symD=0;
+let crownO=0, crownRise=0, amp=0.1, ph=0, lastT=0, W=0, H=0, lastBreath="", glow=0, shineT=-1, symT=-1, symD=0;
 function startShine(){ // Lichtstreifen nach oben; wenn er oben ankommt, erscheint kurz die Krone (bei jeder Frequenz)
   shineT=0; symT=0; symD=reduce?0:0.9;
+  orbFlash=1; addRipple(performance.now()/1000,1,2.2);   // Kugel: Aufleuchten und eine Welle
 }
 
 function fit(){const r=cv.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);
   W=r.width;H=r.height;cv.width=Math.round(W*d);cv.height=Math.round(H*d);g2.setTransform(d,0,0,d,0,0)}
+function drawBreathGraph(cv,c,bi,bo,p){ // Atemkurve: steigt beim Einatmen, fällt beim Ausatmen, der Punkt zeigt die Stelle
+  if(cv.hidden) cv.hidden=false;
+  cv.parentNode.classList.add("nofreq"); // die Frequenz steht oben und an der Figur schon, hier entfällt sie
+  const d=Math.min(window.devicePixelRatio||1,2), w=cv.clientWidth, h=cv.clientHeight;
+  if(!w||!h) return;
+  if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){ cv.width=Math.round(w*d); cv.height=Math.round(h*d); }
+  const g=cv.getContext("2d"), T=TH(), pad=7, W=w-2*pad, Hh=h-2*pad-8, cyc=bi+bo;
+  const X=t=>pad+W*(t/cyc), Y=v=>pad+8+Hh*(1-v);
+  g.setTransform(d,0,0,d,0,0); g.clearRect(0,0,w,h); g.lineCap="round"; g.lineJoin="round";
+  g.strokeStyle="rgba(255,255,255,.12)"; g.lineWidth=1; g.beginPath(); g.moveTo(pad,Y(0)); g.lineTo(pad+W,Y(0)); g.moveTo(pad,Y(1)); g.lineTo(pad+W,Y(1)); g.stroke();
+  g.font="10px -apple-system,system-ui,sans-serif"; g.fillStyle="rgba(255,255,255,.5)"; g.textBaseline="top";
+  g.textAlign="left"; g.fillText("ein",X(0)+1,0); g.textAlign="right"; g.fillText("aus",X(cyc)-1,0);
+  const path=(t1)=>{ g.beginPath(); for(let i=0;i<=90;i++){ const t=t1*i/90; const x=X(t), y=Y(breathCurve(t,bi,bo)); if(i) g.lineTo(x,y); else g.moveTo(x,y); } };
+  path(cyc); g.strokeStyle=T.c2; g.globalAlpha=.4; g.lineWidth=1.6; g.stroke(); g.globalAlpha=1;
+  // Schweif: hinter dem Punkt blendet die leuchtende Spur nach hinten aus; über den Zyklusanfang hinweg verblasst die Spur des letzten Zyklus am Ende der Kurve
+  const tail=cyc*0.45, N=64;
+  let prev=null;
+  for(let i=0;i<=N;i++){
+    const age=tail*i/N; let t=c-age, wrapped=false; if(t<0){ t+=cyc; wrapped=true; }
+    const pt={x:X(t),y:Y(breathCurve(t,bi,bo)),w:wrapped};
+    if(prev&&prev.w===pt.w){
+      const f=1-i/N, al=Math.pow(f,1.6);
+      g.beginPath(); g.moveTo(prev.x,prev.y); g.lineTo(pt.x,pt.y);
+      g.strokeStyle=T.c; g.globalAlpha=al; g.lineWidth=1+2.2*f; g.shadowColor=T.c; g.shadowBlur=7*al; g.stroke();
+    }
+    prev=pt;
+  }
+  g.globalAlpha=1; g.shadowBlur=0;
+  g.beginPath(); g.arc(X(c),Y(p),4.2,0,Math.PI*2); g.fillStyle="#fff"; g.shadowColor=T.c2; g.shadowBlur=10; g.fill(); g.shadowBlur=0;
+  // Sterne an den Umkehrpunkten: oben Ende des Einatmens, unten Ende des Ausatmens. Sie leuchten auf, wenn der Punkt sie erreicht.
+  const star=(cx,cy,r)=>{ g.beginPath(); for(let i=0;i<10;i++){ const a=-Math.PI/2+i*Math.PI/5, rr=i%2?r*0.45:r; const x=cx+rr*Math.cos(a), y=cy+rr*Math.sin(a); if(i) g.lineTo(x,y); else g.moveTo(x,y); } g.closePath(); };
+  [[bi,1,Math.abs(c-bi)],[0,0,Math.min(c,cyc-c)],[cyc,0,Math.min(c,cyc-c)]].forEach(([t,v,dist])=>{
+    const a=Math.max(0,1-dist/0.5), r=4.2+4.5*a;
+    g.save(); g.globalAlpha=0.5+0.5*a; g.fillStyle=a>0.05?"#fff":T.c2; g.strokeStyle="#fff";
+    g.shadowColor=T.c2; g.shadowBlur=14*a; star(X(t),Y(v),r); g.fill(); g.restore();
+  });
+}
+/* ---------- Kugel: leuchtende Energiekugel, pulsiert mit Atem oder Takt, Fäden und Teilchen bewegen sich im Inneren ---------- */
+let view=store.get("view","fig"); if(!["fig","orb","both"].includes(view)) view="fig";
+const orbCv=$("orb"), og=orbCv.getContext("2d");
+let orbW=0, orbH=0, orbRip=[], orbBeat=0, orbFlash=0, orbLvl=0, orbPrevC=-1, orbIdleRip=0;
+const hexRgb=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
+const rgba=(c,a)=>"rgba("+c[0]+","+c[1]+","+c[2]+","+Math.max(0,Math.min(1,a)).toFixed(3)+")";
+/* Kymatik-Kugel: berechnetes Wellenmuster auf einer Kugel (nachempfunden, keine Messung).
+   Zähligkeit = Quersumme der Frequenz (3, 6 oder 9; sonst aus der Frequenz abgeleitet), Feinheit steigt mit der Frequenz. */
+const RES=120;
+const PAT=document.createElement("canvas"); PAT.width=RES; PAT.height=RES;
+const patG=PAT.getContext("2d"), patImg=patG.createImageData(RES,RES);
+const pU=new Float32Array(RES*RES), pV=new Float32Array(RES*RES), pSH=new Float32Array(RES*RES), pFR=new Float32Array(RES*RES), pSP=new Float32Array(RES*RES), pMK=new Float32Array(RES*RES);
+(function(){ // Kugel-Geometrie einmal vorberechnen: Muster liegt auf der Kugel, am Rand verkürzt; Licht von links oben
+  const L=[-0.4,-0.5,0.77], ln=Math.hypot(L[0],L[1],L[2]); L[0]/=ln; L[1]/=ln; L[2]/=ln;
+  for(let j=0;j<RES;j++) for(let i=0;i<RES;i++){
+    const x=(i+0.5)/RES*2-1, y=(j+0.5)/RES*2-1, r=Math.hypot(x,y), p=j*RES+i;
+    if(r>=1){ pMK[p]=0; continue; }
+    const z=Math.sqrt(1-r*r), th=Math.asin(r), sc=r>0?th/(Math.PI/2)/r:2/Math.PI;
+    pU[p]=x*sc; pV[p]=y*sc;
+    pSH[p]=Math.pow(0.45+0.55*z,1.2); pFR[p]=Math.pow(1-z,2.2);
+    pSP[p]=Math.pow(Math.max(0,x*L[0]+y*L[1]+z*L[2]),24);
+    pMK[p]=Math.min(1,(1-r)*40);
+  }
+})();
+const digitalRoot=n=>{ n=Math.floor(n); while(n>9){ let t=0; while(n>0){ t+=n%10; n=Math.floor(n/10); } n=t; } return n; };
+function cymaParams(){   // Zähligkeit, Wellen vom Mittelpunkt bis zum Rand, Farbe
+  if(kind==="brain"){ const i=Math.max(0,BRAIN.findIndex(b=>b.hz===brainHz)); return {n:3+i,c:2.6+i*0.9,col:null}; }
+  const f=freq, r=digitalRoot(f), n=r%3===0?r:3+(Math.floor(f)%7);
+  const c=Math.max(2.4,Math.min(7.2,2.5+4.5*Math.log(Math.max(f,100)/174)/Math.log(963/174)));
+  const sol=SOL.find(x=>x.f===f);
+  return {n:n,c:c,col:sol?sol.col:null};
+}
+function addRipple(t,s,d){ orbRip.push({t:t,s:s,d:d||2.0}); if(orbRip.length>8) orbRip.shift(); }
+function fitOrb(){ const d=Math.min(window.devicePixelRatio||1,2); orbW=orbCv.clientWidth; orbH=orbCv.clientHeight; orbCv.width=Math.round(orbW*d); orbCv.height=Math.round(orbH*d); og.setTransform(d,0,0,d,0,0); }
+const VICON={
+ fig:'<circle cx="12" cy="6.5" r="3"/><path d="M6 21c0-5 2-8 6-8s6 3 6 8"/>',
+ orb:'<circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="9" opacity=".45"/>',
+ both:'<circle cx="12" cy="12" r="9.5" opacity=".45"/><circle cx="12" cy="9" r="2.4"/><path d="M8 18c0-3 1-5 4-5s4 2 4 5"/>'
+};
+const VNAME={fig:"Figur",orb:"Kugel",both:"Figur mit Kugel"};
+function setView(v){
+  view=v; store.set("view",v);
+  const f=document.querySelector(".fig"); f.classList.remove("v-fig","v-orb","v-both"); f.classList.add("v-"+v);
+  $("vbtn").innerHTML='<svg viewBox="0 0 24 24">'+VICON[v]+'</svg>'; $("vbtn").setAttribute("aria-label","Ansicht wechseln, jetzt: "+VNAME[v]); $("vbtn").title="Ansicht: "+VNAME[v];
+  if(v!=="fig") requestAnimationFrame(fitOrb);
+}
+function drawOrb(tSec,dt,level){
+  if(orbCv.clientWidth!==orbW||orbCv.clientHeight!==orbH) fitOrb();
+  const W=orbW, H=orbH; if(!W||!H) return;
+  const T=TH(), cp=cymaParams(), C=hexRgb(cp.col||T.c), C2=hexRgb(T.c2), g=og, motion=reduce?0:1;
+  // echter Pegel aus der Audio-Ausgabe (bei reinen Tönen gleichmässig, bei Naturklängen, Klangschale und Gong lebendig)
+  let rms=0;
+  if(an&&ctx&&ctx.state==="running"){ an.getFloatTimeDomainData(anBuf); let sum=0; for(let i=0;i<anBuf.length;i++) sum+=anBuf[i]*anBuf[i]; rms=Math.sqrt(sum/anBuf.length); }
+  orbLvl+=(Math.min(1,rms*3)-orbLvl)*Math.min(1,dt*6);
+  // Atem oder ruhiger Eigenpuls
+  let p;
+  if(breathActive()){
+    const [bi,bo]=curBreath(), cyc=bi+bo, c=breathPhase(cyc);
+    p=breathCurve(c,bi,bo);
+    if(orbPrevC>=0&&((orbPrevC<bi&&c>=bi)||c<orbPrevC)) addRipple(tSec,1);   // Umkehrpunkte: Einatmen voll, Ausatmen leer
+    orbPrevC=c;
+  } else {
+    orbPrevC=-1; p=0.5+0.5*Math.sin(tSec/2.2);
+    if(playing&&tSec-orbIdleRip>3.6){ orbIdleRip=tSec; addRipple(tSec,0.7); }
+  }
+  // Takt der Gehirn-Modi (das Auge folgt höchstens etwa drei Takten pro Sekunde)
+  if(playing&&kind==="brain"){ orbBeat+=dt*brainHz/Math.ceil(brainHz/3); if(orbBeat>=1){ orbBeat-=1; addRipple(tSec,0.5,1.2); } }
+  orbFlash=Math.max(0,orbFlash-dt*1.1);
+  const k=(playing?0.62+0.38*Math.min(1,0.4+orbLvl):0.42)*(view==="both"?0.62:1);
+  const R0=Math.min(W,H)*(view==="orb"?0.40:0.29), R=R0*(0.86+0.20*p*(playing?1:0.35)+0.05*orbLvl+0.12*orbFlash), cx=W/2, cy=H/2, TAU=6.2832;
+  // Muster berechnen: N ebene Wellen im Winkel 2π/N, Knotenlinien leuchten
+  const N=cp.n, kk=TAU*cp.c*(0.95+0.10*p), rot=tSec*0.05*motion, cs=[], sn=[], ph=[];
+  for(let j=0;j<N;j++){ const a=rot+TAU*j/N; cs.push(Math.cos(a)); sn.push(Math.sin(a)); ph.push(0.45*Math.sin(tSec*0.7*motion+j*1.7)); }
+  const d=patImg.data, bright=k*(1.05+0.3*orbFlash);
+  for(let q=0;q<RES*RES;q++){
+    const m=pMK[q], o=q*4;
+    if(m===0){ d[o+3]=0; continue; }
+    let sum=0; const u=pU[q], v=pV[q];
+    for(let j=0;j<N;j++) sum+=Math.cos(kk*(u*cs[j]+v*sn[j])+ph[j]);
+    sum/=N;
+    const line=Math.exp(-(sum*sum)/0.035), I=0.95*line+0.22*sum*sum, sh=pSH[q], fr=pFR[q], sp=pSP[q];
+    d[o]=Math.min(255,C[0]*I*sh*1.15+C2[0]*fr*0.7+255*sp*0.45);
+    d[o+1]=Math.min(255,C[1]*I*sh*1.15+C2[1]*fr*0.7+255*sp*0.45);
+    d[o+2]=Math.min(255,C[2]*I*sh*1.15+C2[2]*fr*0.7+255*sp*0.45);
+    d[o+3]=255*m*Math.min(1,(0.2+0.8*I+fr*0.6)*bright);
+  }
+  patG.putImageData(patImg,0,0);
+  g.clearRect(0,0,W,H); g.globalCompositeOperation="lighter";
+  const half=Math.min(W,H)/2-1, Rh=Math.min(R*2.1,half);
+  let gr=g.createRadialGradient(cx,cy,Math.min(R*0.6,Rh*0.5),cx,cy,Rh); gr.addColorStop(0,rgba(C,0.30*k)); gr.addColorStop(1,rgba(C,0));    // Halo (endet vor dem Rand)
+  g.fillStyle=gr; g.beginPath(); g.arc(cx,cy,Rh,0,TAU); g.fill();
+  gr=g.createRadialGradient(cx-R*0.25,cy-R*0.3,R*0.05,cx,cy,R); gr.addColorStop(0,rgba(C2,0.22*k)); gr.addColorStop(1,rgba(C,0.06*k));   // dunkler Kugelkörper unter dem Muster
+  g.fillStyle=gr; g.beginPath(); g.arc(cx,cy,R,0,TAU); g.fill();
+  g.globalCompositeOperation="source-over"; g.imageSmoothingEnabled=true; g.drawImage(PAT,cx-R,cy-R,2*R,2*R); g.globalCompositeOperation="lighter";
+  g.strokeStyle=rgba(C2,0.45*k+0.08); g.lineWidth=1.3; g.shadowColor=rgba(C2,0.9); g.shadowBlur=12; g.beginPath(); g.arc(cx,cy,R,0,TAU); g.stroke(); g.shadowBlur=0;   // Rand
+  orbRip=orbRip.filter(r=>tSec-r.t<r.d);
+  orbRip.forEach(r=>{ const a=(tSec-r.t)/r.d; g.strokeStyle=rgba(C2,(1-a)*0.5*r.s*k); g.lineWidth=1.4; g.beginPath(); g.arc(cx,cy,Math.min(R*(1.02+a*0.55),half),0,TAU); g.stroke(); });   // Wellen
+  if(view==="orb"&&crownO>0.002){   // Krone über der Kugel: leuchtet beim Start kurz auf und blendet wieder aus (wie an der Figur)
+    const cw=R*0.62, ch=cw*0.575, cx0=cx, yb=cy-R*1.04+crownRise*R/150, yt=yb-ch, x0=cx0-cw/2, x1=cx0-cw/4, x3=cx0+cw/4, x4=cx0+cw/2;
+    g.beginPath(); g.moveTo(x0,yb); g.lineTo(x0,yt+ch*0.15); g.lineTo(x1,yt+ch*0.55); g.lineTo(cx0,yt); g.lineTo(x3,yt+ch*0.55); g.lineTo(x4,yt+ch*0.15); g.lineTo(x4,yb); g.closePath();
+    g.moveTo(x0,yb-ch*0.2); g.lineTo(x4,yb-ch*0.2);
+    g.lineJoin="round"; g.shadowColor=rgba(C,0.9); g.shadowBlur=14; g.strokeStyle=rgba(C,0.8*crownO); g.lineWidth=3; g.stroke(); g.shadowBlur=0;
+    g.fillStyle=rgba(C2,0.12*crownO); g.fill(); g.strokeStyle="rgba(255,255,255,"+(0.95*crownO).toFixed(3)+")"; g.lineWidth=1.2; g.stroke();
+  }
+  g.globalCompositeOperation="source-over";
+}
 function frame(t){
   const dt=Math.min((t-lastT)/1000,0.05); lastT=t;
   let level=0;
@@ -815,9 +1104,10 @@ function frame(t){
       symT+=dt; const t=symT-symD, cl=v=>Math.min(Math.max(v,0),1);
       let o=0; if(t<0) o=0; else if(t<0.5) o=t/0.5; else if(t<1.7) o=1; else if(t<2.7) o=1-(t-1.7); else symT=-1;
       const rise=reduce?0:(t<0.5?4*(1-cl(t/0.5)):(t>1.7?-3*cl(t-1.7):0));
+      crownO=o; crownRise=rise;
       crown.style.opacity=o.toFixed(3);
       crown.setAttribute("transform","translate(0,"+rise.toFixed(2)+")");
-    } else crown.style.opacity=0;
+    } else { crown.style.opacity=0; crownO=0; }
   } else symT=-1;
   // Markierte Frequenz an der Figur pulsiert leicht, solange der Ton läuft
   const pu=playing&&!reduce?0.5+0.5*Math.sin(performance.now()/1000*Math.PI):0.4;
@@ -831,23 +1121,28 @@ function frame(t){
   });
   // Atemrhythmus: Aura folgt 4 s ein / 6 s aus
   const au=document.getElementById("aura"), bc=document.getElementById("bc");
+  const bgr=$("bgraph");
+  if(breathWanted()){ if(breathT0===null) breathT0=performance.now(); } else breathT0=null;
   if(breathActive()){
-    const [bi,bo]=curBreath(), c=(performance.now()/1000)%(bi+bo);
-    const p=c<bi?c/bi:1-(c-bi)/bo;
+    const [bi,bo]=curBreath(), c=breathPhase(bi+bo);
+    const p=breathCurve(c,bi,bo);
     if(au) au.style.transform="scale("+(0.9+0.2*p)+")";
     if(bc){ bc.style.transform="scale("+(0.55+0.8*p)+")"; bc.setAttribute("opacity","1"); }
     const txt=c<bi?"Einatmen · "+(bi-Math.floor(c)):"Ausatmen · "+(bi+bo-Math.floor(c));
-    if(txt!==lastBreath){ lastBreath=txt; $("iw").textContent=txt; }
+    if(txt!==lastBreath){ lastBreath=txt; if(breathText()) $("iw").textContent=txt; }
+    drawBreathGraph(bgr,c,bi,bo,p);
   } else {
     if(au) au.style.transform="";
     if(bc) bc.setAttribute("opacity","0");
+    if(bgr){ if(!bgr.hidden) bgr.hidden=true; bgr.parentNode.classList.remove("nofreq"); }
     lastBreath="";
   }
+  if(view!=="fig") drawOrb(t/1000,dt,level);
   requestAnimationFrame(frame);
 }
 
 /* ---------- Teilen und Kopieren ---------- */
-function toast(t){ const e=$("toast"); e.textContent=t; e.hidden=false; clearTimeout(toast.id); toast.id=setTimeout(()=>{e.hidden=true},1800); }
+function toast(t){ const e=$("toast"); e.textContent=t; e.hidden=false; clearTimeout(toast.id); toast.id=setTimeout(()=>{e.hidden=true},Math.max(1800,t.length*60)); }
 async function copyText(t){
   try{ await navigator.clipboard.writeText(t); return true; }catch(e){}
   try{ const a=document.createElement("textarea"); a.value=t; a.style.position="fixed"; a.style.opacity="0"; document.body.append(a); a.select(); const ok=document.execCommand("copy"); a.remove(); return ok; }catch(e){ return false; }
@@ -857,18 +1152,73 @@ async function copyTable(){
   toast(await copyText(txt)?"Übersicht kopiert":"Kopieren nicht möglich");
 }
 async function shareLink(){
-  try{ if(navigator.share){ await navigator.share({title:"Solfeggio",text:"Solfeggio: Frequenzen zum Entspannen",url:SHARE_URL}); return; } }
+  try{ if(navigator.share){ await navigator.share({title:"KingsSolfeggio",text:"KingsSolfeggio: Frequenzen zum Entspannen",url:SHARE_URL}); return; } }
   catch(e){ if(e&&e.name==="AbortError") return; }
   toast(await copyText(SHARE_URL)?"Link kopiert":"Kopieren nicht möglich");
 }
 async function shareImage(){
   try{
     const blob=await (await fetch($("qrImg").src)).blob(), f=new File([blob],"solfeggio-qr.png",{type:"image/png"});
-    if(navigator.canShare&&navigator.canShare({files:[f]})){ await navigator.share({files:[f],title:"Solfeggio QR-Code"}); return; }
+    if(navigator.canShare&&navigator.canShare({files:[f]})){ await navigator.share({files:[f],title:"KingsSolfeggio QR-Code"}); return; }
   }catch(e){ if(e&&e.name==="AbortError") return; }
   const a=document.createElement("a"); a.href=$("qrImg").src; a.download="solfeggio-qr.png"; document.body.append(a); a.click(); a.remove();
 }
-const openShare=o=>{ $("shareModal").hidden=!o; };
+let deferredPrompt=null;
+window.addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); deferredPrompt=e; });
+const isStandalone=()=>window.navigator.standalone===true||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches);
+const SHARE_SVG='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
+function homeHelpHtml(){
+  const ua=navigator.userAgent||"", ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  if(ios){
+    const other=/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
+    return (other?"<p style='margin:0 0 4px'>Am besten in <b>Safari</b> öffnen. Dort:</p>":"")+"<ol><li>Unten auf das Teilen-Symbol "+SHARE_SVG+" tippen</li><li><b>«Zum Home-Bildschirm»</b> wählen (ggf. im Menü nach unten scrollen)</li><li><b>«Hinzufügen»</b> tippen</li></ol><p style='margin:6px 0 0'>Apple erlaubt Webseiten nicht, das selbst auszulösen.</p>";
+  }
+  if(/Android/.test(ua)) return "<ol><li>Browser-Menü (⋮) öffnen</li><li><b>«App installieren»</b> oder <b>«Zum Startbildschirm»</b> wählen</li></ol>";
+  return "<ol><li>Im Browser-Menü oder in der Adressleiste auf <b>«Installieren»</b> bzw. <b>«Zum Startbildschirm hinzufügen»</b> gehen</li></ol>";
+}
+async function addToHome(){
+  if(isStandalone()){ toast("Schon auf dem Home-Bildschirm"); return; }
+  if(deferredPrompt){ const d=deferredPrompt; deferredPrompt=null; try{ d.prompt(); await d.userChoice; }catch(e){} return; }
+  const h=$("a2hHelp"); h.innerHTML=homeHelpHtml(); h.hidden=!h.hidden; $("shareModal").querySelector(".mcard").classList.toggle("help",!h.hidden);
+}
+const openShare=o=>{ $("shareModal").hidden=!o; if(!o){ $("a2hHelp").hidden=true; $("shareModal").querySelector(".mcard").classList.remove("help"); } };
+
+/* ---------- Automatische Aktualisierung ----------
+   Die App prüft beim Öffnen und nach längerer Pause (über 10 Minuten im Hintergrund), ob auf derselben Seite eine neuere Version liegt.
+   Die Anfrage ist bedingt (Revalidierung mit der Kennung der Seite): Ist nichts Neues da, antwortet der Server nur mit «304 unverändert».
+   Gelesen werden nur APP_VERSION und APP_DATE der eigenen index.html, es werden keine Daten gesendet. Läuft gerade ein Ton, wird erst danach neu geladen. */
+const UPDATE_PAUSE_MS=10*60*1000;
+let lastCheck=0, newerVersion=null;
+async function checkUpdate(){
+  if(navigator.onLine===false||location.protocol==="file:") return;
+  lastCheck=Date.now();
+  try{
+    const r=await fetch(location.pathname,{cache:"no-cache"}); if(!r.ok) return;   // no-cache = beim Server nachfragen, ob sich die Seite geändert hat
+    const m=(await r.text()).match(/APP_VERSION="([^"]+)", APP_DATE="([^"]+)"/); if(!m) return;
+    const remote=m[1]+"."+m[2];
+    if(remote===APP_VERSION+"."+APP_DATE){ newerVersion=null; return; }
+    newerVersion=remote; applyUpdate();
+  }catch(e){}
+}
+function applyUpdate(){
+  if(!newerVersion) return;
+  if(playing){ toast("Neue Version bereit. Sie wird nach der Sitzung geladen."); return; }
+  try{ if(sessionStorage.getItem("updTried")===newerVersion) return; sessionStorage.setItem("updTried",newerVersion); }catch(e){}   // verhindert Schleifen
+  toast("Neue Version wird geladen …");
+  setTimeout(()=>location.replace(location.pathname+"?v="+encodeURIComponent(newerVersion)),900);
+}
+if(/^\?(v|c)=/.test(location.search)&&history.replaceState) history.replaceState(null,"",location.pathname);   // Adresse nach dem Neuladen wieder aufräumen
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden&&Date.now()-lastCheck>UPDATE_PAUSE_MS) checkUpdate(); });
+window.addEventListener("online",()=>checkUpdate());
+setTimeout(checkUpdate,4000);
+
+/* ---------- Menü ein- und ausklappen ---------- */
+let dockMin=store.get("dock",false)===true, autoDock=false; // dockMin = gespeicherte Vorgabe; autoDock = vom «i» vorübergehend eingeklappt
+function showDock(min){ // Darstellung ohne zu speichern
+  document.querySelector("main").classList.toggle("min",min);
+  const b=$("dkBtn"); b.textContent=min?"+":"−"; b.setAttribute("aria-expanded",String(!min)); b.setAttribute("aria-label",min?"Menü ausklappen":"Menü einklappen");
+}
+function setDock(min){ autoDock=false; dockMin=min; store.set("dock",min); showDock(min); } // ausdrückliche Wahl: wird gespeichert
 
 /* ---------- Start ---------- */
 buildStatic(); buildPanel(); drawFigure();
@@ -881,15 +1231,18 @@ $("tsel").onchange=e=>{ const v=e.target.value;
   if(v==="auto"){ timerAuto=true; sessMin=null; store.set("tauto",true); if(playing) armTimer(); render(); }
   else { timerAuto=false; store.set("tauto",false); setTimer(Number(v)); } };
 $("cr").textContent="Copyright by S.K. v"+APP_VERSION+"."+APP_DATE;
+window.addEventListener("offline",()=>toast("Ohne Internet: Die App läuft weiter. Seite bitte nicht neu laden."));
+$("dkBtn").onclick=()=>setDock(!document.querySelector("main").classList.contains("min")); showDock(dockMin);
 $("go").onclick=applyCustom;
 $("shareBtn").onclick=()=>openShare(true); $("shClose").onclick=()=>openShare(false);
 $("shareModal").addEventListener("click",e=>{ if(e.target===$("shareModal")) openShare(false); });
-$("qrImg").onclick=shareLink; $("shLink").onclick=shareLink; $("shImg").onclick=shareImage;
+$("shHome").onclick=addToHome; $("qrImg").onclick=shareLink; $("shLink").onclick=shareLink; $("shImg").onclick=shareImage;
 $("rd").onclick=()=>setRead(!readOpen);
 $("custom").addEventListener("keydown",e=>{if(e.key==="Enter")applyCustom()});
 $("custom").addEventListener("input",()=>{$("custom").classList.remove("bad");$("cnote").classList.remove("bad")});
 document.addEventListener("visibilitychange",()=>{ if(!document.hidden&&playing) tick(); });
 window.addEventListener("resize",fit);
+$("vbtn").onclick=()=>setView(view==="fig"?"orb":view==="orb"?"both":"fig"); setView(view);
 fit(); render(); requestAnimationFrame(frame);
 </script>
 </body>

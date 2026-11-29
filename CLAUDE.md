@@ -66,9 +66,9 @@ Knapper Bericht mit:
 
 ## Projektspezifischer Kontext
 
-- Zweck: Native iPhone-App «Solfeggio»: spielt exakte Frequenzen (z. B. 432 Hz) als reinen Sinuston zum Entspannen und Einschlafen; kein Abo, keine Werbung, keine Netzwerkzugriffe, keine Datenerfassung
-- Produktive Hauptdatei/Startpunkt: `Solfeggio.xcodeproj` (Einstieg `Solfeggio/SolfeggioApp.swift`)
-- Build: Xcode 15 oder neuer (macOS), Schema «Solfeggio»; auf Linux nicht baubar
-- Tests: kein automatischer Test; manueller Praxistest nach `docs/TESTING.md`
-- Geschützte Bereiche: `Solfeggio/ToneEngine.swift` (Echtzeit-Render-Callback, Phasenakkumulator) nur mit Praxistest ändern; keine Netzwerk-, Mikrofon- oder Standortfunktionen hinzufügen
-- Versionsschema: Marketing-Version `MAJOR.MINOR` im Xcode-Projekt (`MARKETING_VERSION`), aktuell 1.0
+- Zweck: Web-App «KingsSolfeggio»: spielt exakte Frequenzen als reinen Sinuston zum Entspannen und Einschlafen (Profile, Solfeggio, Gehirn, Engel, Atem, Yoga); keine Konten, keine Werbung, keine Datenerfassung
+- Produktive Hauptdatei/Startpunkt: `docs/index.html` (einzelne Datei, alles inline; dazu `docs/manifest.webmanifest`, `docs/icons/`, `docs/qr/`)
+- Build: kein Build; die Datei wird über GitHub Pages (Ordner `/docs`) ausgeliefert
+- Tests: kein automatischer Test im Repository; manueller Praxistest nach `docs/TESTING.md`, dazu Prüfung im Headless-Browser (Breite und Höhe auf mehreren Gerätebreiten, Spektrum der Töne)
+- Geschützte Bereiche: Tonerzeugung und Signalweg in `docs/index.html` (Abschnitte «Ton», «Yoga-Abfolgen», «Klangschale») nur mit Hör- und Spektrumprüfung ändern; keine Netzwerkanfragen ausser der Versionsprüfung auf derselben Seite, keine Mikrofon- oder Standortfunktionen, keine Drittanbieter-Skripte
+- Versionsschema: `APP_VERSION` (Major.Minor.Patch) und `APP_DATE` (JJJJMMTT) in `docs/index.html`, angezeigt als `v1.12.6.20261129`; einzige Quelle; bei jeder inhaltlichen Änderung erhöhen und in `docs/CHANGELOG.md` eintragen
