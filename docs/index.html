@@ -302,7 +302,7 @@ const MICRO_TABLE=[ // [Mehrwert, Sekunden, Frequenz]
 ];
 const MICRO_HEAD=["Mehrwert (Mikro-Reaktion)","Sekunden","Frequenz"];
 const SHARE_URL="https://sebastiankch.github.io/KingsSolfeggio/";
-const APP_VERSION="1.9.1", APP_DATE="20261129"; // einzige Quelle der Versionsangabe
+const APP_VERSION="1.9.2", APP_DATE="20261129"; // einzige Quelle der Versionsangabe
 const NOTE_END='';
 const VALUE={ // kurzer Mehrwert je Bereich (Nutzen der App, keine Wirkversprechen)
  profile:"Ein Tipp statt Einstellen: Ton, Dauer und Atemrhythmus sind passend gesetzt, du musst nichts abwägen. Dazu kurze Sekunden-Sessions für zwischendurch.",
@@ -817,6 +817,8 @@ function buildPanel(){
 }
 function setRead(open){
   readOpen=open;
+  if(open){ if(!dockMin){ autoDock=true; showDock(true); } }          // Erklärung nutzt den Platz: Menü klappt automatisch ein
+  else if(autoDock){ autoDock=false; showDock(dockMin); }              // beim Schliessen wieder wie vorher
   document.querySelector(".fig").hidden=open; document.querySelector(".info").hidden=open; $("read").hidden=!open;
   $("rd").classList.toggle("on",open); $("rd").setAttribute("aria-expanded",String(open));
   $("rd").setAttribute("aria-label",open?"Zurück zur Figur":"Erklärung lesen"); $("rd").title=open?"Zurück zur Figur":"Erklärung lesen";
@@ -1035,12 +1037,12 @@ setInterval(()=>{ if(!document.hidden&&Date.now()-lastCheck>UPDATE_EVERY_MS) che
 setTimeout(checkUpdate,4000);
 
 /* ---------- Menü ein- und ausklappen ---------- */
-let dockMin=store.get("dock",false)===true;
-function setDock(min){
-  dockMin=min; store.set("dock",min);
+let dockMin=store.get("dock",false)===true, autoDock=false; // dockMin = gespeicherte Vorgabe; autoDock = vom «i» vorübergehend eingeklappt
+function showDock(min){ // Darstellung ohne zu speichern
   document.querySelector("main").classList.toggle("min",min);
   const b=$("dkBtn"); b.textContent=min?"+":"−"; b.setAttribute("aria-expanded",String(!min)); b.setAttribute("aria-label",min?"Menü ausklappen":"Menü einklappen");
 }
+function setDock(min){ autoDock=false; dockMin=min; store.set("dock",min); showDock(min); } // ausdrückliche Wahl: wird gespeichert
 
 /* ---------- Start ---------- */
 buildStatic(); buildPanel(); drawFigure();
@@ -1054,7 +1056,7 @@ $("tsel").onchange=e=>{ const v=e.target.value;
   else { timerAuto=false; store.set("tauto",false); setTimer(Number(v)); } };
 $("cr").textContent="Copyright by S.K. v"+APP_VERSION+"."+APP_DATE;
 window.addEventListener("offline",()=>toast("Ohne Internet: Die App läuft weiter. Seite bitte nicht neu laden."));
-$("dkBtn").onclick=()=>setDock(!dockMin); setDock(dockMin);
+$("dkBtn").onclick=()=>setDock(!document.querySelector("main").classList.contains("min")); showDock(dockMin);
 $("go").onclick=applyCustom;
 $("shareBtn").onclick=()=>openShare(true); $("shClose").onclick=()=>openShare(false);
 $("shareModal").addEventListener("click",e=>{ if(e.target===$("shareModal")) openShare(false); });
