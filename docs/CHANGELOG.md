@@ -4,6 +4,8 @@
 
 ### Hinzugefügt
 
+- 2026-11-29 (Version 1.12.7.20261129): Web-App: Neuer Abschnitt «Die Kugel: was bedeutet sie?» unter «i» in allen sieben Bereichen (Wellenmuster je Frequenz, heilige Geometrie mit 3/6/9 und Kymatik einfach erklärt, Farbe, Bewegung und Aufleuchten beim Start, Hinweis auf nachempfunden statt gemessen). Der bisherige Kugeltext im Absatz «Ansicht» unter «Mehr» entfällt zugunsten dieses Abschnitts (keine Doppelung); der Rest des Absatzes bleibt. Betrifft nur `docs/index.html`. Branch `feature/kugel-erklaerung` von `main` (Stand 1.12.6). Tests: Skriptprüfung, Headless-Browser (Abschnitt in allen sieben Bereichen, kein Überlauf, keine Skriptfehler).
+
 - 2026-11-29 (Version 1.12.6.20261129): Web-App: Unter «i» steht in allen sieben Bereichen der neue Abschnitt «Update-Hinweis»: Die App prüft beim Öffnen und nach längerer Pause, ob es eine neue Version gibt, lädt sich dann selbst neu, aber nie mitten in einer Sitzung; die Version steht im Footer. Bisher stand das nur im Datenschutz-Absatz unter «Mehr». Betrifft nur `docs/index.html`. Tests: Skriptprüfung, Headless-Browser (Abschnitt in allen sieben Bereichen, kein Überlauf, keine Skriptfehler).
 
 - 2026-11-29 (Version 1.12.5.20261129): Web-App: Der Abschnitt «Was hat es mit Solfeggio auf sich?» unter «i» (Solfeggio) übernimmt auf ausdrücklichen Wunsch des Auftraggebers dessen gelieferten Text ohne Einschränkungen und ohne Änderung. Der allgemeine Hinweis unter «Mehr» (kein Heilmittel, nicht wissenschaftlich belegt) bleibt unverändert bestehen. Betrifft nur `docs/index.html`. Tests: Skriptprüfung, Sichtprüfung im Headless-Browser.
