@@ -282,7 +282,7 @@ const MICRO_TABLE=[
 ];
 const MICRO_HEAD=["Sekunden","Frequenz","Zugeordneter Effekt (Mikro-Reaktion)"];
 const SHARE_URL="https://sebastiankch.github.io/KingsSolfeggio/";
-const APP_VERSION="1.7.1", APP_DATE="20261129"; // einzige Quelle der Versionsangabe
+const APP_VERSION="1.7.2", APP_DATE="20261129"; // einzige Quelle der Versionsangabe
 const NOTE_END='';
 const VALUE={ // kurzer Mehrwert je Bereich (Nutzen der App, keine Wirkversprechen)
  profile:"Ein Tipp statt Einstellen: Ton, Dauer und Atemrhythmus sind passend gesetzt, du musst nichts abwägen. Dazu kurze Sekunden-Sessions für zwischendurch.",
@@ -412,6 +412,7 @@ async function play(){
     swapG.gain.cancelScheduledValues(t); swapG.gain.setValueAtTime(0,t); swapG.gain.setValueAtTime(0,t+intro); swapG.gain.linearRampToValueAtTime(1,t+intro+2.5);
     ramp(master.gain,1,0.15); strikeBowl();
   } else { const sh=curTimer()&&curTimer()<1; ramp(swapG.gain,1,0.2); ramp(master.gain,1,sh?0.2:1.0); }
+  breathT0=performance.now()+intro*1000+40; // gleichzeitig mit dem Einsatz der Töne
   playing=true; if(intro) setTimeout(()=>{ if(playing) startShine(); },intro*1000); else startShine();
   armTimer(); introSec=0; birdLoop(); render(); mediaSession();
 }
@@ -497,7 +498,7 @@ function applyYoga(y){
   if(was){ if(hadSeq) stopSeq(0.15); else ramp(swapG.gain,0,0.12); }
   seq=y; profId=null; microId=null; atemSess=false; kind="pure"; freq=y.steps[0].f; sessMin=yTotal(y);
   store.set("kind",kind); store.set("freq",freq);
-  if(was){ clearTimeout(swapId); swapId=setTimeout(()=>{ if(seq===y&&playing) startSeq(false); },170); armTimer(); }
+  if(was){ breathT0=performance.now()+170+40; clearTimeout(swapId); swapId=setTimeout(()=>{ if(seq===y&&playing) startSeq(false); },170); armTimer(); }
   drawFigure(); render(); play();
 }
 function setBrainMode(m){ brainMode=m; store.set("brainMode",m); if(kind==="brain") changeTone(); buildPanel(); render(); }
@@ -631,7 +632,10 @@ function shortMeaning(){
   const p=byF(freq); return p?p.kurz:"";
 }
 const breathCurve=(c,bi,bo)=>c<bi?0.5-0.5*Math.cos(Math.PI*c/bi):0.5+0.5*Math.cos(Math.PI*(c-bi)/bo); // 0 = leer, 1 = voll
-const breathActive=()=>playing&&((!!seq&&seqBreath)||(breathOn&&(tab==="atem"||atemSess||!!profId))); // überall, wo geatmet wird, in jedem Bereich
+let breathT0=null; // Beginn der Atmung in performance.now()-Millisekunden; bei Yoga mit Klangschale erst nach der Einleitung
+const breathWanted=()=>playing&&((!!seq&&seqBreath)||(breathOn&&(tab==="atem"||atemSess||!!profId))); // überall, wo geatmet wird, in jedem Bereich
+const breathActive=()=>breathWanted()&&breathT0!==null&&performance.now()>=breathT0;
+const breathPhase=(cyc)=>((performance.now()-breathT0)/1000)%cyc;
 const breathText=()=>tab==="atem"||tab==="yoga"||tab==="profile"; // nur dort ersetzt «Einatmen · 3» den Infotext
 const curBreath=()=>seq?seq.breath:[BREATH_IN,BREATH_OUT];
 
@@ -684,7 +688,8 @@ function renderInfo(){
   } else if(tab==="atem"){
     ort="Atemarbeit"; th=breathOn?BREATH_IN+" s ein · "+BREATH_OUT+" s aus":"Ruhige Frequenzen"; w="Zum Runterkommen und vor dem Schlafen.";
   } else if(tab==="yoga"){
-    if(seq){ const i=Math.max(seqIdx,0); ort="Yoga · "+seq.name; th="Schritt "+(i+1)+" von "+seq.steps.length; w="Atem "+seq.breath[0]+"/"+seq.breath[1]+" · Überblendung "+XF+" s"; }
+    if(seq){ const i=Math.max(seqIdx,0); ort="Yoga · "+seq.name; th="Schritt "+(i+1)+" von "+seq.steps.length; w="Atem "+seq.breath[0]+"/"+seq.breath[1]+" · Überblendung "+XF+" s";
+      const il=playing&&breathT0!==null?(breathT0-performance.now())/1000:0; if(il>0.3) w="Klangschale · Start in "+Math.ceil(il)+" s"; }
     else { ort="Yoga"; th="Sanfte Abfolge mit Überblendung"; w="Wähle Morgen, Abend, Flow, Tief oder Kurz."; }
   } else { ort="Mehr"; th="Eigene Frequenz, Naturklänge"; w="Stelle eine eigene Frequenz ein und mische Naturklänge dazu."; }
   $("iort").textContent=ort; $("iort").style.color=col; $("ith").textContent=th;
@@ -916,8 +921,9 @@ function frame(t){
   // Atemrhythmus: Aura folgt 4 s ein / 6 s aus
   const au=document.getElementById("aura"), bc=document.getElementById("bc");
   const bgr=$("bgraph");
+  if(breathWanted()){ if(breathT0===null) breathT0=performance.now(); } else breathT0=null;
   if(breathActive()){
-    const [bi,bo]=curBreath(), c=(performance.now()/1000)%(bi+bo);
+    const [bi,bo]=curBreath(), c=breathPhase(bi+bo);
     const p=breathCurve(c,bi,bo);
     if(au) au.style.transform="scale("+(0.9+0.2*p)+")";
     if(bc){ bc.style.transform="scale("+(0.55+0.8*p)+")"; bc.setAttribute("opacity","1"); }
