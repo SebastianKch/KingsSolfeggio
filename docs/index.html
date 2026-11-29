@@ -234,12 +234,15 @@ const ATEM=[{f:174,k:"Erden"},{f:285,k:"Beruhigen"},{f:396,k:"Loslassen"},{f:432
 const YOGA=[285,396,417,528,639,963]; // Punkte an der Figur im Yoga-Tab
 const XF=12; // Überblendung zwischen Tönen in Sekunden
 const YOGAS=[
- {id:"y1",name:"Morgen",breath:[4,4],steps:[{f:396,min:3},{f:417,min:3},{f:528,min:4}]},
- {id:"y2",name:"Abend",breath:[4,8],steps:[{f:432,min:3},{f:396,min:3},{f:285,min:4}]},
- {id:"y3",name:"Flow",breath:[4,6],steps:[{f:396,min:5},{f:528,min:5},{f:639,min:5}]},
- {id:"y4",name:"Tief",breath:[4,8],steps:[{f:285,min:5},{f:417,min:5},{f:963,min:5}]},
- {id:"y5",name:"Kurz",breath:[4,6],steps:[{f:432,min:2},{f:528,min:3}]}
+ {id:"y1",name:"Morgen",idee:"Vom Loslassen über den Wandel zum Wohlgefühl: ein sanfter Start in den Tag. Der gleichmässige Atem 4/4 hält dich wach und ruhig zugleich.",breath:[4,4],steps:[{f:396,min:3},{f:417,min:3},{f:528,min:4}]},
+ {id:"y2",name:"Abend",idee:"Von der Grundruhe über das Loslassen zur Erholung: ein Weg zum Abschalten. Die lange Ausatmung (8 s) wird häufig zum Beruhigen genutzt.",breath:[4,8],steps:[{f:432,min:3},{f:396,min:3},{f:285,min:4}]},
+ {id:"y3",name:"Flow",idee:"Loslassen, Wohlgefühl, Verbundenheit: ein gleichmässiger Fluss für eine längere Übung. Der Atem 4/6 passt zu ruhigen Bewegungen.",breath:[4,6],steps:[{f:396,min:5},{f:528,min:5},{f:639,min:5}]},
+ {id:"y4",name:"Tief",idee:"Von der Erholung über den Wandel zur Weite: ein Weg nach innen und nach oben für eine tiefe Meditation. Lange Ausatmung 4/8.",breath:[4,8],steps:[{f:285,min:5},{f:417,min:5},{f:963,min:5}]},
+ {id:"y5",name:"Kurz",idee:"Erst Ruhe, dann Wohlgefühl: eine kurze Einheit für zwischendurch, wenn wenig Zeit ist.",breath:[4,6],steps:[{f:432,min:2},{f:528,min:3}]}
 ];
+const meanOf=f=>{ const p=SOL.find(x=>x.f===f); return p?p.kurz:(f===432?"Ruhe":""); };
+const meanLong=f=>{ const p=SOL.find(x=>x.f===f); return p?p.thema:(f===432?"Grundstimmung, Ruhe":""); };
+const whenOf=f=>{ const p=SOL.find(x=>x.f===f); return p?p.wann:(f===432?"Allgemein zum Entspannen und Einschlafen.":""); };
 const yTotal=y=>y.steps.reduce((a,x)=>a+x.min,0);
 const NATUR=[{id:"voegel",label:"🐦 Vögel",level:0.9},{id:"wald",label:"🌲 Wald",level:0.9},{id:"wiese",label:"🌾 Wiese",level:0.8}];
 const TABS=[["profile","Profile"],["sol","Solfeggio"],["brain","Gehirn"],["engel","Engel"],["atem","Atem"],["yoga","Yoga"],["more","Mehr"]];
@@ -282,7 +285,7 @@ const MICRO_TABLE=[
 ];
 const MICRO_HEAD=["Sekunden","Frequenz","Zugeordneter Effekt (Mikro-Reaktion)"];
 const SHARE_URL="https://sebastiankch.github.io/KingsSolfeggio/";
-const APP_VERSION="1.7.2", APP_DATE="20261129"; // einzige Quelle der Versionsangabe
+const APP_VERSION="1.7.3", APP_DATE="20261129"; // einzige Quelle der Versionsangabe
 const NOTE_END='';
 const VALUE={ // kurzer Mehrwert je Bereich (Nutzen der App, keine Wirkversprechen)
  profile:"Ein Tipp statt Einstellen: Ton, Dauer und Atemrhythmus sind passend gesetzt, du musst nichts abwägen. Dazu kurze Sekunden-Sessions für zwischendurch.",
@@ -313,6 +316,9 @@ const READ={
  atem:()=>valueHtml('atem')+'<h3>Atemarbeit</h3><p>Ruhige Frequenzen (174, 285, 396, 432 Hz) zum Runterkommen und vor dem Schlafen. Der Rhythmus <b>4 s ein, 6 s aus</b> hat eine längere Ausatmung. Die Aura der Figur folgt dem Rhythmus.</p><ul><li>Bequem sitzen oder liegen</li><li>Ruhig durch die Nase ein, langsam aus</li><li>5 bis 10 Minuten reichen</li><li>Bei Schwindel oder Unwohlsein aufhören</li></ul>'+NOTE_END,
  yoga:()=>valueHtml('yoga')+'<h3>Yoga-Abfolgen</h3><p>Statt einer einzigen Frequenz läuft eine sanfte Abfolge aus zwei bis drei Tönen. Zwischen den Tönen wird '+XF+' Sekunden lang überblendet, ohne abrupten Wechsel. Jeder Ton ist ein reiner Sinus in genau der angegebenen Frequenz.</p><ul>'+
    YOGAS.map(y=>'<li><b>Yoga – '+y.name+' ('+yTotal(y)+' min)</b>: '+y.steps.map(s=>s.f+' Hz ('+s.min+' min)').join(' → ')+', Atem '+y.breath[0]+'/'+y.breath[1]+'</li>').join('')+'</ul>'+
+   '<h3>Warum diese Frequenzen?</h3><p>Jede Abfolge führt von einer Bedeutung zur nächsten, statt einen Ton über die ganze Zeit zu halten. Die Bedeutungen sind überlieferte Zuordnungen:</p><table class="tbl"><tr><th>Frequenz</th><th>Bedeutung</th><th>Wann</th></tr>'+
+   [...new Set(YOGAS.flatMap(y=>y.steps.map(s=>s.f)))].sort((a,b)=>a-b).map(f=>'<tr><td><b>'+f+' Hz</b></td><td>'+meanLong(f)+'</td><td>'+whenOf(f)+'</td></tr>').join('')+'</table>'+
+   '<h3>Die Idee hinter jeder Abfolge</h3><ul>'+YOGAS.map(y=>'<li><b>'+y.name+':</b> '+y.steps.map(s=>meanOf(s.f)).join(' → ')+'. '+y.idee+'</li>').join('')+'</ul>'+
    '<p><b>Atemkreis und Atemkurve:</b> Optional bewegt sich ein Kreis an der Figur mit dem Atem, und eine Kurve neben der Figur steigt beim Einatmen und fällt beim Ausatmen; der Punkt darauf zeigt die aktuelle Stelle (erste Zahl: Sekunden ein, zweite: Sekunden aus). <b>Klangschale:</b> Eine tiefe Klangschale im Tibet-Stil leitet die Sitzung ein und beschliesst sie mit einem Gong. Sie erklingt immer gleich, etwa 6 Sekunden bevor die Yoga-Töne einsetzen, und ist aus Sinustönen nachgebaut. Den Timer stellen die Abfolgen selbst ein; die Einleitung kommt dazu.</p>'+NOTE_END,
  more:()=>valueHtml('more')+'<h3>Mehr</h3><p><b>Eigene Frequenz:</b> 20 bis 20 000 Hz, Komma oder Punkt. Der Ton wird in genau dieser Frequenz als Sinus erzeugt.</p><p><b>Naturklänge:</b> Vögel, Wald und Wiese sind Nachbildungen aus Rauschen und Tönen, keine Aufnahmen. Sie laufen zusammen mit dem Ton und blenden mit dem Timer aus.</p><p><b>Hinweis:</b> Frequenzen sind kein medizinisches Heilmittel, sondern ein Entspannungsinstrument. Zuordnungen sind traditionell oder symbolisch und nicht wissenschaftlich belegt; Gehirnwellen sind EEG-Bänder, keine direkten Heilfrequenzen. Naturklänge sind Nachbildungen.</p><p><b>Datenschutz:</b> Alles läuft auf deinem Gerät. Es werden keine Daten gesendet; gespeichert werden nur deine Einstellungen im Browser.</p>'+OFFLINE_HTML+RICHT_HTML+NOTE_END
 };
@@ -688,7 +694,7 @@ function renderInfo(){
   } else if(tab==="atem"){
     ort="Atemarbeit"; th=breathOn?BREATH_IN+" s ein · "+BREATH_OUT+" s aus":"Ruhige Frequenzen"; w="Zum Runterkommen und vor dem Schlafen.";
   } else if(tab==="yoga"){
-    if(seq){ const i=Math.max(seqIdx,0); ort="Yoga · "+seq.name; th="Schritt "+(i+1)+" von "+seq.steps.length; w="Atem "+seq.breath[0]+"/"+seq.breath[1]+" · Überblendung "+XF+" s";
+    if(seq){ const i=Math.max(seqIdx,0); ort="Yoga · "+seq.name; th="Schritt "+(i+1)+" von "+seq.steps.length+" · "+meanOf(seq.steps[i].f); w="Atem "+seq.breath[0]+"/"+seq.breath[1]+" · Überblendung "+XF+" s";
       const il=playing&&breathT0!==null?(breathT0-performance.now())/1000:0; if(il>0.3) w="Klangschale · Start in "+Math.ceil(il)+" s"; }
     else { ort="Yoga"; th="Sanfte Abfolge mit Überblendung"; w="Wähle Morgen, Abend, Flow, Tief oder Kurz."; }
   } else { ort="Mehr"; th="Eigene Frequenz, Naturklänge"; w="Stelle eine eigene Frequenz ein und mische Naturklänge dazu."; }
