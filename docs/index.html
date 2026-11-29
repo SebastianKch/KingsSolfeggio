@@ -282,7 +282,7 @@ const MICRO_TABLE=[
 ];
 const MICRO_HEAD=["Sekunden","Frequenz","Zugeordneter Effekt (Mikro-Reaktion)"];
 const SHARE_URL="https://sebastiankch.github.io/KingsSolfeggio/";
-const APP_VERSION="1.7.0", APP_DATE="20261129"; // einzige Quelle der Versionsangabe
+const APP_VERSION="1.7.1", APP_DATE="20261129"; // einzige Quelle der Versionsangabe
 const NOTE_END='';
 const VALUE={ // kurzer Mehrwert je Bereich (Nutzen der App, keine Wirkversprechen)
  profile:"Ein Tipp statt Einstellen: Ton, Dauer und Atemrhythmus sind passend gesetzt, du musst nichts abwägen. Dazu kurze Sekunden-Sessions für zwischendurch.",
@@ -834,7 +834,20 @@ function drawBreathGraph(cv,c,bi,bo,p){ // Atemkurve: steigt beim Einatmen, fäl
   g.textAlign="left"; g.fillText("ein",X(0)+1,0); g.textAlign="right"; g.fillText("aus",X(cyc)-1,0);
   const path=(t1)=>{ g.beginPath(); for(let i=0;i<=90;i++){ const t=t1*i/90; const x=X(t), y=Y(breathCurve(t,bi,bo)); if(i) g.lineTo(x,y); else g.moveTo(x,y); } };
   path(cyc); g.strokeStyle=T.c2; g.globalAlpha=.4; g.lineWidth=1.6; g.stroke(); g.globalAlpha=1;
-  path(c); g.strokeStyle=T.c; g.lineWidth=2.6; g.shadowColor=T.c; g.shadowBlur=8; g.stroke(); g.shadowBlur=0;
+  // Schweif: hinter dem Punkt blendet die leuchtende Spur nach hinten aus; über den Zyklusanfang hinweg verblasst die Spur des letzten Zyklus am Ende der Kurve
+  const tail=cyc*0.45, N=64;
+  let prev=null;
+  for(let i=0;i<=N;i++){
+    const age=tail*i/N; let t=c-age, wrapped=false; if(t<0){ t+=cyc; wrapped=true; }
+    const pt={x:X(t),y:Y(breathCurve(t,bi,bo)),w:wrapped};
+    if(prev&&prev.w===pt.w){
+      const f=1-i/N, al=Math.pow(f,1.6);
+      g.beginPath(); g.moveTo(prev.x,prev.y); g.lineTo(pt.x,pt.y);
+      g.strokeStyle=T.c; g.globalAlpha=al; g.lineWidth=1+2.2*f; g.shadowColor=T.c; g.shadowBlur=7*al; g.stroke();
+    }
+    prev=pt;
+  }
+  g.globalAlpha=1; g.shadowBlur=0;
   g.beginPath(); g.arc(X(c),Y(p),4.2,0,Math.PI*2); g.fillStyle="#fff"; g.shadowColor=T.c2; g.shadowBlur=10; g.fill(); g.shadowBlur=0;
   // Sterne an den Umkehrpunkten: oben Ende des Einatmens, unten Ende des Ausatmens. Sie leuchten auf, wenn der Punkt sie erreicht.
   const star=(cx,cy,r)=>{ g.beginPath(); for(let i=0;i<10;i++){ const a=-Math.PI/2+i*Math.PI/5, rr=i%2?r*0.45:r; const x=cx+rr*Math.cos(a), y=cy+rr*Math.sin(a); if(i) g.lineTo(x,y); else g.moveTo(x,y); } g.closePath(); };
