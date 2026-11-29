@@ -1,26 +1,37 @@
-# GitHub Claude Safe Template
+# Solfeggio
 
-Standardvorlage für neue GitHub-Projekte mit Claude Code.
+Native iPhone-App (SwiftUI, iOS 17+), die exakte Frequenzen als reinen Sinuston abspielt, zum Entspannen und Einschlafen.
 
-## Ziele
+- Presets: 174, 285, 396, 417, 432, 528, 639, 741, 852, 963 Hz
+- Eigene Frequenz von 20 bis 20 000 Hz (Komma oder Punkt)
+- Lautstärke, Timer (15/30/45/60/90 Minuten oder Endlos) mit 30 Sekunden Fade-out
+- Läuft bei gesperrtem Bildschirm weiter, Steuerung über den Sperrbildschirm
+- Kein Abo, keine Werbung, keine externen Dienste, keine Netzwerkanfragen, keine Datenerfassung, nur Apple-Frameworks
 
-- jederzeitiger Restore auf den letzten geprüften Stand
-- Änderungen nur nachvollziehbar und versioniert
-- tokenoptimierte Claude-Code-Arbeit ohne Qualitätsverlust
-- klare Trennung zwischen globalen und projektspezifischen Regeln
-- keine unbeabsichtigten Commits, Pushes oder destruktiven Git-Aktionen
+Frequenzen sind kein medizinisches Heilmittel, sondern ein Entspannungsinstrument.
 
-## Neues Projekt starten
+## Web-App (ohne Xcode, direkt im iPhone-Safari)
 
-1. Dieses Repository in GitHub unter **Settings > General > Template repository** als Vorlage markieren.
-2. Über **Use this template** ein neues Repository erzeugen.
-3. `PROJECT_SETUP.md` vollständig abarbeiten.
-4. Projektdaten in `docs/ACTIVE_VERSION.md`, `docs/ARCHITECTURE.md` und `CLAUDE.md` ergänzen.
-5. Den funktionierenden Ausgangsstand committen und pushen.
-6. Einen geprüften Restore-Tag anlegen, bevor die erste grössere Änderung beginnt.
+`docs/index.html` ist eine einzelne Seite mit gleichem Umfang (Presets, eigene Frequenz, Lautstärke, Timer mit Fade-out, Sinus per Web Audio). Sie wird über GitHub Pages ausgeliefert (Einstellung: *Settings → Pages → Branch wählen, Ordner `/docs`*). Auf dem iPhone den Link in Safari öffnen, *Teilen → Zum Home-Bildschirm*. Bei gesperrtem Bildschirm kann Safari den Ton beenden; das ist nicht garantiert.
 
-## Verbindliches Arbeitsprinzip
+QR-Code zum Verteilen der Web-App: `docs/qr/` (Logo in der Mitte, Inhalt ist der Seitenlink).
 
-Der letzte geprüfte Stand bleibt erhalten. Neue Arbeiten erfolgen auf einem separaten Branch oder Worktree. Bereits gepushte Fehler werden per `git revert` rückgängig gemacht, nicht per Force-Push oder Umschreiben der Historie.
+## Aufbau
 
-Siehe `docs/RESTORE.md` und `CLAUDE.md`.
+| Pfad | Inhalt |
+|---|---|
+| `Solfeggio.xcodeproj` | Xcode-Projekt |
+| `Solfeggio/` | Quellcode, `Info.plist`, Assets |
+| `docs/INSTALLATION.md` | Anleitung: kostenlos mit eigener Apple-ID aufs iPhone installieren, Testen |
+| `docs/ARCHITECTURE.md` | Architektur |
+| `docs/` | übrige Projektdokumente (Changelog, Restore, Tests, Entscheidungen) |
+
+## Schnellstart
+
+1. `Solfeggio.xcodeproj` in Xcode öffnen.
+2. Unter *Signing & Capabilities* das eigene Team wählen und die Bundle-ID eindeutig machen.
+3. iPhone anschliessen, als Ziel wählen, Run (⌘R).
+
+Details: `docs/INSTALLATION.md`.
+
+Arbeitsregeln für Claude Code: `CLAUDE.md`. Wiederherstellung: `docs/RESTORE.md`.

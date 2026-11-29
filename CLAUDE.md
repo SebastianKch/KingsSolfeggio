@@ -66,9 +66,9 @@ Knapper Bericht mit:
 
 ## Projektspezifischer Kontext
 
-- Zweck: `[PROJEKTZWECK]`
-- Produktive Hauptdatei/Startpunkt: `[HAUPTDATEI_ODER_STARTPUNKT]`
-- Build: `[BUILD_BEFEHL_ODER_KEIN_BUILD]`
-- Tests: `[TEST_BEFEHL]`
-- Geschützte Bereiche: `[GESCHUETZTE_BEREICHE]`
-- Versionsschema: `[VERSIONSSCHEMA]`
+- Zweck: Native iPhone-App «Solfeggio»: spielt exakte Frequenzen (z. B. 432 Hz) als reinen Sinuston zum Entspannen und Einschlafen; kein Abo, keine Werbung, keine Netzwerkzugriffe, keine Datenerfassung
+- Produktive Hauptdatei/Startpunkt: `Solfeggio.xcodeproj` (Einstieg `Solfeggio/SolfeggioApp.swift`)
+- Build: Xcode 15 oder neuer (macOS), Schema «Solfeggio»; auf Linux nicht baubar
+- Tests: kein automatischer Test; manueller Praxistest nach `docs/TESTING.md`
+- Geschützte Bereiche: `Solfeggio/ToneEngine.swift` (Echtzeit-Render-Callback, Phasenakkumulator) nur mit Praxistest ändern; keine Netzwerk-, Mikrofon- oder Standortfunktionen hinzufügen
+- Versionsschema: Marketing-Version `MAJOR.MINOR` im Xcode-Projekt (`MARKETING_VERSION`), aktuell 1.0
