@@ -10,6 +10,7 @@ Diese Datei gilt für dieses Repository. Globale persönliche Regeln in `~/.clau
 - Behandle Folgeaufträge als Delta; wiederhole keine bekannten Anforderungen, Analysen oder Testergebnisse.
 - Ändere nur betroffene Dateien und führe nur notwendige Tests aus. Technische Tiefe, Qualität und Sicherheit dürfen nicht reduziert werden.
 - Setze keine unbeauftragten Funktionen, Bereinigungen oder Architekturumbauten um.
+- Entferne oder überschreibe bestehendes Verhalten und Standardwerte nie stillschweigend. Erweiterungen kommen zusätzlich; was vorher galt (zum Beispiel die eigene Dauer einer Sitzung), bleibt der Standard. Eine bewusste Änderung am Bestehenden nur auf ausdrücklichen Auftrag und im Changelog benannt.
 - Der Arbeitsumfang bleibt proportional zu Risiko und Tragweite. Setze kleine, eindeutige, risikoarme Änderungen direkt um, frage bereits beantwortete Entscheidungen nicht erneut ab, aktualisiere Architektur-, Hilfe-, Handbuch- und Changelog-Dokumentation nur, wenn sie sachlich betroffen ist, und teste gezielt statt pauschal. Sicherheits-, Qualitäts- und Restore-Regeln bleiben davon unberührt.
 
 ## Wiederherstellbarkeit
@@ -71,4 +72,4 @@ Knapper Bericht mit:
 - Build: kein Build; die Datei wird über GitHub Pages (Ordner `/docs`) ausgeliefert
 - Tests: kein automatischer Test im Repository; manueller Praxistest nach `docs/TESTING.md`, dazu Prüfung im Headless-Browser (Breite und Höhe auf mehreren Gerätebreiten, Spektrum der Töne)
 - Geschützte Bereiche: Tonerzeugung und Signalweg in `docs/index.html` (Abschnitte «Ton», «Yoga-Abfolgen», «Klangschale») nur mit Hör- und Spektrumprüfung ändern; keine Netzwerkanfragen ausser der Versionsprüfung auf derselben Seite, keine Mikrofon- oder Standortfunktionen, keine Drittanbieter-Skripte
-- Versionsschema: `APP_VERSION` (Major.Minor.Patch) und `APP_DATE` (JJJJMMTT) in `docs/index.html`, angezeigt als `v1.13.4.20261129`; einzige Quelle; bei jeder inhaltlichen Änderung erhöhen und in `docs/CHANGELOG.md` eintragen
+- Versionsschema: `APP_VERSION` (Major.Minor.Patch) und `APP_DATE` (JJJJMMTT) in `docs/index.html`, angezeigt als `v1.13.5.20261129`; einzige Quelle; bei jeder inhaltlichen Änderung erhöhen und in `docs/CHANGELOG.md` eintragen
