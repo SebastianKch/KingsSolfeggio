@@ -309,7 +309,7 @@ const PSEQ=[ // Reisen mit Phasen (laufen wie die Yoga-Abfolgen mit Überblendun
   steps:[{f:396,min:2,name:"Loslassen",zweck:"Druck und Anspannung abgeben"},{f:417,min:2,name:"Wandel",zweck:"Veränderung zulassen"},{f:528,min:2,name:"Wohlgefühl",zweck:"Leichtigkeit und gute Stimmung"},{f:639,min:2,name:"Verbundenheit",zweck:"Nähe und Ruhe"}]}
 ];
 const MICRO=[
- {id:"mreset",f:528,sec:22,k:"Reset Brain",hz:"mehrstimmig",pad:true,e:"Mehrstimmiger Klangteppich zum mentalen Neustart: tiefer Grundton, Töne im Goldenen Schnitt über 528, 432 und 369 Hz. Mit Kopfhörern oder guten Lautsprechern, die tiefen Töne geben kleine Lautsprecher kaum wieder"},
+ {id:"mreset",f:528,sec:22,k:"Reset Brain",hz:"mehrstimmig",pad:true,e:"Mehrstimmiger Klangteppich zum mentalen Neustart: 16 Töne im Goldenen Schnitt von 18 bis 5856 Hz. Läuft 22 Sekunden, mit Timer-Zeit oder «🔁 Schleife» länger"},
  {id:"mgod",f:963,sec:15,k:"God Frequency",e:"Kurzer Impuls für Weite und Aufmerksamkeit. Bezeichnung: Pineal Gland Activation"},
  {id:"m417",f:417,sec:5,k:"Reset",e:"Gedankenstopp, Unterbrechung des inneren Dialogs"},
  {id:"m528",f:528,sec:10,k:"Release",e:"Emotionaler Mini-Release, leichte Beruhigung, harmonisierender Impuls"},
@@ -317,7 +317,7 @@ const MICRO=[
  {id:"m741",f:741,sec:10,k:"Clear Mind",e:"Reinigungs- oder «Clear-Mind»-Impuls, kurze mentale Ordnung"}
 ];
 const MICRO_TABLE=[ // [Mehrwert, Sekunden, Frequenz]
- ["Mentaler Neustart (Reset Brain): mehrstimmiger Klangteppich mit tiefem Grundton und Tönen im Goldenen Schnitt","22 s","528 · 432 · 369 Hz und mehr"],
+ ["Mentaler Neustart (Reset Brain): mehrstimmiger Klangteppich mit tiefem Grundton und Tönen im Goldenen Schnitt","22 s oder Timer-Zeit","16 Töne: 18 bis 5856 Hz"],
  ["Kurzer Impuls für Weite und Aufmerksamkeit (Bezeichnung: God Frequency, Pineal Gland Activation)","15 s","963 Hz"],
  ["Gedankenstopp, Unterbrechung des inneren Dialogs","3–6 s","417 Hz (Reset)"],
  ["Emotionaler Mini-Release, leichte Beruhigung, harmonisierender Impuls","5–12 s","528 Hz"],
@@ -326,7 +326,7 @@ const MICRO_TABLE=[ // [Mehrwert, Sekunden, Frequenz]
 ];
 const MICRO_HEAD=["Mehrwert (Mikro-Reaktion)","Sekunden","Frequenz"];
 const SHARE_URL="https://sebastiankch.github.io/KingsSolfeggio/";
-const APP_VERSION="1.13.0", APP_DATE="20261129"; // einzige Quelle der Versionsangabe
+const APP_VERSION="1.13.4", APP_DATE="20261129"; // einzige Quelle der Versionsangabe
 const NOTE_END='';
 const VALUE={ // kurzer Mehrwert je Bereich (Nutzen der App, keine Wirkversprechen)
  profile:"Ein Tipp statt Einstellen: Ton, Dauer und Atemrhythmus sind passend gesetzt, du musst nichts abwägen. Dazu zwei Reisen mit Phasen zum Loslassen und kurze Sekunden-Sessions für zwischendurch.",
@@ -338,7 +338,7 @@ const VALUE={ // kurzer Mehrwert je Bereich (Nutzen der App, keine Wirkversprech
  more:"Eigene Frequenz, Naturklänge und Timer an einem Ort, alles auf deinem Gerät und ohne Konto."
 };
 const SW_TAB={ // Schalter des jeweiligen Bereichs
- profile:['<b>Profile | Sekunden:</b> wechselt zwischen den Profilen mit den beiden Reisen und den sechs Sekunden-Sessions.','<b>💨 Seufzer</b> (bei den Profilen): ein leiser, langer Ausatemton bei den Reisen und im Yoga. An: er erklingt, aus: nicht.','<b>Karte nochmals tippen:</b> stoppt die laufende Sitzung.'],
+ profile:['<b>Profile | Sekunden:</b> wechselt zwischen den Profilen mit den beiden Reisen und den sechs Sekunden-Sessions.','<b>🔁 Schleife</b> (bei den Sekunden-Sessions): «Reset Brain» läuft nicht nur 22 Sekunden, sondern wiederholt seinen 16-Sekunden-Ablauf so lange, wie der Timer läuft (Auto oder deine Zeit). Wählst du eine feste Zeit, läuft er in dieser Zeit durch, auch ohne «Schleife». Aus und Auto: 22 Sekunden.','<b>💨 Seufzer</b> (bei den Profilen): ein leiser, langer Ausatemton bei den Reisen und im Yoga. An: er erklingt, aus: nicht.','<b>Karte nochmals tippen:</b> stoppt die laufende Sitzung.'],
  sol:['<b>Alle · Einschlafen · Ausgleich · Fokus:</b> zeigt alle neun Frequenzen oder nur eine Gruppe; an der Figur werden die anderen Punkte abgeblendet.','<b>Punkt an der Figur tippen:</b> spielt dieselbe Frequenz wie die Karte, nochmals tippen stoppt.'],
  brain:['<b>Binaural · Kopfhörer:</b> links 200 Hz, rechts 200 Hz plus Bandfrequenz; der Unterschied ergibt den Takt (Kopfhörer nötig).','<b>Isochron · Lautsprecher:</b> der 200-Hz-Ton pulsiert im Takt des Bandes, das geht auch über Lautsprecher. Der Wechsel gilt sofort.'],
  engel:['Hier gibt es keine eigenen Schalter: Karte tippen startet, nochmals tippen stoppt.'],
@@ -506,7 +506,7 @@ function applyProfile(p){
   if(p.tone.k==="brain"){ kind="brain"; brainHz=p.tone.hz; brainMode=p.tone.mode; } else { kind="pure"; freq=p.tone.f; }
   store.set("kind",kind); store.set("freq",freq); store.set("brainHz",brainHz); store.set("brainMode",brainMode);
   breathOn=p.breath; store.set("breath",breathOn);
-  sessMin=p.timer; microId=null;
+  sessMin=timerAuto?p.timer:null; microId=null;   // eine selbst gewählte feste Zeit gilt auch für Profile
   wantBowl=!!p.bowl;
   if(playing){ changeTone(()=>{ if(p.bowl) strikeBowl(); }); armTimer(); }
   drawFigure(); buildPanel(); render(); play();
@@ -515,40 +515,82 @@ function applyMicro(m){
   if(playing&&microId===m.id){ pause(); return; }
   if(seq){ stopSeq(0.15); seq=null; }
   const wasPad=padOn; padOn=!!m.pad; if(wasPad&&!padOn) stopPad(0.15);
-  microId=m.id; profId=null; atemSess=false; kind="pure"; freq=m.f; sessMin=m.sec/60;
+  microId=m.id; profId=null; atemSess=false; kind="pure"; freq=m.f; sessMin=(m.pad?padTimed():!timerAuto)?null:m.sec/60;   // eine selbst gewählte feste Zeit gilt für alle Sekunden-Sessions
   store.set("kind",kind); store.set("freq",freq);
   if(playing&&padOn){ ramp(swapG.gain,0,0.12); clearTimeout(swapId); swapId=setTimeout(()=>{ if(padOn&&playing) startPad(); },170); armTimer(); }
   else if(playing){ changeTone(); armTimer(); }
   render(); play();
 }
-/* ---------- Klangteppich «Reset Brain» (mehrere Sinustöne gleichzeitig mit Verlauf) ----------
-   Frequenzen und Verläufe stammen aus der Analyse der Referenzaufnahme des Auftraggebers (22 s): ein Teppich aus
-   369, 432 und 528 Hz, ein tiefer Grundton (29,42 Hz) und Töne im Goldenen Schnitt (47,59 · 77,03 · 124,61 Hz sowie
-   2236,65 · 3618,96 Hz), die nacheinander einsetzen und gemeinsam ausklingen. Amplituden relativ (Spitze 0,85), Weg: Oszillator -> Gain -> toneG. */
-const PAD={len:22,k:1.4,tones:[
- [369,[[0,0],[0.3,.0136],[22,.0136]]], [432,[[0,0],[0.3,.0136],[22,.0136]]], [528,[[0,0],[0.3,.026],[22,.026]]],
- [29.42,[[0,0],[2.6,.043],[22,.043]]],
- [3618.96,[[0,0],[3.1,0],[3.5,.069],[8.7,.069],[10,.037],[11,.024],[12,.014],[13,.0098],[14,.007],[15.5,.0034],[15.7,0],[19.1,0],[19.5,.069],[22,.069]]],
- [2236.65,[[0,0],[4.1,0],[4.5,.061],[9.8,.061],[10.5,.0435],[11,.0354],[11.5,.026],[12,.0208],[13,.0152],[14,.0107],[15,.0047],[15.7,0],[20.1,0],[20.5,.061],[22,.061]]],
- [124.61,[[0,0],[9.1,0],[9.45,.087],[10.5,.083],[11,.082],[11.5,.0655],[12,.0475],[12.5,.0354],[13,.0266],[13.5,.0204],[14,.0142],[15,.0074],[15.7,0]]],
- [77.03,[[0,0],[10.15,0],[10.45,.225],[11.2,.21],[12,.199],[12.5,.143],[13,.1],[13.5,.072],[14,.05],[15,.0236],[15.7,0]]],
- [47.59,[[0,0],[11.15,0],[11.45,.206],[12.8,.229],[13,.223],[13.5,.154],[14,.086],[14.5,.048],[15,.0265],[15.7,0]]]
+/* ---------- Klangteppich «Reset Brain» (16 Sinustöne gleichzeitig mit Verlauf, als Schleife) ----------
+   Frequenzen und Verläufe stammen aus der Analyse der Referenzaufnahme des Auftraggebers (22 s, Spektrum bis 8 kHz):
+   Teppich 369, 432, 520 und 528 Hz (520/528 Hz ergeben eine Schwebung von 8 Hz), Grundtöne 18,19 und 29,42 Hz, dazu eine Kette im
+   Goldenen Schnitt (Faktor 1,618): 18,19 · 29,42 · 47,61 · 77,04 · 124,63 · 201,68 · 326,32 · 528 · 854,32 · 1382,32 · 2236,65 · 3618,96 · 5855,64 Hz.
+   Aufbau: Einblenden (intro, 2,5 s), dann ein Ablauf von 16 s (body), der sich wiederholt: ein Ton nach dem anderen setzt ein (von hoch nach tief),
+   alle klingen gemeinsam aus. Einträge: [Frequenz, Verlauf intro, Verlauf body], Verlauf = [Sekunde, Amplitude in Tausendstel], stückweise linear.
+   Weg: Oszillator -> Gain -> toneG; die Abfolge wird auf der Audio-Uhr vorausgeplant (6 Minuten Vorlauf, Nachplanung alle 15 s). */
+const sessDefault=()=>{ if(seq) return yTotal(seq); if(microId){ const m=MICRO.find(x=>x.id===microId); return m?((m.pad&&padLong)?null:m.sec/60):null; } if(profId){ const q=PROFILES.find(x=>x.id===profId); return q?q.timer:null; } return null; };   // eigene Dauer der Sitzung
+const padTimed=()=>padLong||!timerAuto;   // eigene Zeit gewählt oder Schleife an: Dauer nach Timer, sonst 22 s wie die Referenz
+const PAD={intro:2.5,body:16,k:1.2,tones:[
+ [18.19,[[0,3.8],[0.8,6.2],[1.5,11.1],[2.2,19.2],[2.5,24.4]],[[0,24.4],[8.5,25.5],[8.6,25.1],[8.9,16.4],[9.3,22.2],[9.6,19.9],[11.2,25.3],[16,25.3]]],
+ [29.42,[[0,4.5],[0.1,8.1],[0.9,13.6],[1.6,22.2],[2.5,41.7]],[[0,41.7],[7.3,43],[8.2,40.9],[8.4,38.3],[8.7,42.2],[9,33.9],[9.3,37.4],[9.6,34.2],[9.8,37.6],[10.6,36.8],[10.9,41.2],[11.6,43.2],[16,42.9]]],
+ [47.61,[[0,0.7],[2.5,0.2]],[[0,0.2],[8.5,2.6],[8.8,17.6],[8.9,127],[9,213.7],[9.1,201.5],[9.7,208.1],[10.3,227.9],[10.8,214.6],[11.4,110.2],[11.9,60.7],[12.4,33.6],[13.1,18.5],[13.3,1.6],[16,0.5]]],
+ [77.04,[[0,0.5],[2.5,0.3]],[[0,0.3],[7.7,4.5],[7.8,8.6],[7.9,37],[8,210.2],[8.2,227.1],[8.3,216.9],[8.8,229.6],[8.9,199.2],[9.5,207.9],[10.7,95.1],[12,37.3],[13.1,17.1],[13.3,1.2],[16,0.4]]],
+ [124.63,[[0,0.3],[2.5,0.1]],[[0,0.1],[6.7,1.2],[6.8,3],[7,87.7],[7.6,84.8],[7.7,88.6],[8,79],[8.8,83.9],[9.1,65],[9.8,42.3],[11.5,15.3],[13.3,0.2],[16,0.2]]],
+ [201.68,[[0,0.3],[2.5,0]],[[0,0],[5.8,0.6],[6,29.7],[6.6,29.3],[6.8,32.3],[6.9,27.1],[7,30.1],[7.3,28.7],[7.5,31.1],[8,26.7],[8.1,30.2],[8.3,27.1],[8.8,30],[8.9,24.9],[9.8,13.9],[10.5,8.7],[11.7,4],[13.3,0.1],[16,0]]],
+ [326.32,[[0,0.6],[2.5,0.1]],[[0,0.1],[4.7,0.4],[4.8,3.4],[4.9,29.7],[5.5,30.4],[5.6,28.7],[5.7,30.7],[5.9,29.2],[6,31.1],[6.7,30],[6.9,31.9],[7,29.3],[7.3,31.7],[7.4,29.4],[8.3,27.5],[8.4,29.2],[8.6,26.9],[8.8,28.8],[9.5,16.8],[10.7,8.2],[13.3,0.1],[16,0.1]]],
+ [369,[[0,3.2],[0.1,15.2],[0.3,13.5],[2.5,13.3]],[[0,13.3],[4.8,14.3],[6.9,12.5],[7.1,14.3],[7.2,12.2],[7.8,13.5],[8,11.6],[9.1,11],[11.5,13.8],[16,13.6]]],
+ [432,[[0,3.4],[0.1,13.7],[2.5,13.7]],[[0,13.7],[6.5,13],[6.9,14.6],[7.5,12.6],[8.7,13.2],[8.9,9.5],[11,13.6],[16,13.4]]],
+ [520,[[0,6.8],[0.1,19.3],[0.2,25.2],[0.3,22.9],[0.5,24.2],[2.5,23.9]],[[0,23.9],[3,24.5],[3.4,22.7],[4,24.6],[4.2,22.3],[7.4,24.7],[9.1,20],[12.1,24.4],[12.3,22.8],[16,23.9]]],
+ [528,[[0,8.1],[0.1,20],[0.2,26.6],[2.5,25.9]],[[0,25.9],[3,26.5],[4.1,24],[4.3,26.2],[5.6,26.7],[6.2,24.1],[6.8,26.8],[7.3,24.9],[7.7,26.7],[8.3,22.9],[8.7,24.9],[9,20.9],[11.2,26.2],[16,26]]],
+ [854.32,[[0,0.1],[2.5,0]],[[0,0],[3.7,0.3],[3.8,0.9],[3.9,24.3],[4,30.7],[6.2,29.9],[7.2,32.6],[7.3,30],[7.6,31.5],[8.3,28.3],[8.8,29.8],[8.9,26],[10,14.1],[11.7,5.2],[13.3,0],[16,0]]],
+ [1382.32,[[0,0.1],[2.5,0]],[[0,0],[2.8,0.3],[3,20.3],[3.2,21.4],[5,19.1],[5.9,21.3],[6.3,19],[6.5,22.1],[6.6,19.7],[8.1,19.5],[8.8,14.8],[8.9,11.8],[10.8,5.5],[12.5,3.3],[13.3,0],[16,0]]],
+ [2236.65,[[0,0.6],[2.5,0.1]],[[0,0.1],[1.8,0.6],[1.9,24.8],[2,61.1],[5.7,62.8],[5.8,59.6],[6,62.5],[6.7,59.9],[7,63.3],[7.6,57],[8.3,38],[8.8,34.1],[8.9,27.5],[9.6,20.9],[13.3,0],[16,0]]],
+ [3618.96,[[0,0.4],[2.5,0]],[[0,0],[0.8,0.5],[0.9,48.8],[1,67.6],[3.8,70.3],[5.3,67],[6,70],[7.8,34],[9.2,15.5],[13.1,3.6],[13.3,0],[16,0.1]]],
+ [5855.64,[[0,0.1],[2.3,0.3],[2.4,30.4],[2.5,50.4]],[[0,50.4],[4.2,51.2],[5.1,33.5],[5.4,31.2],[5.5,27],[7.9,8.9],[9.2,4.5],[13.7,0],[15.8,0.2],[16,50.5]]]
 ]};
-let padNodes=[], padOn=false;
+let padNodes=[], padOn=false, padT0=0, padEnd=0, padTimer=null, padLong=store.get("padlong",false);
 function stopPad(sec){
+  clearInterval(padTimer); padTimer=null;
   if(!padNodes.length||!ctx)return;
   const now=ctx.currentTime, d=Math.max(sec,0.01), nodes=padNodes; padNodes=[];
   nodes.forEach(n=>{ const v=n.g.gain.value; n.g.gain.cancelScheduledValues(now); n.g.gain.setValueAtTime(v,now); n.g.gain.linearRampToValueAtTime(0,now+d); try{ n.o.stop(now+d+0.05); }catch(e){} });
+}
+function padFill(){   // plant die nächsten Abläufe vor (nur solange der Teppich läuft)
+  if(!padNodes.length||!ctx)return;
+  const horizon=ctx.currentTime+360;
+  while(padEnd<horizon){
+    const tb=padEnd;
+    PAD.tones.forEach(([f,ip,bp],i)=>{ const gp=padNodes[i].g.gain; bp.forEach(([t,a],j)=>{ const v=a*PAD.k/1000; if(j===0) gp.setValueAtTime(v,tb+t); else gp.linearRampToValueAtTime(v,tb+t); }); });
+    padEnd+=PAD.body;
+  }
 }
 function startPad(){
   stopPad(0);
   const now=ctx.currentTime, t0=now+0.04;
   swapG.gain.cancelScheduledValues(now); swapG.gain.setValueAtTime(0,now);
-  PAD.tones.forEach(([f,pts])=>{
+  PAD.tones.forEach(([f,ip])=>{
     const o=ctx.createOscillator(), g=ctx.createGain(); o.type="sine"; o.frequency.value=f; g.gain.value=0; o.connect(g); g.connect(toneG);
-    pts.forEach(([t,a],i)=>{ if(i===0) g.gain.setValueAtTime(a*PAD.k,t0+t); else g.gain.linearRampToValueAtTime(a*PAD.k,t0+t); });
-    o.start(t0); o.stop(t0+PAD.len+0.1); padNodes.push({o,g});
+    ip.forEach(([t,a],i)=>{ const v=a*PAD.k/1000; if(i===0) g.gain.setValueAtTime(v,t0+t); else g.gain.linearRampToValueAtTime(v,t0+t); });
+    o.start(t0); padNodes.push({o,g});
   });
+  padT0=t0; padEnd=t0+PAD.intro; padFill(); padTimer=setInterval(padFill,15000);
+}
+/* Kugel folgt dem Klangteppich: Schwerpunkt der gerade klingenden Kette (Wellenzahl) und zuletzt eingesetzter Ton (Zähligkeit) */
+const PAD_CHAIN=[47.61,77.04,124.63,201.68,326.32,854.32,1382.32,2236.65,3618.96,5855.64];
+let padFocN=-1, padFocLog=Math.log(528), padFocT=0;
+function padAmp(pts,t){ if(t<=pts[0][0]) return pts[0][1]; for(let i=1;i<pts.length;i++){ if(t<=pts[i][0]){ const a=pts[i-1], b=pts[i]; return b[0]>a[0]?a[1]+(b[1]-a[1])*(t-a[0])/(b[0]-a[0]):b[1]; } } return pts[pts.length-1][1]; }
+function padFocus(){
+  const el=ctx.currentTime-padT0, tn=performance.now()/1000, inIntro=el<PAD.intro, t=inIntro?el:(el-PAD.intro)%PAD.body;
+  let sa=0, sl=0, newest=-1, newOn=-1;
+  PAD.tones.forEach(([f,ip,bp],i)=>{
+    if(PAD_CHAIN.indexOf(f)<0) return;
+    const a=padAmp(inIntro?ip:bp,t); sa+=a; sl+=a*Math.log(f);
+    if(a>5){ const on=inIntro?0:bp.find(q=>q[1]>5)[0]; if(on>=newOn&&on<=t){ newOn=on; newest=i; } }
+  });
+  const dtm=Math.min(0.1,Math.max(0,tn-padFocT)); padFocT=tn;
+  padFocLog+=((sa>3?sl/sa:Math.log(528))-padFocLog)*(1-Math.exp(-dtm*3));
+  if(newest!==padFocN){ padFocN=newest; if(newest>=0){ orbFlash=Math.max(orbFlash,0.7); addRipple(tn,0.9,1.8); } }
+  return {f:Math.exp(padFocLog), nf:newest>=0?PAD.tones[newest][0]:528};
 }
 function leavePad(){ if(padOn){ padOn=false; stopPad(0.15); } }
 /* ---------- Yoga-Abfolgen mit Überblendung (Web Audio, gleichmässige Lautstärke) ---------- */
@@ -787,7 +829,7 @@ function renderInfo(){
   let ort="",th="",thHtml=null,w="",col=TH().c;
   if(tab==="profile"){
     const p=profId?PROFILES.find(x=>x.id===profId):null, mi=microId?MICRO.find(x=>x.id===microId):null;
-    if(mi){ ort="Sekunden-Session · "+mi.k; th=mi.e; w=mi.sec+" Sekunden · "+(mi.hz||mi.f+" Hz"); }
+    if(mi){ ort="Sekunden-Session · "+mi.k; th=mi.e; w=((mi.pad&&padTimed())?"Schleife, Dauer nach Timer":mi.sec+" Sekunden")+" · "+(mi.hz||mi.f+" Hz"); }
     else if(seq&&seq.kind==="profile"){   // Reise mit Phasen: aktuelle Phase gross
       const i=Math.max(seqIdx,0), st=seq.steps[Math.min(i,seq.steps.length-1)];
       ort=seq.name+" · Phase "+(i+1)+" von "+seq.steps.length; th=st.name; thHtml=st.name+'<small class="zw">'+st.zweck+'</small>';
@@ -894,7 +936,8 @@ function buildPanel(){
   if(tab==="profile"){
     segs(["Profile","Sekunden"],pfView==="micro"?1:0,i=>{pfView=i?"micro":"profiles";store.set("pfv",pfView);buildPanel();render()});
     if(pfView!=="micro") chip("💨 Seufzer",sighOn,()=>{sighOn=!sighOn;store.set("sigh",sighOn);buildPanel();render()});
-    if(pfView==="micro"){ cols=3; MICRO.forEach(m=>card("micro:"+m.id,m.k,(m.hz||m.f+" Hz")+" · "+m.sec+" s",null,()=>applyMicro(m),"pm pw")); }
+    else chip("🔁 Schleife",padLong,()=>{ padLong=!padLong; store.set("padlong",padLong); if(microId==="mreset"){ sessMin=padTimed()?null:MICRO[0].sec/60; if(playing) armTimer(); } buildPanel(); render(); });
+    if(pfView==="micro"){ cols=3; MICRO.forEach(m=>card("micro:"+m.id,m.k,(m.hz||m.f+" Hz")+" · "+((m.pad&&padTimed())?"Schleife":m.sec+" s"),null,()=>applyMicro(m),"pm pw")); }
     else { cols=4; PROFILES.forEach(p=>{ card("prof:"+p.id,p.name,tlabel(p.timer),null,()=>applyProfile(p)); $("grid").lastChild.classList.add("pf"); });
       PSEQ.forEach(p=>{ card("pseq:"+p.id,p.label,tlabel(yTotal(p)),null,()=>applyYoga(p)); $("grid").lastChild.classList.add("pf"); }); }
   } else if(tab==="sol"){
@@ -1020,9 +1063,12 @@ const pU=new Float32Array(RES*RES), pV=new Float32Array(RES*RES), pSH=new Float3
 const digitalRoot=n=>{ n=Math.floor(n); while(n>9){ let t=0; while(n>0){ t+=n%10; n=Math.floor(n/10); } n=t; } return n; };
 function cymaParams(){   // Zähligkeit, Wellen vom Mittelpunkt bis zum Rand, Farbe
   if(kind==="brain"){ const i=Math.max(0,BRAIN.findIndex(b=>b.hz===brainHz)); return {n:3+i,c:2.6+i*0.9,col:null}; }
-  const f=freq, r=digitalRoot(f), n=r%3===0?r:3+(Math.floor(f)%7);
-  const c=Math.max(2.4,Math.min(7.2,2.5+4.5*Math.log(Math.max(f,100)/174)/Math.log(963/174)));
-  const sol=SOL.find(x=>x.f===f);
+  let f=freq, fn=freq;
+  if(padOn&&playing&&padNodes.length){ const pf=padFocus(); f=pf.f; fn=pf.nf; }
+  const r=digitalRoot(Math.round(fn)), n=r%3===0?r:3+(Math.floor(fn)%7);
+  const padMode=padOn&&playing&&padNodes.length;   // Teppich: Skala über die ganze Kette (47 bis 5856 Hz), sonst über die Solfeggio-Reihe
+  const c=padMode?Math.max(2.4,Math.min(7.2,2.4+4.8*Math.log(Math.max(f,47)/47)/Math.log(5856/47))):Math.max(2.4,Math.min(7.2,2.5+4.5*Math.log(Math.max(f,100)/174)/Math.log(963/174)));
+  const sol=(padOn&&playing)?null:SOL.find(x=>x.f===freq);
   return {n:n,c:c,col:sol?sol.col:null};
 }
 function addRipple(t,s,d){ orbRip.push({t:t,s:s,d:d||2.0}); if(orbRip.length>8) orbRip.shift(); }
@@ -1265,8 +1311,9 @@ $("nvol").value=natVol; $("nvol").oninput=e=>setNatVol(Number(e.target.value));
 {const o=document.createElement("option"); o.value="auto"; o.textContent="⏱ Auto"; $("tsel").append(o);}
 TIMERS.forEach(m=>{const o=document.createElement("option");o.value=String(m);o.textContent="⏱ "+(m?tlabel(m):"endlos");$("tsel").append(o)});
 $("tsel").onchange=e=>{ const v=e.target.value;
-  if(v==="auto"){ timerAuto=true; sessMin=null; store.set("tauto",true); if(playing) armTimer(); render(); }
-  else { timerAuto=false; store.set("tauto",false); setTimer(Number(v)); } };
+  if(v==="auto"){ timerAuto=true; sessMin=sessDefault(); store.set("tauto",true); if(playing) armTimer(); render(); }
+  else { timerAuto=false; store.set("tauto",false); setTimer(Number(v)); }
+  if(tab==="profile"&&pfView==="micro") buildPanel(); };
 $("cr").textContent="Copyright by S.K. v"+APP_VERSION+"."+APP_DATE;
 window.addEventListener("offline",()=>toast("Ohne Internet: Die App läuft weiter. Seite bitte nicht neu laden."));
 $("dkBtn").onclick=()=>setDock(!document.querySelector("main").classList.contains("min")); showDock(dockMin);
