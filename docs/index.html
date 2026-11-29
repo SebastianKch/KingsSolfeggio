@@ -2,12 +2,12 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<title>Solfeggio</title>
+<title>KingsSolfeggio</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Solfeggio">
+<meta name="apple-mobile-web-app-title" content="KingsSolfeggio">
 <meta name="theme-color" content="#070a1a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -273,7 +273,7 @@ const MICRO_TABLE=[
 ];
 const MICRO_HEAD=["Sekunden","Frequenz","Zugeordneter Effekt (Mikro-Reaktion)"];
 const SHARE_URL="https://sebastiankch.github.io/KingsSolfeggio/";
-const APP_VERSION="1.5.0", APP_DATE="20261129"; // einzige Quelle der Versionsangabe
+const APP_VERSION="1.5.1", APP_DATE="20261129"; // einzige Quelle der Versionsangabe
 const NOTE_END='';
 const READ={
  profile:()=>'<h3>Was passt zu mir?</h3><ul><li>Gedanken kreisen → <b>Overthinker</b></li><li>Körperlich angespannt → <b>Nervenreset</b></li><li>Akut gestresst, wenig Zeit → <b>Calm down</b></li><li>Schlecht einschlafen → <b>Einschlafen</b></li><li>Konzentriert arbeiten → <b>Fokus</b></li><li>Still werden → <b>Meditation</b></li><li>Kurzer Impuls, 15 Sekunden → <b>God Frequency</b></li></ul>'+
@@ -500,7 +500,7 @@ function mediaSession(){
   if(!("mediaSession" in navigator))return;
   try{
     const b=BRAIN.find(x=>x.hz===brainHz);
-    navigator.mediaSession.metadata=new MediaMetadata({title:kind==="brain"?(b.name+" "+fmt(brainHz)+" Hz"):(fmt(freq)+" Hz"),artist:"Solfeggio"});
+    navigator.mediaSession.metadata=new MediaMetadata({title:kind==="brain"?(b.name+" "+fmt(brainHz)+" Hz"):(fmt(freq)+" Hz"),artist:"KingsSolfeggio"});
     navigator.mediaSession.playbackState=playing?"playing":"paused";
     navigator.mediaSession.setActionHandler("play",play);
     navigator.mediaSession.setActionHandler("pause",pause);
@@ -867,14 +867,14 @@ async function copyTable(){
   toast(await copyText(txt)?"Übersicht kopiert":"Kopieren nicht möglich");
 }
 async function shareLink(){
-  try{ if(navigator.share){ await navigator.share({title:"Solfeggio",text:"Solfeggio: Frequenzen zum Entspannen",url:SHARE_URL}); return; } }
+  try{ if(navigator.share){ await navigator.share({title:"KingsSolfeggio",text:"KingsSolfeggio: Frequenzen zum Entspannen",url:SHARE_URL}); return; } }
   catch(e){ if(e&&e.name==="AbortError") return; }
   toast(await copyText(SHARE_URL)?"Link kopiert":"Kopieren nicht möglich");
 }
 async function shareImage(){
   try{
     const blob=await (await fetch($("qrImg").src)).blob(), f=new File([blob],"solfeggio-qr.png",{type:"image/png"});
-    if(navigator.canShare&&navigator.canShare({files:[f]})){ await navigator.share({files:[f],title:"Solfeggio QR-Code"}); return; }
+    if(navigator.canShare&&navigator.canShare({files:[f]})){ await navigator.share({files:[f],title:"KingsSolfeggio QR-Code"}); return; }
   }catch(e){ if(e&&e.name==="AbortError") return; }
   const a=document.createElement("a"); a.href=$("qrImg").src; a.download="solfeggio-qr.png"; document.body.append(a); a.click(); a.remove();
 }
