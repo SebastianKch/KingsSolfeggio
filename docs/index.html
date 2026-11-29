@@ -263,7 +263,7 @@ const MICRO_TABLE=[
 ];
 const MICRO_HEAD=["Sekunden","Frequenz","Zugeordneter Effekt (Mikro-Reaktion)"];
 const SHARE_URL="https://sebastiankch.github.io/KingsSolfeggio/";
-const APP_VERSION="1.2.0", APP_DATE="20261129"; // einzige Quelle der Versionsangabe
+const APP_VERSION="1.2.1", APP_DATE="20261129"; // einzige Quelle der Versionsangabe
 const NOTE_END='';
 const READ={
  profile:()=>'<h3>Was passt zu mir?</h3><ul><li>Gedanken kreisen → <b>Overthinker</b></li><li>Körperlich angespannt → <b>Nervenreset</b></li><li>Akut gestresst, wenig Zeit → <b>Calm down</b></li><li>Schlecht einschlafen → <b>Einschlafen</b></li><li>Konzentriert arbeiten → <b>Fokus</b></li><li>Still werden → <b>Meditation</b></li><li>Kurzer Impuls, 15 Sekunden → <b>God Frequency</b></li></ul>'+
@@ -654,7 +654,8 @@ function drawFigure(){
       const L=p.side==="l", lx2=L?100:240, tx=L?4:246;
       h+='<g class="pt" data-f="'+p.f+'" data-c="'+p.cat+'">'+
         '<line x1="'+(p.x+8)+'" y1="'+p.y+'" x2="'+lx2+'" y2="'+p.y+'" stroke="'+p.col+'" stroke-opacity=".2" stroke-width=".7"/>'+
-        '<circle cx="'+p.x+'" cy="'+p.y+'" r="4.2" fill="#070a1a" stroke="'+p.col+'" stroke-width="1.2"/>'+
+        '<circle class="halo" cx="'+p.x+'" cy="'+p.y+'" r="6" fill="'+p.col+'" opacity="0"/>'+
+        '<circle class="core" cx="'+p.x+'" cy="'+p.y+'" r="4.2" fill="#070a1a" stroke="'+p.col+'" stroke-width="1.2"/>'+
         '<circle class="ring" cx="'+p.x+'" cy="'+p.y+'" r="9" stroke="'+p.col+'" stroke-width="1"/>'+
         '<circle cx="'+p.x+'" cy="'+p.y+'" r="20" fill="transparent"/>'+
         '<text x="'+tx+'" y="'+(p.y+6)+'">'+p.f+'</text></g>';
@@ -780,6 +781,16 @@ function frame(t){
       if(p>=1) shineT=-1;
     } else { sh.style.opacity=0; if(reduce) shineT=-1; }
   }
+  // Markierte Frequenz an der Figur pulsiert leicht, solange der Ton läuft
+  const pu=playing&&!reduce?0.5+0.5*Math.sin(performance.now()/1000*Math.PI):0.4;
+  document.querySelectorAll(".pt").forEach(g=>{
+    const h=g.querySelector(".halo"), c=g.querySelector(".core"); if(!h||!c) return;
+    if(playing&&g.classList.contains("sel")){
+      const k=Math.max(level,0.25);
+      h.setAttribute("r",(6+9*pu).toFixed(2)); h.setAttribute("opacity",(0.55*k*(1-0.7*pu)).toFixed(3));
+      c.setAttribute("r",(4.2+1.3*pu).toFixed(2));
+    } else { h.setAttribute("opacity","0"); c.setAttribute("r","4.2"); }
+  });
   // Atemrhythmus: Aura folgt 4 s ein / 6 s aus
   const au=document.getElementById("aura"), bc=document.getElementById("bc");
   if(breathActive()){
