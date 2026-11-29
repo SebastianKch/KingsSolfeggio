@@ -13,13 +13,14 @@ Eine einzelne Seite (`docs/index.html`) mit eingebettetem Stil und Programm, ohn
 ## Aufbau von `index.html` (Abschnitte im Programm)
 
 - **Daten:** Solfeggio-Frequenzen mit Bedeutung, Gehirn-Bänder, Engelszahlen, Profile, Reisen mit Phasen (`PSEQ`), Sekunden-Sessions, Yoga-Abfolgen, Erklärungstexte (`READ`), Themenfarben je Reiter
-- **Zustand und Speicherung:** Variablen der aktuellen Sitzung; gespeichert werden Einstellungen im Browser (`localStorage`: `freq`, `kind`, `brainHz`, `brainMode`, `tab`, `vol`, `natvol`, `timer`, `tauto`, `nat`, `breath`, `bowl`, `ybreath`, `pfv`, `sigh`, `dock`)
+- **Zustand und Speicherung:** Variablen der aktuellen Sitzung; gespeichert werden Einstellungen im Browser (`localStorage`: `view`, `freq`, `kind`, `brainHz`, `brainMode`, `tab`, `vol`, `natvol`, `timer`, `tauto`, `nat`, `breath`, `bowl`, `ybreath`, `pfv`, `sigh`, `dock`)
 - **Ton:** Signalweg Oszillatoren → Pan/Isochron-Modulation → Frequenzwechsel (`swapG`) → Ton-Lautstärke (`toneG`) → Hauptstufe (`master`: Start, Pause, Fade-out); Naturklänge über `natG` in die Hauptstufe. Modi: rein (ein Sinus), binaural (links 200 Hz, rechts 200 Hz plus Band, Kopfhörer), isochron (200-Hz-Träger, Amplitude mit der Bandfrequenz moduliert)
 - **Abfolgen:** zwei Sinus-Stimmen mit Kreuzblende (12 s, gleichbleibende Gesamtlautstärke), geplant auf der Audio-Uhr; gilt für Yoga und die Reisen; Seufzer als gefiltertes Rauschen
 - **Klangschale:** feste, tiefe Tibet-Schale aus Sinus-Teiltönen (Einleitung 6 s vor den Tönen, Gong am Ende über einen eigenen Ausgang, der das Ausblenden umgeht)
 - **Naturklänge:** Vögel, Wald, Wiese aus Rauschen und Tönen
 - **Oberfläche:** Reiter, Karten (Bedeutung vor Frequenz), Info-Feld, Erklärung («i»), Menü zum Einklappen, Timer mit «Auto»
 - **Figur und Animation:** feine Linienfigur (SVG), Schwungwelle (Canvas), Leuchten, Lichtstreifen mit Krone, Atemkreis, Atemkurve mit Schweif und Sternen
+- **Kugel:** Energiekugel im Canvas hinter oder statt der Figur (`drawOrb`): Atem- oder Eigenpuls, Taktwellen der Gehirn-Modi, Pegel aus einem Analysator an `master` und `bowlBus`; Ansicht Figur, Kugel oder beides, gespeichert unter `view`
 - **Teilen und Kopieren:** Fenster mit QR-Code, Web Share, «Zum Home-Bildschirm»
 - **Aktualisierung:** bedingte Anfrage an die eigene Seite beim Öffnen und nach längerer Pause; Vergleich von `APP_VERSION` und `APP_DATE`; Neuladen nie während eines Tons; Schleifenschutz
 

@@ -29,7 +29,7 @@ Die Frequenzen sind kein medizinisches Heilmittel, sondern ein Entspannungsinstr
 | **Yoga** | fünf Abfolgen (Morgen, Abend, Flow, Tief, Kurz) mit sanften Übergängen, Klangschale zur Einleitung, Seufzern und einem Gong am Ende |
 | **Mehr** | eigene Frequenz (20 bis 20 000 Hz), Naturklänge (Vögel, Wald, Wiese, nachgebildet) und Hinweise |
 
-Mit dem **«i»** öffnet sich zu jedem Bereich eine Erklärung («Was bringt dir das?»), mit **Plus und Minus** klappt das Menü ein, damit die Figur und die Atemkurve mehr Platz bekommen. Der Timer steht auf «Auto» (empfohlene Dauer je Frequenztyp), blendet am Ende sanft aus und lässt sich fest einstellen.
+Das Symbol oben links an der Figur wechselt die **Ansicht**: feine Figur, leuchtende Kugel (sie atmet mit und pulsiert im Takt) oder beides. Mit dem **«i»** öffnet sich zu jedem Bereich eine Erklärung («Was bringt dir das?»), mit **Plus und Minus** klappt das Menü ein, damit die Figur und die Atemkurve mehr Platz bekommen. Der Timer steht auf «Auto» (empfohlene Dauer je Frequenztyp), blendet am Ende sanft aus und lässt sich fest einstellen.
 
 ## So nutzt du sie
 

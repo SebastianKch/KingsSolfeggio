@@ -34,8 +34,9 @@ Es gibt keinen automatischen Test im Repository. Nach Änderungen an Ton, Abfolg
 6. Profile: «Rucksack ablegen» und «Emotional Release»: Phasenname im Info-Feld wechselt, Seufzer hörbar, Ausblenden am Ende; Sekunden-Session «God Frequency» endet nach 15 Sekunden.
 7. Timer «Auto» zeigt je Frequenztyp die empfohlene Dauer; fester Timer bleibt bei Frequenzwechsel.
 8. Menü: Plus und Minus klappen ein und aus, das «i» klappt automatisch ein; kein Element reicht über den rechten Rand.
-9. Teilen-Symbol im Footer: QR-Code, Link teilen, «Zum Home-Bildschirm».
-10. Seite schliessen und neu öffnen: letzte Frequenz, Lautstärke, Timer, Reiter und Menüzustand sind wiederhergestellt.
+9. Symbol oben links an der Figur: Ansicht Figur, Kugel, beides; die Kugel atmet mit der Atemkurve, läuft flüssig und ruckelt nicht.
+10. Teilen-Symbol im Footer: QR-Code, Link teilen, «Zum Home-Bildschirm».
+11. Seite schliessen und neu öffnen: letzte Frequenz, Lautstärke, Timer, Reiter und Menüzustand sind wiederhergestellt.
 
 ## Prüfung im Headless-Browser (Werkzeug ausserhalb des Repositorys)
 
