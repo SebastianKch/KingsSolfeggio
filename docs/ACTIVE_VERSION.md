@@ -1,7 +1,7 @@
 # Aktive Version
 
 - Projekt: `KingsSolfeggio` (Web-App)
-- Version: `1.13.1` vom 29.11.2026, angezeigt als `v1.13.1.20261129` (Quelle: `APP_VERSION` und `APP_DATE` in `docs/index.html`)
+- Version: `1.13.3` vom 29.11.2026, angezeigt als `v1.13.3.20261129` (Quelle: `APP_VERSION` und `APP_DATE` in `docs/index.html`)
 - Produktive Datei/Startpunkt: `docs/index.html` (ausgeliefert über GitHub Pages)
 - Commit: siehe `git log` auf dem Branch `feature/web-app-1-10` (Pull Request offen, nicht gemergt); Pull Request #1 (bis Version 1.4.1) ist gemergt
 - Restore-Tag: `keiner`; Restore-Basis ist `main` (Vorlage ohne App)
