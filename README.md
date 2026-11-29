@@ -1,37 +1,41 @@
-# Solfeggio
+# KingsSolfeggio
 
-Native iPhone-App (SwiftUI, iOS 17+), die exakte Frequenzen als reinen Sinuston abspielt, zum Entspannen und Einschlafen.
+Web-App für das iPhone (und jeden Browser): exakte Frequenzen als reiner Sinuston zum Entspannen, Einschlafen und für kurze Pausen. Eine einzelne Seite (`docs/index.html`), keine Installation aus dem App Store, kein Abo, keine Werbung, keine Konten, keine Bibliotheken.
 
-- Presets: 174, 285, 396, 417, 432, 528, 639, 741, 852, 963 Hz
-- Eigene Frequenz von 20 bis 20 000 Hz (Komma oder Punkt)
-- Lautstärke, Timer (15/30/45/60/90 Minuten oder Endlos) mit 30 Sekunden Fade-out
-- Läuft bei gesperrtem Bildschirm weiter, Steuerung über den Sperrbildschirm
-- Kein Abo, keine Werbung, keine externen Dienste, keine Netzwerkanfragen, keine Datenerfassung, nur Apple-Frameworks
+## Bereiche
 
-Frequenzen sind kein medizinisches Heilmittel, sondern ein Entspannungsinstrument.
+| Reiter | Inhalt |
+|---|---|
+| Profile | Sitzungen mit Ton, Dauer und Atemrhythmus in einem Tipp (Overthinker, Nervenreset, Calm down, Einschlafen, Fokus, Meditation), zwei Reisen mit Phasen («Rucksack ablegen», «Emotional Release») und sechs Sekunden-Sessions (unter anderem God Frequency, 15 s) |
+| Solfeggio | die neun Frequenzen (174, 285, 396, 417, 528, 639, 741, 852, 963 Hz) mit Bedeutung und empfohlener Dauer |
+| Gehirn | Delta, Theta, Alpha, Beta, Gamma als binaurale oder isochrone Töne über einem 200-Hz-Träger |
+| Engel | Engelszahlen 111 bis 1111 Hz mit symbolischer Bedeutung |
+| Atem | ruhige Frequenzen mit Atemkurve (4 s ein, 6 s aus) |
+| Yoga | fünf Abfolgen mit Überblendung, Klangschale zur Einleitung und Gong am Ende |
+| Mehr | eigene Frequenz (20 bis 20 000 Hz), Naturklänge (Vögel, Wald, Wiese, nachgebildet), Hinweise |
 
-## Web-App (ohne Xcode, direkt im iPhone-Safari)
+Dazu: Timer mit «Auto» (empfohlene Dauer je Frequenztyp) und Fade-out, Atemkurve mit Sternen an den Umkehrpunkten, feine Linienfigur mit Leuchten und Krone, Menü zum Ein- und Ausklappen, Teilen mit QR-Code, «Zum Home-Bildschirm», automatische Aktualisierung.
 
-`docs/index.html` ist eine einzelne Seite mit gleichem Umfang (Presets, eigene Frequenz, Lautstärke, Timer mit Fade-out, Sinus per Web Audio). Sie wird über GitHub Pages ausgeliefert (Einstellung: *Settings → Pages → Branch wählen, Ordner `/docs`*). Die Web-App prüft beim Öffnen und nach längerer Pause auf derselben Seite, ob es eine neue Version gibt, und lädt sich dann selbst neu (nie mitten in einer Sitzung; es werden keine Daten gesendet). Auf dem iPhone den Link in Safari öffnen, *Teilen → Zum Home-Bildschirm*. Bei gesperrtem Bildschirm kann Safari den Ton beenden; das ist nicht garantiert.
+Alle Töne entstehen live auf dem Gerät (Web Audio, Sinus, keine Audiodateien). Die Frequenzen sind kein medizinisches Heilmittel, sondern ein Entspannungsinstrument.
 
-QR-Code zum Verteilen der Web-App: `docs/qr/` (Logo in der Mitte, Inhalt ist der Seitenlink).
+## Nutzen
+
+- **Veröffentlichen:** GitHub Pages (*Settings → Pages → Branch wählen, Ordner `/docs`*). Anleitung und Alternativen: `docs/INSTALLATION.md`.
+- **Auf dem iPhone:** Link in Safari öffnen, *Teilen → Zum Home-Bildschirm*. Bei gesperrtem Bildschirm kann Safari den Ton beenden; das ist nicht garantiert.
+- **Verteilen:** QR-Code in `docs/qr/` (Figur in der Mitte, Inhalt ist der Seitenlink).
+- **Datenschutz:** Alles läuft auf dem Gerät; gespeichert werden nur Einstellungen im Browser. Einzige Netzwerkanfrage: Die App fragt beim Öffnen und nach längerer Pause bei derselben Seite nach, ob es eine neue Version gibt (meist antwortet der Server nur «unverändert»), und lädt sich dann neu, nie mitten in einer Sitzung.
 
 ## Aufbau
 
 | Pfad | Inhalt |
 |---|---|
-| `Solfeggio.xcodeproj` | Xcode-Projekt |
-| `Solfeggio/` | Quellcode, `Info.plist`, Assets |
-| `docs/INSTALLATION.md` | Anleitung: kostenlos mit eigener Apple-ID aufs iPhone installieren, Testen |
+| `docs/index.html` | die gesamte App (Seite, Gestaltung, Programm) |
+| `docs/manifest.webmanifest`, `docs/icons/` | Name, Vollbildmodus und Symbole für den Home-Bildschirm |
+| `docs/qr/` | QR-Code mit Figur |
+| `docs/INSTALLATION.md` | Veröffentlichen und aufs iPhone bringen |
 | `docs/ARCHITECTURE.md` | Architektur |
-| `docs/` | übrige Projektdokumente (Changelog, Restore, Tests, Entscheidungen) |
+| `docs/` | übrige Projektdokumente (Changelog, Entscheidungen, Tests, Restore, aktive Version) |
 
-## Schnellstart
-
-1. `Solfeggio.xcodeproj` in Xcode öffnen.
-2. Unter *Signing & Capabilities* das eigene Team wählen und die Bundle-ID eindeutig machen.
-3. iPhone anschliessen, als Ziel wählen, Run (⌘R).
-
-Details: `docs/INSTALLATION.md`.
+Eine frühere native iPhone-App (SwiftUI, Xcode) wurde entfernt; sie bleibt in der Git-Historie (siehe `docs/DECISIONS.md`).
 
 Arbeitsregeln für Claude Code: `CLAUDE.md`. Wiederherstellung: `docs/RESTORE.md`.

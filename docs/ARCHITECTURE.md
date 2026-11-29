@@ -2,35 +2,38 @@
 
 ## Projektüberblick
 
-Einfache SwiftUI-App (iOS 17+, Swift 5.9+) ohne externe Bibliotheken. Der Ton wird in Echtzeit mit `AVAudioEngine` und `AVAudioSourceNode` erzeugt (kein Sample, keine Audiodatei). Keine Netzwerk-, Mikrofon-, Aufnahme- oder Standortfunktionen.
+Eine einzelne Seite (`docs/index.html`) mit eingebettetem Stil und Programm, ohne Bibliotheken und ohne Bauprozess. Töne entstehen live mit Web Audio (Sinus, kein Sample, keine Audiodatei). Ausgeliefert über GitHub Pages (Ordner `/docs`).
 
-## Hauptkomponenten
+## Dateien
 
-- `Solfeggio/SolfeggioApp.swift`: Einstiegspunkt, erzeugt das `PlayerModel`.
-- `Solfeggio/ContentView.swift`: gesamte Oberfläche (dunkel, deutsch): grosse Frequenzanzeige, Play/Pause, Lautstärke, Timer, Presets, eigene Frequenz, Info-Text.
-- `Solfeggio/PlayerModel.swift`: `@Observable`-Zustand und Steuerung: Wiedergabe, Frequenzwechsel, Lautstärke, Timer mit Fade-out, `MPRemoteCommandCenter` (Play/Pause am Sperrbildschirm), Now-Playing-Anzeige, Unterbrechungen, Routenwechsel, Speicherung.
-- `Solfeggio/ToneEngine.swift`: Tonerzeugung. Render-Callback mit `Double`-Phasenakkumulator (`Phase += Frequenz / Samplerate`) und sampleweiser linearer Lautstärkerampe.
-- `Solfeggio/Frequency.swift`: Presets, Wertebereich 20–20 000 Hz, Eingabe lesen (Komma/Punkt), Anzeige.
-- `Solfeggio/Info.plist`: `UIBackgroundModes = audio`, dunkles Erscheinungsbild.
+- `docs/index.html`: die gesamte App
+- `docs/manifest.webmanifest`, `docs/icons/icon-180|192|512.png`: Name, Vollbildmodus, Symbole für den Home-Bildschirm
+- `docs/qr/`: QR-Code mit Figur (zwei Grössen); das Bild für das Teilen-Fenster ist zusätzlich in `index.html` eingebettet
 
-## Abläufe
+## Aufbau von `index.html` (Abschnitte im Programm)
 
-- **Start/Pause:** Lautstärke wird per Rampe ein- bzw. ausgeblendet (1,0 s bzw. 0,4 s); danach wird die Engine pausiert.
-- **Frequenzwechsel während der Wiedergabe:** 0,12 s ausblenden, nach 0,16 s Frequenz tauschen, 0,2 s einblenden; dadurch keine Knackser.
-- **Timer:** Zeitpunkt des Endes wird beim Start berechnet; Prüfung alle 0,5 s. Ab 30 Sekunden Restzeit fährt die Lautstärke linear auf 0, danach Pause. Ein Wechsel des Timers während der Wiedergabe startet ihn neu.
-- **Unterbrechungen:** Anruf, Wecker u. Ä. setzen die App auf «Pausiert»; mit dem Hinweis `shouldResume` startet die Wiedergabe automatisch neu. Trennen von Kopfhörern/Bluetooth pausiert. Änderungen der Audio-Konfiguration (Samplerate) bauen den Audiograph neu auf.
-- **Lautstärkekennlinie:** Zielpegel = Regler² × 0,9 (feinere Abstufung bei leiser Wiedergabe, Reserve gegen Übersteuern).
+- **Daten:** Solfeggio-Frequenzen mit Bedeutung, Gehirn-Bänder, Engelszahlen, Profile, Reisen mit Phasen (`PSEQ`), Sekunden-Sessions, Yoga-Abfolgen, Erklärungstexte (`READ`), Themenfarben je Reiter
+- **Zustand und Speicherung:** Variablen der aktuellen Sitzung; gespeichert werden Einstellungen im Browser (`localStorage`: `freq`, `kind`, `brainHz`, `brainMode`, `tab`, `vol`, `natvol`, `timer`, `tauto`, `nat`, `breath`, `bowl`, `ybreath`, `pfv`, `sigh`, `dock`)
+- **Ton:** Signalweg Oszillatoren → Pan/Isochron-Modulation → Frequenzwechsel (`swapG`) → Ton-Lautstärke (`toneG`) → Hauptstufe (`master`: Start, Pause, Fade-out); Naturklänge über `natG` in die Hauptstufe. Modi: rein (ein Sinus), binaural (links 200 Hz, rechts 200 Hz plus Band, Kopfhörer), isochron (200-Hz-Träger, Amplitude mit der Bandfrequenz moduliert)
+- **Abfolgen:** zwei Sinus-Stimmen mit Kreuzblende (12 s, gleichbleibende Gesamtlautstärke), geplant auf der Audio-Uhr; gilt für Yoga und die Reisen; Seufzer als gefiltertes Rauschen
+- **Klangschale:** feste, tiefe Tibet-Schale aus Sinus-Teiltönen (Einleitung 6 s vor den Tönen, Gong am Ende über einen eigenen Ausgang, der das Ausblenden umgeht)
+- **Naturklänge:** Vögel, Wald, Wiese aus Rauschen und Tönen
+- **Oberfläche:** Reiter, Karten (Bedeutung vor Frequenz), Info-Feld, Erklärung («i»), Menü zum Einklappen, Timer mit «Auto»
+- **Figur und Animation:** feine Linienfigur (SVG), Schwungwelle (Canvas), Leuchten, Lichtstreifen mit Krone, Atemkreis, Atemkurve mit Schweif und Sternen
+- **Teilen und Kopieren:** Fenster mit QR-Code, Web Share, «Zum Home-Bildschirm»
+- **Aktualisierung:** bedingte Anfrage an die eigene Seite beim Öffnen und nach längerer Pause; Vergleich von `APP_VERSION` und `APP_DATE`; Neuladen nie während eines Tons; Schleifenschutz
 
 ## Datenmodell und Persistenz
 
-`UserDefaults` (lokal, nur auf dem Gerät): `lastFrequency` (Double), `volume` (Double 0–1), `timerMinutes` (Int, 0 = Endlos). Keine weiteren Daten.
+Nur `localStorage` im Browser (siehe oben). Keine Server, keine Konten.
 
 ## Geschützte Bereiche
 
-Bereiche, die nur mit gezielten Regressionstests geändert werden dürfen:
+Nur mit gezielter Prüfung ändern (Hören und Spektrum, Layout auf mehreren Gerätebreiten):
 
-- `ToneEngine.swift` (Render-Callback läuft auf dem Audio-Thread: keine Speicherallokation, keine Sperren, keine Objective-C/Swift-Aufrufe mit Laufzeitkosten).
-- `Info.plist` (`UIBackgroundModes`).
+- Ton und Signalweg (Abschnitte «Ton», «Yoga-Abfolgen», «Klangschale», «Naturklänge»)
+- Layout-Raster der Seite (`main` mit `minmax(0, 1fr)` und schrumpfbaren Zeilen; ein zu breites Element lässt die Seite über den Rand laufen)
+- Versionsprüfung (keine weiteren Netzwerkanfragen)
 
 ## Architekturentscheidungen
 

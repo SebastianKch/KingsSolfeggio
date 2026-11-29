@@ -22,16 +22,26 @@ Vollständige Suite ausführen, wenn zentrale Daten-, Persistenz-, Export-, Sich
 - Dokumentationskonsistenz
 - Restore-Weg geprüft
 
-## Praxistest Solfeggio (manuell, auf dem iPhone)
+## Praxistest (manuell, auf dem iPhone)
 
-Es gibt keinen automatischen Test. Nach jeder Änderung an `ToneEngine.swift`, `PlayerModel.swift` oder `Info.plist`:
+Es gibt keinen automatischen Test im Repository. Nach Änderungen an Ton, Abfolgen oder Layout:
 
-1. Preset 432 tippen: Ton startet ohne Knacksen; Anzeige «432 Hz».
-2. Während des Tons ein anderes Preset tippen: kurzes Aus- und Einblenden, kein Knacksen.
-3. Eigene Frequenz «432,5» und «432.5» eingeben: beide werden als 432,5 übernommen; «19» und «20001» werden abgelehnt.
-4. Bildschirm sperren: Ton läuft weiter; Pause und Play am Sperrbildschirm funktionieren.
-5. Timer 15 Min wählen: Restzeit zählt herunter; in den letzten 30 Sekunden blendet der Ton aus, danach Pause.
-6. Anruf/Wecker simulieren (Siri starten): Wiedergabe pausiert und startet danach wieder.
-7. App beenden und neu öffnen: letzte Frequenz, Lautstärke und Timer sind wiederhergestellt.
+1. Solfeggio 528 tippen: Ton startet ohne Knacksen; Lichtstreifen läuft nach oben, die Krone erscheint kurz; nochmals tippen stoppt.
+2. Während des Tons eine andere Frequenz tippen: kurzes Aus- und Einblenden, kein Knacksen.
+3. Unter «Mehr» eigene Frequenz «432,5» und «432.5» eingeben: beide gelten als 432,5; «19» und «20001» werden abgelehnt.
+4. Gehirn: Alpha binaural mit Kopfhörern (links 200 Hz, rechts 210 Hz) und isochron über Lautsprecher.
+5. Yoga «Morgen»: erst Klangschale, nach etwa 6 Sekunden setzen Ton und Atemkurve gemeinsam ein; Überblendung ohne Sprung; am Ende ausblenden und Gong.
+6. Profile: «Rucksack ablegen» und «Emotional Release»: Phasenname im Info-Feld wechselt, Seufzer hörbar, Ausblenden am Ende; Sekunden-Session «God Frequency» endet nach 15 Sekunden.
+7. Timer «Auto» zeigt je Frequenztyp die empfohlene Dauer; fester Timer bleibt bei Frequenzwechsel.
+8. Menü: Plus und Minus klappen ein und aus, das «i» klappt automatisch ein; kein Element reicht über den rechten Rand.
+9. Teilen-Symbol im Footer: QR-Code, Link teilen, «Zum Home-Bildschirm».
+10. Seite schliessen und neu öffnen: letzte Frequenz, Lautstärke, Timer, Reiter und Menüzustand sind wiederhergestellt.
 
-Optional Frequenzgenauigkeit prüfen: Tonausgabe mit einem Spektrum-/Tuner-App (z. B. auf einem zweiten Gerät) messen.
+## Prüfung im Headless-Browser (Werkzeug ausserhalb des Repositorys)
+
+Verfahren, die bei Änderungen angewendet werden (die Skripte liegen nicht im Repository):
+
+- Layout: für sieben Gerätebreiten (320 bis 1180 Pixel) und alle Reiter die Grenzen aller Elemente gegen die Bildschirm- und die Menübreite messen, auch mit einer breiteren Schrift als Stresstest, und die Höhe auf Überlauf prüfen.
+- Ton: Spektrum mit einem Analysator ohne Glättung messen (Frequenz, Überblendung, Klangschale, Seufzer).
+- Ablauf: beschleunigte Abfolgen (kurze Phasen), Zustände von Timer, Atemuhr und Phasenanzeige.
+- Aktualisierung: lokaler Webserver mit Protokoll (304 bei unveränderter Seite, Neuladen bei neuer Version).
