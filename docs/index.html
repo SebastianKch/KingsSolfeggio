@@ -138,6 +138,9 @@ input[type=text].bad{border-color:#ff9500}
 @media (min-width:700px){.pc.pm b{font-size:16px;margin-top:15px}.pc.pm span{font-size:12px}}
 .bgraph{order:3;width:100%;height:50px;display:block;margin-top:2px}
 .info.nofreq .if{display:none}
+.info.nofreq .ith,.info.nofreq .iw{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+.info.nofreq .ith{-webkit-line-clamp:2}.info.nofreq .iw{-webkit-line-clamp:2}
+.info.nofreq .bgraph{flex:0 1 68px;min-height:36px}
 .info.nofreq .bgraph{height:68px}
 </style>
 </head>
@@ -279,28 +282,39 @@ const MICRO_TABLE=[
 ];
 const MICRO_HEAD=["Sekunden","Frequenz","Zugeordneter Effekt (Mikro-Reaktion)"];
 const SHARE_URL="https://sebastiankch.github.io/KingsSolfeggio/";
-const APP_VERSION="1.6.1", APP_DATE="20261129"; // einzige Quelle der Versionsangabe
+const APP_VERSION="1.7.0", APP_DATE="20261129"; // einzige Quelle der Versionsangabe
 const NOTE_END='';
+const VALUE={ // kurzer Mehrwert je Bereich (Nutzen der App, keine Wirkversprechen)
+ profile:"Ein Tipp statt Einstellen: Ton, Dauer und Atemrhythmus sind passend gesetzt, du musst nichts abwägen. Dazu kurze Sekunden-Sessions für zwischendurch.",
+ sol:"Du musst nicht raten: Jede der neun Frequenzen läuft als reiner Sinus in exakt dieser Frequenz, mit Bedeutung und empfohlener Dauer, und der Timer stellt sich dazu passend ein.",
+ brain:"Gehirnwellen-Bänder liegen unter dem hörbaren Bereich. Die App macht sie über einen Trägerton hörbar, mit exakt berechnetem Takt, als binaurale oder isochrone Variante.",
+ engel:"Du bekommst die Zahl und ihre überlieferte Bedeutung auf einen Blick und kannst sie als ruhigen Fokus für Meditation und Intention hören, ohne etwas nachzuschlagen.",
+ atem:"Die Atemkurve zeigt dir Ein- und Ausatmen: Sie steigt, fällt, und die Sterne zeigen jeweils den Wechsel. So brauchst du nicht zu zählen.",
+ yoga:"Eine fertige Abfolge ohne Bildschirmblick: Klangschale zum Beginn, sanfte Übergänge zwischen den Tönen, Atemkurve zum Mitatmen und ein Gong am Ende.",
+ more:"Eigene Frequenz, Naturklänge und Timer an einem Ort, alles auf deinem Gerät und ohne Konto."
+};
+const valueHtml=t=>'<h3>Was bringt dir das?</h3><p>'+VALUE[t]+'</p>';
+const OFFLINE_HTML='<h3>Ohne Internet</h3><p>Die App funktioniert auch ohne Internet, sobald die Seite einmal geladen ist: Alle Töne entstehen auf deinem Gerät. Bitte die Seite dann nicht neu laden und den Tab nicht schliessen, solange du offline bist, sonst lässt sie sich nicht mehr öffnen.</p>';
 const READ={
- profile:()=>'<h3>Was passt zu mir?</h3><ul><li>Gedanken kreisen → <b>Overthinker</b></li><li>Körperlich angespannt → <b>Nervenreset</b></li><li>Akut gestresst, wenig Zeit → <b>Calm down</b></li><li>Schlecht einschlafen → <b>Einschlafen</b></li><li>Konzentriert arbeiten → <b>Fokus</b></li><li>Still werden → <b>Meditation</b></li><li>Kurzer Impuls, 15 Sekunden → <b>God Frequency</b></li></ul>'+
+ profile:()=>valueHtml('profile')+'<h3>Was passt zu mir?</h3><ul><li>Gedanken kreisen → <b>Overthinker</b></li><li>Körperlich angespannt → <b>Nervenreset</b></li><li>Akut gestresst, wenig Zeit → <b>Calm down</b></li><li>Schlecht einschlafen → <b>Einschlafen</b></li><li>Konzentriert arbeiten → <b>Fokus</b></li><li>Still werden → <b>Meditation</b></li><li>Kurzer Impuls, 15 Sekunden → <b>God Frequency</b></li></ul>'+
    '<h3>Ein Tipp setzt alles</h3><p>Ein Profil wählt Ton, Timer und Atemrhythmus passend aus und startet sofort. Nochmals tippen stoppt. Die Karten zeigen die Dauer. Danach lässt sich alles in den anderen Bereichen ändern. Die Studienlage zu Klangreizen und Gehirnwellen ist uneinheitlich.</p>'+
    '<h3>Die Profile im Detail</h3>'+PROFILES.map(p=>'<p><b>'+p.name+' ('+tlabel(p.timer)+')</b> · '+p.desc+'</p>').join('')+
-   '<h3>Sekunden-Sessions</h3><p>Sehr kurze Klangimpulse. Die Effekte sind traditionelle Zuordnungen und Erfahrungsberichte.</p><table class="tbl"><tr>'+MICRO_HEAD.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+MICRO_TABLE.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table><button id="copyTbl" class="cpbtn">Übersicht kopieren</button>'+NOTE_END,
- sol:()=>'<h3>Die neun Solfeggio-Frequenzen</h3><p>Eine überlieferte Tonreihe, der bestimmte Stimmungen zugeordnet werden. Jeder Ton wird live als reiner Sinus erzeugt.</p>'+
+   '<h3>Sekunden-Sessions</h3><p>Sehr kurze Klangimpulse. Die Effekte sind traditionelle Zuordnungen und Erfahrungsberichte.</p><table class="tbl"><tr>'+MICRO_HEAD.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+MICRO_TABLE.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table><button id="copyTbl" class="cpbtn">Übersicht kopieren</button>'+OFFLINE_HTML+NOTE_END,
+ sol:()=>valueHtml('sol')+'<h3>Die neun Solfeggio-Frequenzen</h3><p>Eine überlieferte Tonreihe, der bestimmte Stimmungen zugeordnet werden. Jeder Ton wird live als reiner Sinus erzeugt.</p>'+
    CATS.map((c,i)=>'<h3>'+c+'</h3><ul>'+SOL.filter(p=>p.cat===i).map(p=>'<li><b>'+p.f+' Hz · '+p.kurz+'</b> – '+p.wann+'</li>').join('')+'</ul>').join('')+
    '<p>Tippe eine Frequenz zum Starten, nochmals tippen zum Stoppen. Tiefe Töne geben kleine Lautsprecher leise wieder, mit Kopfhörern klingen sie besser.</p>'+RICHT_HTML+NOTE_END,
- brain:()=>'<h3>Gehirnwellen-Labor: was bedeuten die Bänder?</h3><table class="tbl"><tr><th>Band</th><th>Bereich</th><th>Bedeutung</th></tr>'+
+ brain:()=>valueHtml('brain')+'<h3>Gehirnwellen-Labor: was bedeuten die Bänder?</h3><table class="tbl"><tr><th>Band</th><th>Bereich</th><th>Bedeutung</th></tr>'+
    BRAIN.map(b=>'<tr><td><b>'+b.name+'</b></td><td>'+b.range+'</td><td>'+b.txt+'</td></tr>').join('')+'</table>'+
    '<p>Die Bänder sind die fünf in der EEG-Forschung definierten Gehirnwellenbereiche (Delta, Theta, Alpha, Beta, Gamma). Gehirnwellen sind Frequenzbänder im EEG, der Messung der Hirnströme. Unter 20 Hz hört man nichts, deshalb wird ein 200-Hz-Trägerton verwendet. Die Presets sind '+BRAIN.map(b=>b.hz+' Hz').join(', ')+'.</p>'+
    '<h3>Binaural</h3><p>Links hörst du 200 Hz, rechts 200 Hz plus die Bandfrequenz. Der Unterschied entspricht dem Band. Dafür Kopfhörer tragen.</p><h3>Isochron</h3><p>Der 200-Hz-Ton pulsiert in genau der Bandfrequenz. Das geht auch über Lautsprecher.</p><p>Wie stark solche Klänge wirken, ist uneinheitlich.</p>'+RICHT_HTML+NOTE_END,
- engel:()=>'<h3>Die wichtigsten Engelsfrequenzen, einfach erklärt</h3><table class="tbl"><tr><th>Frequenz</th><th>Symbolische Bedeutung</th></tr>'+
+ engel:()=>valueHtml('engel')+'<h3>Die wichtigsten Engelsfrequenzen, einfach erklärt</h3><table class="tbl"><tr><th>Frequenz</th><th>Symbolische Bedeutung</th></tr>'+
    ENGEL_INFO.map(e=>'<tr><td><b>'+e.f+' Hz</b></td><td>'+e.m+'</td></tr>').join('')+'</table>'+
    '<p>Zahlenfolgen werden in der Numerologie symbolisch gedeutet. Hier dienen sie als ruhiger Fokus für Meditation und Intention. Jede Zahl wird als reiner Sinus in genau dieser Frequenz erzeugt. Tiefe Töne geben kleine Lautsprecher leise wieder, Kopfhörer sind besser.</p>'+RICHT_HTML+NOTE_END,
- atem:()=>'<h3>Atemarbeit</h3><p>Ruhige Frequenzen (174, 285, 396, 432 Hz) zum Runterkommen und vor dem Schlafen. Der Rhythmus <b>4 s ein, 6 s aus</b> hat eine längere Ausatmung. Die Aura der Figur folgt dem Rhythmus.</p><ul><li>Bequem sitzen oder liegen</li><li>Ruhig durch die Nase ein, langsam aus</li><li>5 bis 10 Minuten reichen</li><li>Bei Schwindel oder Unwohlsein aufhören</li></ul>'+NOTE_END,
- yoga:()=>'<h3>Yoga-Abfolgen</h3><p>Statt einer einzigen Frequenz läuft eine sanfte Abfolge aus zwei bis drei Tönen. Zwischen den Tönen wird '+XF+' Sekunden lang überblendet, ohne abrupten Wechsel. Jeder Ton ist ein reiner Sinus in genau der angegebenen Frequenz.</p><ul>'+
+ atem:()=>valueHtml('atem')+'<h3>Atemarbeit</h3><p>Ruhige Frequenzen (174, 285, 396, 432 Hz) zum Runterkommen und vor dem Schlafen. Der Rhythmus <b>4 s ein, 6 s aus</b> hat eine längere Ausatmung. Die Aura der Figur folgt dem Rhythmus.</p><ul><li>Bequem sitzen oder liegen</li><li>Ruhig durch die Nase ein, langsam aus</li><li>5 bis 10 Minuten reichen</li><li>Bei Schwindel oder Unwohlsein aufhören</li></ul>'+NOTE_END,
+ yoga:()=>valueHtml('yoga')+'<h3>Yoga-Abfolgen</h3><p>Statt einer einzigen Frequenz läuft eine sanfte Abfolge aus zwei bis drei Tönen. Zwischen den Tönen wird '+XF+' Sekunden lang überblendet, ohne abrupten Wechsel. Jeder Ton ist ein reiner Sinus in genau der angegebenen Frequenz.</p><ul>'+
    YOGAS.map(y=>'<li><b>Yoga – '+y.name+' ('+yTotal(y)+' min)</b>: '+y.steps.map(s=>s.f+' Hz ('+s.min+' min)').join(' → ')+', Atem '+y.breath[0]+'/'+y.breath[1]+'</li>').join('')+'</ul>'+
    '<p><b>Atemkreis und Atemkurve:</b> Optional bewegt sich ein Kreis an der Figur mit dem Atem, und eine Kurve neben der Figur steigt beim Einatmen und fällt beim Ausatmen; der Punkt darauf zeigt die aktuelle Stelle (erste Zahl: Sekunden ein, zweite: Sekunden aus). <b>Klangschale:</b> Eine tiefe Klangschale im Tibet-Stil leitet die Sitzung ein und beschliesst sie mit einem Gong. Sie erklingt immer gleich, etwa 6 Sekunden bevor die Yoga-Töne einsetzen, und ist aus Sinustönen nachgebaut. Den Timer stellen die Abfolgen selbst ein; die Einleitung kommt dazu.</p>'+NOTE_END,
- more:()=>'<h3>Mehr</h3><p><b>Eigene Frequenz:</b> 20 bis 20 000 Hz, Komma oder Punkt. Der Ton wird in genau dieser Frequenz als Sinus erzeugt.</p><p><b>Naturklänge:</b> Vögel, Wald und Wiese sind Nachbildungen aus Rauschen und Tönen, keine Aufnahmen. Sie laufen zusammen mit dem Ton und blenden mit dem Timer aus.</p><p><b>Hinweis:</b> Frequenzen sind kein medizinisches Heilmittel, sondern ein Entspannungsinstrument. Zuordnungen sind traditionell oder symbolisch und nicht wissenschaftlich belegt; Gehirnwellen sind EEG-Bänder, keine direkten Heilfrequenzen. Naturklänge sind Nachbildungen.</p><p><b>Datenschutz:</b> Alles läuft auf deinem Gerät. Es werden keine Daten gesendet; gespeichert werden nur deine Einstellungen im Browser.</p>'+RICHT_HTML+NOTE_END
+ more:()=>valueHtml('more')+'<h3>Mehr</h3><p><b>Eigene Frequenz:</b> 20 bis 20 000 Hz, Komma oder Punkt. Der Ton wird in genau dieser Frequenz als Sinus erzeugt.</p><p><b>Naturklänge:</b> Vögel, Wald und Wiese sind Nachbildungen aus Rauschen und Tönen, keine Aufnahmen. Sie laufen zusammen mit dem Ton und blenden mit dem Timer aus.</p><p><b>Hinweis:</b> Frequenzen sind kein medizinisches Heilmittel, sondern ein Entspannungsinstrument. Zuordnungen sind traditionell oder symbolisch und nicht wissenschaftlich belegt; Gehirnwellen sind EEG-Bänder, keine direkten Heilfrequenzen. Naturklänge sind Nachbildungen.</p><p><b>Datenschutz:</b> Alles läuft auf deinem Gerät. Es werden keine Daten gesendet; gespeichert werden nur deine Einstellungen im Browser.</p>'+OFFLINE_HTML+RICHT_HTML+NOTE_END
 };
 const TIMERS=[0.25,1,3,5,10,15,20,30,45,60,90,0];
 const tlabel=m=>m<1?Math.round(m*60)+" s":m+" min";
@@ -325,7 +339,7 @@ let tab=store.get("tab","profile"); if(!TABS.some(t=>t[0]===tab)) tab="sol";
 let volume=store.get("vol",0.5), natVol=store.get("natvol",0.5), timerMin=store.get("timer",30);
 let natOn=store.get("nat",[]); if(!Array.isArray(natOn)) natOn=[];
 let breathOn=store.get("breath",true), bowlOn=store.get("bowl",true);
-let introSec=0, playing=false, fadingOut=false, endAt=0, catSel=-1, profId=null, microId=null, sessMin=null, wantBowl=false, readOpen=false;
+let atemSess=false, introSec=0, playing=false, fadingOut=false, endAt=0, catSel=-1, profId=null, microId=null, sessMin=null, wantBowl=false, readOpen=false;
 let timerAuto=store.get("tauto",true)!==false;
 let seq=null, seqWall=0, seqIdx=-1, voices=null, seqBreath=store.get("ybreath",true);
 let pfView=store.get("pfv","profiles"); if(pfView!=="profiles"&&pfView!=="micro") pfView="profiles";
@@ -415,13 +429,13 @@ function changeTone(after){
     swapId=setTimeout(()=>{ applyTone(); ramp(swapG.gain,1,0.2); startShine(); if(after)after(); },160); }
   render(); mediaSession();
 }
-function pickPure(f){ if(playing&&kind==="pure"&&freq===f){ pause(); return; } if(seq){ stopSeq(0.15); seq=null; } profId=null; microId=null; sessMin=null; kind="pure"; freq=f; store.set("kind",kind); store.set("freq",f);
+function pickPure(f){ if(playing&&kind==="pure"&&freq===f){ pause(); return; } if(seq){ stopSeq(0.15); seq=null; } profId=null; microId=null; sessMin=null; atemSess=(tab==="atem"); kind="pure"; freq=f; store.set("kind",kind); store.set("freq",f);
   changeTone(); play(); }
-function pickBrain(h){ if(playing&&kind==="brain"&&brainHz===h){ pause(); return; } if(seq){ stopSeq(0.15); seq=null; } profId=null; microId=null; sessMin=null; kind="brain"; brainHz=h; store.set("kind",kind); store.set("brainHz",h); changeTone(); play(); }
+function pickBrain(h){ if(playing&&kind==="brain"&&brainHz===h){ pause(); return; } if(seq){ stopSeq(0.15); seq=null; } profId=null; microId=null; sessMin=null; atemSess=false; kind="brain"; brainHz=h; store.set("kind",kind); store.set("brainHz",h); changeTone(); play(); }
 function applyProfile(p){
   if(playing&&profId===p.id){ pause(); return; }
   if(seq){ stopSeq(0.15); seq=null; }
-  profId=p.id;
+  profId=p.id; atemSess=false;
   if(p.tone.k==="brain"){ kind="brain"; brainHz=p.tone.hz; brainMode=p.tone.mode; } else { kind="pure"; freq=p.tone.f; }
   store.set("kind",kind); store.set("freq",freq); store.set("brainHz",brainHz); store.set("brainMode",brainMode);
   breathOn=p.breath; store.set("breath",breathOn);
@@ -433,7 +447,7 @@ function applyProfile(p){
 function applyMicro(m){
   if(playing&&microId===m.id){ pause(); return; }
   if(seq){ stopSeq(0.15); seq=null; }
-  microId=m.id; profId=null; kind="pure"; freq=m.f; sessMin=m.sec/60;
+  microId=m.id; profId=null; atemSess=false; kind="pure"; freq=m.f; sessMin=m.sec/60;
   store.set("kind",kind); store.set("freq",freq);
   if(playing){ changeTone(); armTimer(); }
   render(); play();
@@ -481,7 +495,7 @@ function applyYoga(y){
   if(playing&&seq&&seq.id===y.id){ pause(); return; }
   const was=playing, hadSeq=!!seq;
   if(was){ if(hadSeq) stopSeq(0.15); else ramp(swapG.gain,0,0.12); }
-  seq=y; profId=null; microId=null; kind="pure"; freq=y.steps[0].f; sessMin=yTotal(y);
+  seq=y; profId=null; microId=null; atemSess=false; kind="pure"; freq=y.steps[0].f; sessMin=yTotal(y);
   store.set("kind",kind); store.set("freq",freq);
   if(was){ clearTimeout(swapId); swapId=setTimeout(()=>{ if(seq===y&&playing) startSeq(false); },170); armTimer(); }
   drawFigure(); render(); play();
@@ -617,8 +631,9 @@ function shortMeaning(){
   const p=byF(freq); return p?p.kurz:"";
 }
 const breathCurve=(c,bi,bo)=>c<bi?0.5-0.5*Math.cos(Math.PI*c/bi):0.5+0.5*Math.cos(Math.PI*(c-bi)/bo); // 0 = leer, 1 = voll
-const breathActive=()=>playing&&((breathOn&&(tab==="atem"||(tab==="profile"&&!!profId)))||(tab==="yoga"&&!!seq&&seqBreath));
-const curBreath=()=>tab==="yoga"&&seq?seq.breath:[BREATH_IN,BREATH_OUT];
+const breathActive=()=>playing&&((!!seq&&seqBreath)||(breathOn&&(tab==="atem"||atemSess||!!profId))); // überall, wo geatmet wird, in jedem Bereich
+const breathText=()=>tab==="atem"||tab==="yoga"||tab==="profile"; // nur dort ersetzt «Einatmen · 3» den Infotext
+const curBreath=()=>seq?seq.breath:[BREATH_IN,BREATH_OUT];
 
 function render(){
   const T=TH(), r=document.documentElement.style;
@@ -673,7 +688,7 @@ function renderInfo(){
     else { ort="Yoga"; th="Sanfte Abfolge mit Überblendung"; w="Wähle Morgen, Abend, Flow, Tief oder Kurz."; }
   } else { ort="Mehr"; th="Eigene Frequenz, Naturklänge"; w="Stelle eine eigene Frequenz ein und mische Naturklänge dazu."; }
   $("iort").textContent=ort; $("iort").style.color=col; $("ith").textContent=th;
-  if(!breathActive()) $("iw").textContent=w;
+  if(!(breathActive()&&breathText())) $("iw").textContent=w;
 }
 
 const NEUTRAL_DOTS=[[155,30],[155,68],[155,106],[155,172],[155,214],[155,252],[155,300]];
@@ -779,7 +794,7 @@ function setRead(open){
   if(open){ $("read").innerHTML=READ[tab](); $("read").scrollTop=0; const cb=$("copyTbl"); if(cb) cb.onclick=copyTable; }
 }
 function setTab(t){
-  tab=t; store.set("tab",t); buildPanel(); drawFigure(); render();
+  lastBreath=""; tab=t; store.set("tab",t); buildPanel(); drawFigure(); render();
   if(readOpen) setRead(true);
 }
 function buildStatic(){
@@ -821,6 +836,13 @@ function drawBreathGraph(cv,c,bi,bo,p){ // Atemkurve: steigt beim Einatmen, fäl
   path(cyc); g.strokeStyle=T.c2; g.globalAlpha=.4; g.lineWidth=1.6; g.stroke(); g.globalAlpha=1;
   path(c); g.strokeStyle=T.c; g.lineWidth=2.6; g.shadowColor=T.c; g.shadowBlur=8; g.stroke(); g.shadowBlur=0;
   g.beginPath(); g.arc(X(c),Y(p),4.2,0,Math.PI*2); g.fillStyle="#fff"; g.shadowColor=T.c2; g.shadowBlur=10; g.fill(); g.shadowBlur=0;
+  // Sterne an den Umkehrpunkten: oben Ende des Einatmens, unten Ende des Ausatmens. Sie leuchten auf, wenn der Punkt sie erreicht.
+  const star=(cx,cy,r)=>{ g.beginPath(); for(let i=0;i<10;i++){ const a=-Math.PI/2+i*Math.PI/5, rr=i%2?r*0.45:r; const x=cx+rr*Math.cos(a), y=cy+rr*Math.sin(a); if(i) g.lineTo(x,y); else g.moveTo(x,y); } g.closePath(); };
+  [[bi,1,Math.abs(c-bi)],[0,0,Math.min(c,cyc-c)],[cyc,0,Math.min(c,cyc-c)]].forEach(([t,v,dist])=>{
+    const a=Math.max(0,1-dist/0.5), r=4.2+4.5*a;
+    g.save(); g.globalAlpha=0.5+0.5*a; g.fillStyle=a>0.05?"#fff":T.c2; g.strokeStyle="#fff";
+    g.shadowColor=T.c2; g.shadowBlur=14*a; star(X(t),Y(v),r); g.fill(); g.restore();
+  });
 }
 function frame(t){
   const dt=Math.min((t-lastT)/1000,0.05); lastT=t;
@@ -887,7 +909,7 @@ function frame(t){
     if(au) au.style.transform="scale("+(0.9+0.2*p)+")";
     if(bc){ bc.style.transform="scale("+(0.55+0.8*p)+")"; bc.setAttribute("opacity","1"); }
     const txt=c<bi?"Einatmen · "+(bi-Math.floor(c)):"Ausatmen · "+(bi+bo-Math.floor(c));
-    if(txt!==lastBreath){ lastBreath=txt; $("iw").textContent=txt; }
+    if(txt!==lastBreath){ lastBreath=txt; if(breathText()) $("iw").textContent=txt; }
     drawBreathGraph(bgr,c,bi,bo,p);
   } else {
     if(au) au.style.transform="";
@@ -899,7 +921,7 @@ function frame(t){
 }
 
 /* ---------- Teilen und Kopieren ---------- */
-function toast(t){ const e=$("toast"); e.textContent=t; e.hidden=false; clearTimeout(toast.id); toast.id=setTimeout(()=>{e.hidden=true},1800); }
+function toast(t){ const e=$("toast"); e.textContent=t; e.hidden=false; clearTimeout(toast.id); toast.id=setTimeout(()=>{e.hidden=true},Math.max(1800,t.length*60)); }
 async function copyText(t){
   try{ await navigator.clipboard.writeText(t); return true; }catch(e){}
   try{ const a=document.createElement("textarea"); a.value=t; a.style.position="fixed"; a.style.opacity="0"; document.body.append(a); a.select(); const ok=document.execCommand("copy"); a.remove(); return ok; }catch(e){ return false; }
@@ -951,6 +973,7 @@ $("tsel").onchange=e=>{ const v=e.target.value;
   if(v==="auto"){ timerAuto=true; sessMin=null; store.set("tauto",true); if(playing) armTimer(); render(); }
   else { timerAuto=false; store.set("tauto",false); setTimer(Number(v)); } };
 $("cr").textContent="Copyright by S.K. v"+APP_VERSION+"."+APP_DATE;
+window.addEventListener("offline",()=>toast("Ohne Internet: Die App läuft weiter. Seite bitte nicht neu laden."));
 $("go").onclick=applyCustom;
 $("shareBtn").onclick=()=>openShare(true); $("shClose").onclick=()=>openShare(false);
 $("shareModal").addEventListener("click",e=>{ if(e.target===$("shareModal")) openShare(false); });
